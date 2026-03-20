@@ -2,12 +2,10 @@ import 'dart:math' as math;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:vika_admin/components/core/utils/task_utils.dart';
-import 'package:vika_admin/components/screens/competition_screen/logic/data/competition_model.dart';
-import 'package:vika_admin/components/screens/competition_screen/logic/data/team_class/related_task/task_model.dart';
-import 'package:vika_admin/components/screens/competition_screen/logic/data/team_class/team_class_model.dart';
 import 'package:vika_admin/components/screens/competition_screen/logic/location_code_manager/location_code_manager.dart';
 import 'package:vika_admin/components/screens/competition_screen/widgets/tasks_table/widgets/alert_dialogs/dublicate_tasks/data/team_class_min.dart';
 import 'package:vika_admin/components/core/utils/general_utils.dart';
+import 'package:vika_lib/vika_lib.dart';
 
 part 'edit_competition_events.dart';
 part 'edit_competition_states.dart';
@@ -42,7 +40,7 @@ class EditCompetitionBloc extends Bloc<EditCompetitionEvents, EditCompetitionSta
   }
 
   /// Метод загрузки данных. Срабатывает при старте приложения
-  _setCompetitionModel({ required Emitter<EditCompetitionStates> emit, CompetitionModel? data }) async {
+  Future<void> _setCompetitionModel({ required Emitter<EditCompetitionStates> emit, CompetitionModel? data }) async {
     emit(const EditCompetitionStates.loading());
     _competition = data ?? CompetitionModel(id: GeneralUtils.generateID());
     _setAllAccessCodes();
@@ -51,19 +49,19 @@ class EditCompetitionBloc extends Bloc<EditCompetitionEvents, EditCompetitionSta
     emit(EditCompetitionStates.dataLoaded(competition: _competition));
   }
 
-  _clearCompetitionModel() {
+  Future<void> _clearCompetitionModel() async {
     _competition = CompetitionModel(id: GeneralUtils.generateID());
     _generatedTeamClassedIDs = [];
     _generatedTeamCodes = [];
     locationManager.clear();
   }
 
-  _changeCompetitionName({ required String value, required Emitter<EditCompetitionStates> emit }) async {
+  Future<void> _changeCompetitionName({ required String value, required Emitter<EditCompetitionStates> emit }) async {
     _competition = _competition.copyWith(name: value);
     emit(EditCompetitionStates.dataLoaded(competition: _competition));
   }
 
-  _changeHasPlot({ required bool hasPlot, required Emitter<EditCompetitionStates> emit }) async {
+  Future<void> _changeHasPlot({ required bool hasPlot, required Emitter<EditCompetitionStates> emit }) async {
     _competition = _competition.copyWith(hasPlot: hasPlot);
     if (!hasPlot) {
       final updatedTeamClasses = _competition.teamClasses.map((teamClass) {
@@ -86,7 +84,7 @@ class EditCompetitionBloc extends Bloc<EditCompetitionEvents, EditCompetitionSta
   }
 
   /// Метод добавления класса команд в массив
-  _addTeamClass({ required String className, required Emitter<EditCompetitionStates> emit }) async {
+  Future<void> _addTeamClass({ required String className, required Emitter<EditCompetitionStates> emit }) async {
     final updatedTeamClasses = [..._competition.teamClasses, TeamClassModel(
       id: GeneralUtils.generateID(),
       name: className,
@@ -103,7 +101,7 @@ class EditCompetitionBloc extends Bloc<EditCompetitionEvents, EditCompetitionSta
   }
 
   /// Метод удаления класса команд из массива
-  _deleteTeamClass({ required int classID, required Emitter<EditCompetitionStates> emit }) async {
+  Future<void> _deleteTeamClass({ required int classID, required Emitter<EditCompetitionStates> emit }) async {
     final teamClass = _competition.teamClasses.firstWhere((item) => item.id == classID);
     
     _generatedTeamClassedIDs.remove(teamClass.id);
@@ -115,7 +113,7 @@ class EditCompetitionBloc extends Bloc<EditCompetitionEvents, EditCompetitionSta
   }
 
   /// Метод очистки добавленных классов
-  _clearTeamClasses({ required Emitter<EditCompetitionStates> emit }) async {
+  Future<void> _clearTeamClasses({ required Emitter<EditCompetitionStates> emit }) async {
     _competition = _competition.copyWith(teamClasses: []);
     _generatedTeamCodes.clear();
     _generatedTeamClassedIDs.clear();
@@ -123,7 +121,7 @@ class EditCompetitionBloc extends Bloc<EditCompetitionEvents, EditCompetitionSta
   }
 
   /// Метод изменения названия класса команд
-  _editTeamClass({ required int classID, required String name, required String code, required Emitter<EditCompetitionStates> emit }) async {
+  Future<void> _editTeamClass({ required int classID, required String name, required String code, required Emitter<EditCompetitionStates> emit }) async {
     final updatedTeams = [..._competition.teamClasses];
     final index = updatedTeams.indexWhere((item) => item.id == classID);
     updatedTeams[index] = updatedTeams[index].copyWith(
@@ -134,7 +132,7 @@ class EditCompetitionBloc extends Bloc<EditCompetitionEvents, EditCompetitionSta
     emit(EditCompetitionStates.dataLoaded(competition: _competition));
   }
 
-  _addMultipleTasks({required int classID, required List<TaskModel> tasks, required Emitter<EditCompetitionStates> emit}) {
+  Future<void> _addMultipleTasks({required int classID, required List<TaskModel> tasks, required Emitter<EditCompetitionStates> emit}) async {
     final updatedTasks = tasks
       .map((task) => task.copyWith(
         passCode: (task.passCode == null || task.passCode!.isEmpty) ? locationManager.getOrGenerateCode(location: task.location) : task.passCode,
@@ -148,7 +146,7 @@ class EditCompetitionBloc extends Bloc<EditCompetitionEvents, EditCompetitionSta
   }
 
   /// Метод очистки всех заданий у выбранного класса
-  _clearTasks({required int classID, required Emitter<EditCompetitionStates> emit }) async {
+  Future<void> _clearTasks({required int classID, required Emitter<EditCompetitionStates> emit }) async {
     final updatedTeams = [..._competition.teamClasses];
     final index = updatedTeams.indexWhere((item) => item.id == classID);
     updatedTeams[index] = updatedTeams[index].copyWith(tasks: []);
@@ -156,7 +154,7 @@ class EditCompetitionBloc extends Bloc<EditCompetitionEvents, EditCompetitionSta
     emit(EditCompetitionStates.dataLoaded(competition: _competition));
   }
 
-  _deleteTask({required int classID, required int taskID, required Emitter<EditCompetitionStates> emit }) async {
+  Future<void> _deleteTask({required int classID, required int taskID, required Emitter<EditCompetitionStates> emit }) async {
     final updatedTeams = [..._competition.teamClasses];
     final teamIndex = updatedTeams.indexWhere((item) => item.id == classID);
     final updatedTasks = [...updatedTeams[teamIndex].tasks];
@@ -171,7 +169,7 @@ class EditCompetitionBloc extends Bloc<EditCompetitionEvents, EditCompetitionSta
     emit(EditCompetitionStates.dataLoaded(competition: _competition));
   }
 
-  _dublicateTasksForClasses({required List<TaskModel> tasks, required List<TeamClassMin> selectedTeamClasses, required List<String> newTeamClasses, required Emitter<EditCompetitionStates> emit}) async {
+  Future<void> _dublicateTasksForClasses({required List<TaskModel> tasks, required List<TeamClassMin> selectedTeamClasses, required List<String> newTeamClasses, required Emitter<EditCompetitionStates> emit}) async {
     for (final selectedClass in selectedTeamClasses) {
       var existingClass = _competition.teamClasses.firstWhere((teamClass) => teamClass.id == selectedClass.id);
       existingClass = existingClass.copyWith(tasks: [...tasks]);
@@ -265,12 +263,12 @@ class EditCompetitionBloc extends Bloc<EditCompetitionEvents, EditCompetitionSta
     _competition = _competition.copyWith(teamClasses: updatedTeams);
   }
   
-  _changeJudicialCode({required int code, required Emitter<EditCompetitionStates> emit}) {
+  Future<void> _changeJudicialCode({required int code, required Emitter<EditCompetitionStates> emit}) async {
     _competition = _competition.copyWith(judicialCode: code);
     emit(EditCompetitionStates.dataLoaded(competition: _competition));
   }
 
-  _changeEnterWithoutAccessCode({required enterWithoutAccessCode, required Emitter<EditCompetitionStates> emit}) {
+  Future<void> _changeEnterWithoutAccessCode({required bool enterWithoutAccessCode, required Emitter<EditCompetitionStates> emit}) async {
     _competition = _competition.copyWith(enterWithoutTeamAccessCode: enterWithoutAccessCode);
     emit(EditCompetitionStates.dataLoaded(competition: _competition));
   }

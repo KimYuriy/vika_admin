@@ -2,10 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vika_admin/components/screens/competition_screen/logic/bloc/edit_competition/edit_competition_bloc.dart';
 import 'package:vika_admin/components/screens/competition_screen/logic/bloc/competition_screen/competition_screen_bloc.dart';
-import 'package:vika_admin/components/screens/competition_screen/logic/data/competition_model.dart';
-import 'package:vika_admin/components/screens/competition_screen/logic/data/team_class/related_task/task_model.dart';
 import 'package:vika_admin/components/screens/competition_screen/logic/data/team_class/related_task/stage_data/stage_model.dart';
-import 'package:vika_admin/components/screens/competition_screen/logic/data/team_class/team_class_model.dart';
 import 'package:vika_admin/components/screens/competition_screen/widgets/common/warning_alert.dart';
 import 'package:vika_admin/components/screens/competition_screen/widgets/tasks_table/args_data/args_data.dart';
 import 'package:vika_admin/components/screens/competition_screen/widgets/tasks_table/widgets/alert_dialogs/dublicate_tasks/bloc/dublicate_tasks_bloc.dart';
@@ -18,6 +15,7 @@ import 'package:vika_admin/components/screens/edit_tasks_screen/widgets/graph/ta
 import 'package:vika_admin/components/screens/emulator_screen/emulator_screen.dart';
 import 'package:vika_admin/components/screens/emulator_screen/logic/bloc/emulator_screen/emulator_screen_bloc.dart';
 import 'package:vika_admin/components/screens/emulator_screen/logic/data/emulator_screen_arguments.dart';
+import 'package:vika_lib/vika_lib.dart';
 
 class TasksTable extends StatefulWidget {
   final CompetitionModel competition;
@@ -189,7 +187,7 @@ class _TasksTableState extends State<TasksTable> {
                         context.read<OperationScreenBloc>().add(CompetitionScreenEvents.createTeamClassPDF(
                           allTasks: teamClasses[currentIndex].tasks,
                           teamClassName: teamClasses[currentIndex].name,
-                          competitionName: widget.competition.name
+                          competitionName: widget.competition.name ?? ''
                         ));
                       },
                       child: const ListTile(
@@ -247,7 +245,7 @@ class _TasksTableState extends State<TasksTable> {
                   allTasks: teamClasses[currentIndex].tasks,
                   teamClassName: teamClasses[currentIndex].name,
                   hasPlot: widget.competition.hasPlot,
-                  competitionName: widget.competition.name,
+                  competitionName: widget.competition.name ?? '',
                   onEditClicked: (id) {
                     onEditClicked(
                       context: context,

@@ -1,4 +1,4 @@
-import 'package:vika_admin/components/screens/competition_screen/logic/data/team_class/related_task/task_model.dart';
+import 'package:vika_lib/vika_lib.dart';
 
 class EmulatorScreenArguments {
   final String className;

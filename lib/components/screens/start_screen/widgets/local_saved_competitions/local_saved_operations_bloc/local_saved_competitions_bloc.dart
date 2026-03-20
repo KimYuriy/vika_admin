@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:vika_admin/components/local/local_storage.dart';
-import 'package:vika_admin/components/screens/start_screen/logic/data/competition_min/competition_min_model.dart';
+import 'package:vika_lib/vika_lib.dart';
 
 part 'local_saved_competitions_events.dart';
 part 'local_saved_competitions_states.dart';

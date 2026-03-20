@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:vika_admin/components/screens/competition_screen/logic/bloc/edit_competition/edit_competition_bloc.dart';
-import 'package:vika_admin/components/network/network_repo.dart';
 import 'package:vika_admin/components/screens/competition_screen/logic/bloc/competition_screen/competition_screen_bloc.dart';
 import 'package:vika_admin/components/local/local_storage.dart';
 import 'package:vika_admin/components/screens/competition_screen/competition_screen.dart';
@@ -16,6 +15,7 @@ import 'package:vika_admin/components/screens/start_screen/logic/bloc/start_scre
 import 'package:vika_admin/components/screens/start_screen/widgets/local_saved_competitions/local_saved_operations_bloc/local_saved_competitions_bloc.dart';
 import 'package:vika_admin/components/screens/start_screen/widgets/server_available_competitions/server_available_competitions_bloc/server_available_competitions_bloc.dart';
 import 'package:vika_admin/components/screens/start_screen/start_screen.dart';
+import 'package:vika_lib/vika_lib.dart';
 
 void main() async {
   MediaKit.ensureInitialized();

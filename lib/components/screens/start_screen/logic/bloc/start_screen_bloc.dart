@@ -4,11 +4,8 @@ import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:vika_admin/components/core/enum/file_type_enum.dart';
-import 'package:vika_admin/components/network/network_repo.dart';
-import 'package:vika_admin/components/screens/competition_screen/logic/data/competition_model.dart';
 import 'package:vika_admin/components/local/local_storage.dart';
-import 'package:vika_admin/components/screens/competition_screen/logic/data/team_class/related_task/uploaded_file/uploaded_file_model.dart';
+import 'package:vika_lib/vika_lib.dart';
 
 part 'start_screen_events.dart';
 part 'start_screen_states.dart';

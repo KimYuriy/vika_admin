@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:vika_admin/components/screens/start_screen/logic/data/competition_min/competition_min_model.dart';
+import 'package:vika_lib/vika_lib.dart';
 
 class AvailableOperation extends StatelessWidget {
   final CompetitionMinModel opsMinData;

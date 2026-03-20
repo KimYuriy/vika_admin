@@ -1,7 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:vika_admin/components/screens/competition_screen/logic/data/team_class/related_task/condition/condition_model.dart';
-import 'package:vika_admin/components/screens/competition_screen/logic/data/team_class/related_task/task_model.dart';
+import 'package:vika_lib/vika_lib.dart';
 
 part 'finish_task_events.dart';
 part 'finish_task_states.dart';

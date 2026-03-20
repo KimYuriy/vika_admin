@@ -2,10 +2,10 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:vika_admin/components/screens/competition_screen/logic/data/team_class/related_task/uploaded_file/uploaded_file_model.dart';
+import 'package:vika_lib/vika_lib.dart';
 
 class FileDownloadManager {
-  static downloadFile({required UploadedFileModel file}) async {
+  static Future<void> downloadFile({required UploadedFileModel file}) async {
     String? filePath;
 
     if (Platform.isLinux || Platform.isMacOS || Platform.isWindows) {

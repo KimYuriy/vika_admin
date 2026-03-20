@@ -2,13 +2,7 @@ import 'dart:io';
 import 'package:path/path.dart' as p;
 
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:vika_admin/components/screens/competition_screen/logic/data/competition_model.dart';
-import 'package:vika_admin/components/screens/competition_screen/logic/data/team_class/related_task/action/action_model.dart';
-import 'package:vika_admin/components/screens/competition_screen/logic/data/team_class/related_task/condition/condition_model.dart';
-import 'package:vika_admin/components/screens/competition_screen/logic/data/team_class/related_task/task_model.dart';
-import 'package:vika_admin/components/screens/competition_screen/logic/data/team_class/related_task/uploaded_file/uploaded_file_model.dart';
-import 'package:vika_admin/components/screens/competition_screen/logic/data/team_class/team_class_model.dart';
-import 'package:vika_admin/components/screens/start_screen/logic/data/competition_min/competition_min_model.dart';
+import 'package:vika_lib/vika_lib.dart';
 
 class LocalStorage {
   final _competitionsBoxName = "vika_admin_edited_competitions";
@@ -28,19 +22,19 @@ class LocalStorage {
       await Hive.initFlutter();
     }
     Hive
-      ..registerAdapter(CompetitionModelAdapter1())
-      ..registerAdapter(TeamClassModelAdapter2())
-      ..registerAdapter(TaskModelAdapter3())
-      ..registerAdapter(ActionModelAdapter4())
-      ..registerAdapter(ConditionModelAdapter5())
-      ..registerAdapter(UploadedFileModelAdapter6());
+      ..registerAdapter(CompetitionModelAdapter())
+      ..registerAdapter(TeamClassModelAdapter())
+      ..registerAdapter(TaskModelAdapter())
+      ..registerAdapter(ActionModelAdapter())
+      ..registerAdapter(ConditionModelAdapter())
+      ..registerAdapter(UploadedFileModelAdapter());
   }
 
   Future<Box<CompetitionModel>> get _competitionsBox async => await Hive.openBox<CompetitionModel>(_competitionsBoxName);
 
   Future<List<CompetitionMinModel>> loadSavedCompetitions() async => _competitionsBox.then((box) => [...box.values].map((competitions) => CompetitionMinModel(
     id: competitions.id,
-    name: competitions.name
+    name: competitions.name ?? ""
   )).toList());
 
   Future<CompetitionModel> loadCompetition({ required int id }) async => _competitionsBox.then((box) => box.get(id)!);

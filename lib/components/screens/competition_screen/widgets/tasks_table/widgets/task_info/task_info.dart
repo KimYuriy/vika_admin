@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:vika_admin/components/screens/competition_screen/logic/data/team_class/related_task/task_model.dart';
 import 'package:vika_admin/components/screens/edit_tasks_screen/widgets/audio_tile.dart';
 import 'package:vika_admin/components/screens/edit_tasks_screen/widgets/image_tile.dart';
+import 'package:vika_lib/vika_lib.dart';
 
 class TaskInfo extends StatefulWidget {
   final TaskModel task;

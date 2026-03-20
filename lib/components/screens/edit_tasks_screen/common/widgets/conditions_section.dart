@@ -1,9 +1,9 @@
 ﻿import 'package:dropdown_textfield/dropdown_textfield.dart';
 import 'package:flutter/material.dart';
-import 'package:vika_admin/components/screens/competition_screen/logic/data/team_class/related_task/action/action_model.dart';
 import 'package:vika_admin/components/screens/edit_tasks_screen/widgets/condition_tile.dart';
 import 'package:vika_admin/components/screens/edit_tasks_screen/common/widgets/all_conditions_required_checkbox.dart';
 import 'package:vika_admin/components/screens/edit_tasks_screen/widgets/inherited/edit_task_inherited.dart';
+import 'package:vika_lib/vika_lib.dart';
 
 class ConditionsSection extends StatefulWidget {
   const ConditionsSection({super.key});

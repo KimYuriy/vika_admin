@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:vika_admin/components/screens/competition_screen/logic/data/team_class/related_task/task_model.dart';
+import 'package:vika_lib/vika_lib.dart';
 
 part 'stage_model.freezed.dart';
 

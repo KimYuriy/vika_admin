@@ -6,14 +6,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:pdf/widgets.dart';
-import 'package:vika_admin/components/core/enum/file_type_enum.dart';
 import 'package:vika_admin/components/local/local_storage.dart';
-import 'package:vika_admin/components/network/network_repo.dart';
-import 'package:vika_admin/components/network/server_media/server_media_model.dart';
-import 'package:vika_admin/components/screens/competition_screen/logic/data/competition_model.dart';
-import 'package:vika_admin/components/screens/competition_screen/logic/data/team_class/related_task/task_model.dart';
-import 'package:vika_admin/components/screens/competition_screen/logic/data/team_class/team_class_model.dart';
 import 'package:vika_admin/components/screens/competition_screen/logic/pdf/pdf_generator.dart';
+import 'package:vika_lib/vika_lib.dart';
 
 part 'competition_screen_states.dart';
 part 'competition_screen_events.dart';
@@ -39,11 +34,11 @@ class OperationScreenBloc extends Bloc<CompetitionScreenEvents, CompetitionScree
     });
   }
 
-  _exportCompetition({ required CompetitionModel competition, required Emitter<CompetitionScreenStates> emit, bool shouldEmit = true }) async {
+  Future<void> _exportCompetition({ required CompetitionModel competition, required Emitter<CompetitionScreenStates> emit, bool shouldEmit = true }) async {
     if (shouldEmit) {
       emit(const CompetitionScreenStates.exporting());
     }
-    final opsName = removeSymbols(input: competition.name.split(' ').join('_'));
+    final opsName = removeSymbols(input: competition.name?.split(' ').join('_') ?? "");
     final year = DateTime.now().year;
     final contentBytes = utf8.encode(jsonEncode(competition.toJson()));
     final compressedOperation = gzip.encode(contentBytes);
@@ -62,7 +57,7 @@ class OperationScreenBloc extends Bloc<CompetitionScreenEvents, CompetitionScree
     }
   }
 
-  _uploadCompetition({ required CompetitionModel competition, required bool saveToStorage, required Emitter<CompetitionScreenStates> emit }) async {
+  Future<void> _uploadCompetition({ required CompetitionModel competition, required bool saveToStorage, required Emitter<CompetitionScreenStates> emit }) async {
     List<ServerMediaModel> serverImages = [];
     List<ServerMediaModel> serverAudios = [];
     
@@ -110,7 +105,7 @@ class OperationScreenBloc extends Bloc<CompetitionScreenEvents, CompetitionScree
     }
   }
 
-  _saveCompetitionLocally({required competition, required Emitter<CompetitionScreenStates> emit}) async {
+  Future<void> _saveCompetitionLocally({required competition, required Emitter<CompetitionScreenStates> emit}) async {
     emit(const CompetitionScreenStates.saving());
     await _localStorageService.saveCompetition(competition: competition);
     emit(const CompetitionScreenStates.savedSuccessfully());
@@ -144,7 +139,7 @@ class OperationScreenBloc extends Bloc<CompetitionScreenEvents, CompetitionScree
     }
   }
   
-  _createTeamClassPDF({required List<TaskModel> tasks, required String competitionName, required String className, required Emitter<CompetitionScreenStates> emit}) async {
+  Future<void> _createTeamClassPDF({required List<TaskModel> tasks, required String competitionName, required String className, required Emitter<CompetitionScreenStates> emit}) async {
     emit(const CompetitionScreenStates.exportingToPDF());
     final pdf = await pdfGenerator.generateTeamClassPDF(tasks: tasks, teamClassName: className, competitionName: competitionName);
     await _savePDF(fileName: '${removeSymbols(input: competitionName.split(' ').join('_'))}_${className}_все_задания.pdf', pdf: pdf, emit: emit);

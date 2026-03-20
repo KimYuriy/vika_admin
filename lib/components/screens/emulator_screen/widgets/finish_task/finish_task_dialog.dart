@@ -3,9 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vika_admin/components/core/widgets/custom_button/cancel_button.dart';
 import 'package:vika_admin/components/core/widgets/custom_button/parent/neutral_button.dart';
 import 'package:vika_admin/components/core/widgets/custom_button/parent/positive_button.dart';
-import 'package:vika_admin/components/screens/competition_screen/logic/data/team_class/related_task/task_model.dart';
 import 'package:vika_admin/components/screens/emulator_screen/logic/bloc/emulator_screen/emulator_screen_bloc.dart';
 import 'package:vika_admin/components/screens/emulator_screen/logic/bloc/finish_task/finish_task_bloc.dart';
+import 'package:vika_lib/vika_lib.dart';
 
 class FinishTaskDialog extends StatelessWidget {
   final TaskModel newTask;

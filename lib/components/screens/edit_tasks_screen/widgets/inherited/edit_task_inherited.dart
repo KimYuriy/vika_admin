@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:vika_admin/components/screens/competition_screen/logic/data/team_class/related_task/action/action_model.dart';
 import 'package:vika_admin/components/screens/competition_screen/logic/data/team_class/related_task/prev_task/prev_task_model.dart';
-import 'package:vika_admin/components/screens/competition_screen/logic/data/team_class/related_task/task_model.dart';
+import 'package:vika_lib/vika_lib.dart';
 
 class EditTaskInherited extends InheritedWidget {
   final bool hasPlot;

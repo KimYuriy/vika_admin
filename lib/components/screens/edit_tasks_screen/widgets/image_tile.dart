@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:vika_admin/components/core/utils/file_download_manager.dart';
 import 'package:vika_admin/components/core/widgets/image_expanded_dialog.dart';
-import 'package:vika_admin/components/screens/competition_screen/logic/data/team_class/related_task/uploaded_file/uploaded_file_model.dart';
 import 'package:vika_admin/components/screens/edit_tasks_screen/widgets/inherited/edit_task_inherited.dart';
+import 'package:vika_lib/vika_lib.dart';
 
 class ImageTile extends StatelessWidget {
   final UploadedFileModel image;

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:vika_admin/components/screens/competition_screen/logic/data/team_class/related_task/action/action_model.dart';
 import 'package:vika_admin/components/screens/edit_tasks_screen/widgets/inherited/edit_task_inherited.dart';
+import 'package:vika_lib/vika_lib.dart';
 
 class AdditionalActionTile extends StatefulWidget {
   final ActionModel action;

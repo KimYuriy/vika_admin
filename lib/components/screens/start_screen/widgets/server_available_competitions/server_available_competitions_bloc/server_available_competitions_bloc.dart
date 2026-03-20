@@ -3,8 +3,7 @@ import 'dart:developer';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
-import 'package:vika_admin/components/network/network_repo.dart';
-import 'package:vika_admin/components/screens/start_screen/logic/data/competition_min/competition_min_model.dart';
+import 'package:vika_lib/vika_lib.dart';
 
 part 'server_available_competitions_events.dart';
 part 'server_available_competitions_states.dart';
@@ -31,7 +30,7 @@ class ServerAvailableCompetitionsBloc extends Bloc<ServerAvailableCompetitonsEve
         emit(const ServerAvailableCompetitionsStates.error(message: 'отсутствует интернет-соединение'));
         return;
       }
-      final allCompetitions = await _networkRepo.loadAllCompetitions();
+      final allCompetitions = await _networkRepo.getAllCompetitions();
       log(allCompetitions.toString());
       emit(ServerAvailableCompetitionsStates.competitionsLoaded(competitions: allCompetitions));
     } catch (e) {

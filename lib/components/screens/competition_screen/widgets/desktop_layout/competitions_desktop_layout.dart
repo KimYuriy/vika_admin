@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vika_admin/components/screens/competition_screen/logic/bloc/edit_competition/edit_competition_bloc.dart';
-import 'package:vika_admin/components/screens/competition_screen/logic/data/competition_model.dart';
 import 'package:vika_admin/components/screens/competition_screen/widgets/edit_operation_name/edit_operation_name_row.dart';
 import 'package:vika_admin/components/screens/competition_screen/widgets/judicial_access_code/judicial_access_code.dart';
 import 'package:vika_admin/components/screens/competition_screen/widgets/tasks_table/tasks_table.dart';
 import 'package:vika_admin/components/screens/competition_screen/widgets/team_classes/team_classes_list.dart';
+import 'package:vika_lib/vika_lib.dart';
 
 class CompetitionsDesktopLayout extends StatelessWidget {
   final CompetitionModel competition;
@@ -27,7 +27,7 @@ class CompetitionsDesktopLayout extends StatelessWidget {
             child: Column(
               children: [
                 EditOperationNameRow(
-                  name: competition.name,
+                  name: competition.name ?? '',
                   onEditName: (value) => bloc.add(EditCompetitionEvents.changeCompetitionName(value: value))
                 ),
                 const Divider(),

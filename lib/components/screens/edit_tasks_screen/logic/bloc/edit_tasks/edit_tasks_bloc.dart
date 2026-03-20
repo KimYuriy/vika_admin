@@ -7,11 +7,8 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:vika_admin/components/core/utils/task_utils.dart';
-import 'package:vika_admin/components/screens/competition_screen/logic/data/team_class/related_task/action/action_model.dart';
-import 'package:vika_admin/components/screens/competition_screen/logic/data/team_class/related_task/condition/condition_model.dart';
-import 'package:vika_admin/components/screens/competition_screen/logic/data/team_class/related_task/task_model.dart';
-import 'package:vika_admin/components/screens/competition_screen/logic/data/team_class/related_task/uploaded_file/uploaded_file_model.dart';
 import 'package:vika_admin/components/core/utils/general_utils.dart';
+import 'package:vika_lib/vika_lib.dart';
 
 part 'edit_tasks_events.dart';
 part 'edit_tasks_states.dart';

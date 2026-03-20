@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:vika_admin/components/screens/competition_screen/logic/data/team_class/related_task/task_model.dart';
 import 'package:vika_admin/components/screens/competition_screen/widgets/tasks_table/widgets/alert_dialogs/dublicate_tasks/data/team_class_min.dart';
 import 'package:vika_admin/components/core/utils/general_utils.dart';
+import 'package:vika_lib/vika_lib.dart';
 
 part 'dublicate_tasks_events.dart';
 part 'dublicate_tasks_states.dart';

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:vika_admin/components/core/widgets/closable_snackbar.dart';
 import 'package:vika_admin/components/core/widgets/custom_button/parent/neutral_button.dart';
 import 'package:vika_admin/components/screens/competition_screen/widgets/desktop_layout/competitions_desktop_layout.dart';
 import 'package:vika_admin/components/screens/competition_screen/logic/bloc/edit_competition/edit_competition_bloc.dart';
@@ -103,27 +104,12 @@ class _CompetitionScreenState extends State<CompetitionScreen> {
         saving: () => showPersistentSnackbar(message: "Идёт локальное сохранение..."),
         savedSuccessfully: () {
           hidePersistentSnackbar();
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              duration: const Duration(seconds: 1),
-              content: const Text("Сохранено локально!"),
-              action: SnackBarAction(
-                label: "Свернуть",
-                onPressed: () => ScaffoldMessenger.of(context).removeCurrentSnackBar()
-              ),
-            )
-          );
+          ScaffoldMessenger.of(context).showSnackBar(getClosableSnackbar(text: "Сохранено локально!"));
           return null;
         },
         errorSaving: () {
           hidePersistentSnackbar();
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: const Text("Не удалось сохранить локально"),
-            action: SnackBarAction(
-              label: "Свернуть",
-              onPressed: () => ScaffoldMessenger.of(context).removeCurrentSnackBar()
-            ),
-          ));
+          ScaffoldMessenger.of(context).showSnackBar(getClosableSnackbar(text: "Не удалось сохранить локально"));
           return null;
         },
         exporting: () => showPersistentSnackbar(message: "Идёт экспорт на устройство..."),
@@ -151,24 +137,12 @@ class _CompetitionScreenState extends State<CompetitionScreen> {
         exportingToPDF: () => showPersistentSnackbar(message: "Идет экспорт в PDF-файл..."),
         successfullyExportedToPDF: () {
           hidePersistentSnackbar();
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: const Text("Экспортировано в PDF-файл!"),
-            action: SnackBarAction(
-              label: "Свернуть",
-              onPressed: () => ScaffoldMessenger.of(context).removeCurrentSnackBar()
-            ),
-          ));
+          ScaffoldMessenger.of(context).showSnackBar(getClosableSnackbar(text: "Экспортировано в PDF-файл!"));
           return null;
         },
         errorExportingToPDF: () {
           hidePersistentSnackbar();
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: const Text("Не удалось экспортировать в PDF-файл"),
-            action: SnackBarAction(
-              label: "Свернуть",
-              onPressed: () => ScaffoldMessenger.of(context).removeCurrentSnackBar()
-            ),
-          ));
+          ScaffoldMessenger.of(context).showSnackBar(getClosableSnackbar(text: "Не удалось экспортировать в PDF-файл"));
           return null;
         }
       ),
@@ -193,10 +167,10 @@ class _CompetitionScreenState extends State<CompetitionScreen> {
                 itemBuilder: (context) => [
                   PopupMenuItem(
                     onTap: () {
-                      if (competition.name.isNotEmpty) {
+                      if ((competition.name ?? '').isNotEmpty) {
                         context.read<OperationScreenBloc>().add(CompetitionScreenEvents.saveCompetitionLocally(competition: competition));
                       } else {
-                        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Нельзя сохранить соревнования с пустым именем!")));
+                        ScaffoldMessenger.of(context).showSnackBar(getClosableSnackbar(text: "Нельзя сохранить соревнования с пустым именем!"));
                       }
                     },
                     child: const ListTile(
@@ -206,7 +180,7 @@ class _CompetitionScreenState extends State<CompetitionScreen> {
                   ),
                   PopupMenuItem(
                     onTap: () {
-                      if (competition.name.isNotEmpty) {
+                      if ((competition.name ?? '').isNotEmpty) {
                         showDialog(
                           context: context,
                           builder: (context) => warningAlertDialog(
@@ -216,7 +190,7 @@ class _CompetitionScreenState extends State<CompetitionScreen> {
                           ),
                         );
                       } else {
-                        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Нельзя экспортировать соревнования с пустым именем!")));
+                        ScaffoldMessenger.of(context).showSnackBar(getClosableSnackbar(text: "Нельзя экспортировать соревнования с пустым именем!"));
                       }
                     },
                     child: const ListTile(
@@ -226,11 +200,11 @@ class _CompetitionScreenState extends State<CompetitionScreen> {
                   ),
                   PopupMenuItem(
                     onTap: () {
-                      if (competition.name.isNotEmpty) {
+                      if ((competition.name ?? '').isNotEmpty) {
                         showDialog(
                           context: context,
                           builder: (context) => SaveToServerAlertDialog(
-                            operationName: competition.name,
+                            operationName: competition.name ?? '',
                             onSavePressed: (saveToStorage) => context.read<OperationScreenBloc>().add(CompetitionScreenEvents.uploadCompetition(
                               competition: competition,
                               saveToStorage: saveToStorage
@@ -238,7 +212,7 @@ class _CompetitionScreenState extends State<CompetitionScreen> {
                           ),
                         );
                       } else {
-                        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Нельзя загрузить на сервер соревнования с пустым именем!")));
+                        ScaffoldMessenger.of(context).showSnackBar(getClosableSnackbar(text: "Нельзя загрузить на сервер соревнования с пустым именем!"));
                       }
                     },
                     child: const ListTile(
