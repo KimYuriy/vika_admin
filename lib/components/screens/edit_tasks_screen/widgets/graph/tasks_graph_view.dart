@@ -171,17 +171,20 @@ class _TasksGraphViewState extends State<TasksGraphView> {
     final tasks = [...widget.tasks];
     _calculateNodes(tasks: tasks);
     return tasks.isNotEmpty
-    ? InteractiveViewer(
-      boundaryMargin: const EdgeInsets.all(50),
-      constrained: false,
-      scaleEnabled: false,
-      child: GraphView(
-        graph: graph,
-        algorithm: SugiyamaAlgorithm(SugiyamaConfiguration()..orientation = SugiyamaConfiguration.ORIENTATION_TOP_BOTTOM),
-        builder: (node) {
-          final task = node.key!.value as TaskModel;
-          return nodeWidget(context: context, task: task);
-        }
+    ? MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: InteractiveViewer(
+        boundaryMargin: const EdgeInsets.all(50),
+        constrained: false,
+        scaleEnabled: false,
+        child: GraphView(
+          graph: graph,
+          algorithm: SugiyamaAlgorithm(SugiyamaConfiguration()..orientation = SugiyamaConfiguration.ORIENTATION_TOP_BOTTOM),
+          builder: (node) {
+            final task = node.key!.value as TaskModel;
+            return nodeWidget(context: context, task: task);
+          }
+        ),
       ),
     )
     : const Text('Добавьте задание для отображения графа');

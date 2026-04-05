@@ -127,16 +127,6 @@ class _TasksTableState extends State<TasksTable> {
                         context: context,
                         teamClasses: teamClasses
                       );
-                      // final bloc = context.read<EditTasksBloc>();
-                      // bloc.add(EditTasksEvents.setData(tasks: teamClasses[currentIndex].tasks));
-                      // Navigator.pushNamed(context, EditTasksScreen.route, arguments: EditTaskScreenArguments(
-                      //   className: teamClasses[currentIndex].name,
-                      //   teamClassID: teamClasses[currentIndex].id,
-                      //   hasPlot: widget.competition.hasPlot
-                      // )).then((_) {
-                      //   bloc.add(const EditTasksEvents.clearData());
-                      //   }
-                      // );
                     },
                     child: const ListTile(
                       leading: Icon(Icons.edit_note),

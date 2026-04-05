@@ -1,4 +1,4 @@
-import 'dart:developer';
+import 'dart:math';
 
 import 'package:vika_admin/components/screens/competition_screen/logic/data/team_class/related_task/prev_task/prev_task_model.dart';
 import 'package:vika_lib/vika_lib.dart';
@@ -42,61 +42,47 @@ class TaskUtils {
     for (final id in previousTasksIDs) {
       processTask(id: id);
     }
-    
-    for (final action in allActions) {
-      log(action.name);
-    }
 
     return allActions.toSet().toList();
   }
 
   static List<TaskModel> sortBySerialNumber({required List<TaskModel> allTasks}) {
-    final sortedTasks = [...allTasks];
+    // Вспомогательная функция: парсит serialNumber в список целых чисел
+    List<int> parse(String? serial) {
+      if (serial == null || serial.trim().isEmpty) return [999999];
 
-    bool isEndOrInvalid(TaskModel t) {
-      final serial = t.serialNumber;
-      final isEmptySerial = serial == null || serial.trim().isEmpty;
-      final isEnding = (t.isEnding == true);
-      return isEmptySerial || isEnding;
-    }
+      // Заменяем запятые на точки и разбиваем
+      final parts = serial.replaceAll(',', '.').split('.');
 
-    double parseSerial(TaskModel t) {
-      final s = t.serialNumber?.trim() ?? '';
-      return double.tryParse(s) ?? double.maxFinite;
-    }
-
-    sortedTasks.sort((a, b) {
-      final aEnd = isEndOrInvalid(a);
-      final bEnd = isEndOrInvalid(b);
-
-      if (aEnd && !bEnd) return 1;  // a goes after b
-      if (!aEnd && bEnd) return -1; // a goes before b
-
-      if (!aEnd && !bEnd) {
-        // Both valid -> sort by numeric serialNumber
-        final aNum = parseSerial(a);
-        final bNum = parseSerial(b);
-        return aNum.compareTo(bNum);
+      final result = <int>[];
+      for (final part in parts) {
+        if (part.isEmpty) continue;
+        final num = int.tryParse(part);
+        if (num == null || num < 0) return [999999]; // Невалидное значение — в конец
+        result.add(num);
       }
+      return result.isEmpty ? [999999] : result;
+    }
 
-      // Both should go to the end. Provide a deterministic tie-breaker.
-      final aNum = parseSerial(a);
-      final bNum = parseSerial(b);
-      final byNum = aNum.compareTo(bNum);
-      if (byNum != 0) return byNum;
-      return a.id.compareTo(b.id);
-    });
+    // Сравнение двух списков номеров
+    int compare(List<int> a, List<int> b) {
+      final len = max(a.length, b.length);
+      for (int i = 0; i < len; i++) {
+        final partA = i < a.length ? a[i] : 0;
+        final partB = i < b.length ? b[i] : 0;
+        if (partA != partB) {
+          return partA.compareTo(partB);
+        }
+      }
+      return 0;
+    }
 
-    return sortedTasks;
+    // Создаём копию списка и сортируем
+    return List<TaskModel>.from(allTasks)
+      ..sort((a, b) {
+        final aKey = parse(a.serialNumber);
+        final bKey = parse(b.serialNumber);
+        return compare(aKey, bKey);
+      });
   }
-
-  //   static List<TaskModel> sortBySerialNumber({required List<TaskModel> allTasks}) {
-  //   final sortedTasks = [...allTasks];
-  //   sortedTasks.sort((a, b) {
-  //     final aNum = double.tryParse(a.serialNumber ?? '') ?? 0;
-  //     final bNum = double.tryParse(b.serialNumber ?? '') ?? 0;
-  //     return aNum.compareTo(bNum);
-  //   });
-  //   return sortedTasks;
-  // }
 }

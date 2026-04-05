@@ -28,7 +28,10 @@ class _AdditionalActionsSectionState extends State<AdditionalActionsSection> {
             ),
           ),
           trailing: IconButton(
-            onPressed: () => data.onAddAction(data.task.id, _controller.value.text),
+            onPressed: () {
+              data.onAddAction(data.task.id, _controller.value.text);
+              _controller.clear();
+            },
             icon: const Icon(Icons.add),
           ),
         ),

@@ -23,6 +23,8 @@ class EditTasksScreen extends StatefulWidget {
 class _EditTasksScreenState extends State<EditTasksScreen> with TickerProviderStateMixin, AutomaticKeepAliveClientMixin<EditTasksScreen> {
   TabController? _tabController;
   int _currentTabIndex = 0;
+  int? _taskID;
+  bool _shouldSelectInitialTab = true;
     
   @override
   bool get wantKeepAlive => true;
@@ -41,6 +43,8 @@ class _EditTasksScreenState extends State<EditTasksScreen> with TickerProviderSt
 
     final args = ModalRoute.of(context)!.settings.arguments as EditTaskScreenArguments;
     final bloc = context.read<EditTasksBloc>();
+
+    _taskID = args.taskID;
 
     return SafeArea(
       child: BlocConsumer<EditTasksBloc, EditTasksStates>(
@@ -66,9 +70,12 @@ class _EditTasksScreenState extends State<EditTasksScreen> with TickerProviderSt
               _currentTabIndex = 0;
             }
 
-            if (args.taskID != null) {
-              final taskIndex = tasks.indexWhere((item) => item.id == args.taskID);
-              _currentTabIndex = taskIndex;
+            if (_shouldSelectInitialTab && _taskID != null) {
+              final taskIndex = tasks.indexWhere((item) => item.id == _taskID);
+              if (taskIndex != -1) {
+                _currentTabIndex = taskIndex;
+                _shouldSelectInitialTab = false;
+              }
             }
 
             if (tasks.isNotEmpty && _currentTabIndex != 0) {
@@ -136,7 +143,10 @@ class _EditTasksScreenState extends State<EditTasksScreen> with TickerProviderSt
                     controller: _tabController,
                     isScrollable: true,
                     onTap: (index) {
-                      setState(() => _currentTabIndex = index);
+                      setState(() {
+                        _shouldSelectInitialTab = false; // ← блокируем автовыбор по _taskID
+                        _currentTabIndex = index;
+                    });
                       bloc.add(const EditTasksEvents.emitCurrentData());
                     },
                     tabs: List.generate(

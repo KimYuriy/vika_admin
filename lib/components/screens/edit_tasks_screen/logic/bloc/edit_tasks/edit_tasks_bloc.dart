@@ -68,6 +68,7 @@ class EditTasksBloc extends Bloc<EditTasksEvents, EditTasksStates> {
     if (tasks.isEmpty) {
       tasks = [TaskModel(id: GeneralUtils.generateID())];
     }
+    tasks = [...TaskUtils.sortBySerialNumber(allTasks: tasks)];
     emit(EditTasksStates.loaded(tasks: tasks));
   }
   
