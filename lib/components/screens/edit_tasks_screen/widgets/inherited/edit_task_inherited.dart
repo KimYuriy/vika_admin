@@ -18,6 +18,14 @@ class EditTaskInherited extends InheritedWidget {
   final void Function(int taskID, String mainBriefing) onMainBriefingChanged;
   final void Function(int taskID, String alternativeBriefing) onAlternativeBriefingChanged;
   final void Function(int taskID, String formalBriefing) onFormalBriefingChanged;
+  final void Function(int taskID) onAddHiddenBriefing;
+  final void Function(int taskID) onDeleteHiddenBriefing;
+  final void Function(int taskID, String text) onHiddenBriefingTextChanged;
+  final void Function(int taskID) onAddHiddenImages;
+  final void Function(int taskID, int imageID) onDeleteHiddenImage;
+  final void Function(int taskID) onAddHiddenAudios;
+  final void Function(int taskID, int audioID, String name) onChangeHiddenAudioName;
+  final void Function(int taskID, int audioID) onDeleteHiddenAudio;
   final void Function(int taskID, String enemyInfo) onEnemyInfoChanged;
   final void Function(int taskID) onAddImages;
   final void Function(int taskID, int imageID) onDeleteImage;
@@ -46,6 +54,14 @@ class EditTaskInherited extends InheritedWidget {
     required this.onMainBriefingChanged,
     required this.onAlternativeBriefingChanged,
     required this.onFormalBriefingChanged,
+    required this.onAddHiddenBriefing,
+    required this.onDeleteHiddenBriefing,
+    required this.onHiddenBriefingTextChanged,
+    required this.onAddHiddenImages,
+    required this.onDeleteHiddenImage,
+    required this.onAddHiddenAudios,
+    required this.onChangeHiddenAudioName,
+    required this.onDeleteHiddenAudio,
     required this.onEnemyInfoChanged,
     required this.onAddImages,
     required this.onDeleteImage,

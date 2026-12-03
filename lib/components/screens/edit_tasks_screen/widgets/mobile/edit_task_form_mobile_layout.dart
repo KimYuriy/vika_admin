@@ -36,6 +36,8 @@ class EditTaskFormMobileLayout extends StatelessWidget {
             padding: EdgeInsets.symmetric(vertical: 10),
             child: FormalBriefingField(),
           ),
+          const HiddenBriefingSection(),
+          const SizedBox(height: 10),
           if (!data.task.isEnding)
             const EnemyInfoField(),
           const Padding(

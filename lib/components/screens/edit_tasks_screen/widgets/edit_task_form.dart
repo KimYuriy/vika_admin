@@ -8,6 +8,7 @@ import 'package:vika_admin/components/screens/edit_tasks_screen/common/widgets/c
 import 'package:vika_admin/components/screens/edit_tasks_screen/common/widgets/ending_checkbox.dart';
 import 'package:vika_admin/components/screens/edit_tasks_screen/common/widgets/enemy_info_field.dart';
 import 'package:vika_admin/components/screens/edit_tasks_screen/common/widgets/formal_briefing_field.dart';
+import 'package:vika_admin/components/screens/edit_tasks_screen/common/widgets/hidden_briefing_section.dart';
 import 'package:vika_admin/components/screens/edit_tasks_screen/common/widgets/location_field.dart';
 import 'package:vika_admin/components/screens/edit_tasks_screen/common/widgets/main_briefing_field.dart';
 import 'package:vika_admin/components/screens/edit_tasks_screen/common/widgets/pass_code_field.dart';

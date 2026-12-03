@@ -11,11 +11,15 @@ import 'package:vika_lib/vika_lib.dart';
 class AudioTile extends StatefulWidget {
   final UploadedFileModel audio;
   final int? taskID;
+  final void Function(int audioID, String name)? onNameChanged;
+  final void Function(int audioID)? onDelete;
 
   const AudioTile({
     super.key,
     required this.audio,
-    this.taskID
+    this.taskID,
+    this.onNameChanged,
+    this.onDelete,
   });
 
   @override
@@ -96,7 +100,12 @@ class _AudioTileState extends State<AudioTile> {
           labelText: 'Название аудиозаписи',
           suffixIcon: IconButton(
             onPressed: () {
-              data?.onChangeAudioName(widget.taskID!, widget.audio.id, '${_controller.value.text}.$ext');
+              final newName = '${_controller.value.text}.$ext';
+              if (widget.onNameChanged != null) {
+                widget.onNameChanged!(widget.audio.id, newName);
+              } else {
+                data?.onChangeAudioName(widget.taskID!, widget.audio.id, newName);
+              }
               setState(() => _editingName = false);
             },
             icon: const Icon(Icons.done)
@@ -104,7 +113,7 @@ class _AudioTileState extends State<AudioTile> {
         ),
       )
       : Text(widget.audio.name),
-      trailing: widget.taskID != null
+      trailing: widget.taskID != null || widget.onDelete != null
       ? PopupMenuButton(
         tooltip: 'Доп. действия',
         itemBuilder: (_) => [
@@ -125,7 +134,13 @@ class _AudioTileState extends State<AudioTile> {
             )
           ),
           PopupMenuItem(
-            onTap: () => data?.onDeleteAudio(widget.taskID!, widget.audio.id),
+            onTap: () {
+              if (widget.onDelete != null) {
+                widget.onDelete!(widget.audio.id);
+              } else {
+                data?.onDeleteAudio(widget.taskID!, widget.audio.id);
+              }
+            },
             child: const ListTile(
               leading: Icon(Icons.delete, color: Colors.red),
               title: Text('Удалить')

@@ -24,6 +24,7 @@ class LocalStorage {
     Hive
       ..registerAdapter(CompetitionModelAdapter())
       ..registerAdapter(TeamClassModelAdapter())
+      ..registerAdapter(HiddenBriefingModelAdapter())
       ..registerAdapter(TaskModelAdapter())
       ..registerAdapter(ActionModelAdapter())
       ..registerAdapter(ConditionModelAdapter())

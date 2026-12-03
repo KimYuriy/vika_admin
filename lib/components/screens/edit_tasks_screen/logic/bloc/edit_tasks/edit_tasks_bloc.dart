@@ -32,6 +32,14 @@ class EditTasksBloc extends Bloc<EditTasksEvents, EditTasksStates> {
         changeMainBriefing: (id, briefing) => _changeMainBriefing(id: id, briefing: briefing),
         changeAlternativeBriefing: (id, briefing) => _changeAlternativeBriefing(id: id, briefing: briefing),
         changeFormalBriefing: (id, briefing) => _changeFormalBriefing(id: id, briefing: briefing),
+        addHiddenBriefing: (id) => _addHiddenBriefing(id: id, emit: emit),
+        deleteHiddenBriefing: (id) => _deleteHiddenBriefing(id: id, emit: emit),
+        changeHiddenBriefingText: (id, text) => _changeHiddenBriefingText(id: id, text: text),
+        addHiddenImages: (id) => _addHiddenImages(id: id, emit: emit),
+        deleteHiddenImage: (taskID, imageID) => _deleteHiddenImage(taskID: taskID, imageID: imageID, emit: emit),
+        addHiddenAudios: (id) => _addHiddenAudios(id: id, emit: emit),
+        changeHiddenAudioName: (taskID, audioID, name) => _changeHiddenAudioName(taskID: taskID, audioID: audioID, name: name, emit: emit),
+        deleteHiddenAudio: (taskID, audioID) => _deleteHiddenAudio(taskID: taskID, audioID: audioID, emit: emit),
         changeEnemyInfo: (id, info) => _changeEnemyInfo(id: id, info: info),
         changeLocation: (id, location) => _changeLocation(id: id, location: location),
         changePassCode: (id, code) => _changePassCode(id: id, code: code),
@@ -125,6 +133,161 @@ class EditTasksBloc extends Bloc<EditTasksEvents, EditTasksStates> {
     final index = updatedTasks.indexWhere((item) => item.id == id);
     updatedTasks[index] = updatedTasks[index].copyWith(formalBriefing: briefing);
     tasks = [...updatedTasks];
+  }
+
+  _addHiddenBriefing({required int id, required Emitter<EditTasksStates> emit}) {
+    final updatedTasks = [...tasks];
+    final index = updatedTasks.indexWhere((item) => item.id == id);
+    updatedTasks[index] = updatedTasks[index].copyWith(hiddenBriefing: const HiddenBriefingModel());
+    tasks = [...TaskUtils.sortBySerialNumber(allTasks: updatedTasks)];
+    emit(EditTasksStates.loaded(tasks: tasks));
+  }
+
+  _deleteHiddenBriefing({required int id, required Emitter<EditTasksStates> emit}) {
+    final updatedTasks = [...tasks];
+    final index = updatedTasks.indexWhere((item) => item.id == id);
+    updatedTasks[index] = updatedTasks[index].copyWith(hiddenBriefing: null);
+    tasks = [...TaskUtils.sortBySerialNumber(allTasks: updatedTasks)];
+    emit(EditTasksStates.loaded(tasks: tasks));
+  }
+
+  _changeHiddenBriefingText({required int id, required String text}) {
+    final updatedTasks = [...tasks];
+    final index = updatedTasks.indexWhere((item) => item.id == id);
+    final hidden = updatedTasks[index].hiddenBriefing;
+    if (hidden == null) {
+      return;
+    }
+    updatedTasks[index] = updatedTasks[index].copyWith(hiddenBriefing: hidden.copyWith(text: text));
+    tasks = [...updatedTasks];
+  }
+
+  _addHiddenImages({required int id, required Emitter<EditTasksStates> emit}) async {
+    try {
+      const maxImageSize = 2;
+
+      final updatedTasks = [...tasks];
+      final index = updatedTasks.indexWhere((item) => item.id == id);
+      final hidden = updatedTasks[index].hiddenBriefing;
+      if (hidden == null) {
+        return;
+      }
+
+      final result = await FilePicker.platform.pickFiles(
+        type: FileType.image,
+        allowMultiple: true
+      );
+      if (result == null || result.files.isEmpty) {
+        return;
+      }
+      List<UploadedFileModel> uploadedImages = [];
+      for (final imagePath in result.paths) {
+        final imageFile = File(imagePath!);
+        if (imageFile.lengthSync() > maxImageSize * 1024 * 1024) {
+          continue;
+        }
+        final encodedImage = imageFile.readAsBytesSync();
+        uploadedImages.add(UploadedFileModel(
+          id: GeneralUtils.generateID(),
+          name: path.basename(imagePath),
+          stringifiedUint8ListFile: base64.encode(encodedImage)
+        ));
+      }
+      if (uploadedImages.isNotEmpty) {
+        updatedTasks[index] = updatedTasks[index].copyWith(
+          hiddenBriefing: hidden.copyWith(images: [...hidden.images, ...uploadedImages])
+        );
+      }
+      tasks = [...TaskUtils.sortBySerialNumber(allTasks: updatedTasks)];
+      emit(EditTasksStates.loaded(tasks: tasks));
+    } catch (e) {
+      log("Ошибка чтения файла: $e", name: "EditTasksBloc:_addHiddenImages");
+    }
+  }
+
+  _deleteHiddenImage({required int taskID, required int imageID, required Emitter<EditTasksStates> emit}) {
+    final updatedTasks = [...tasks];
+    final index = updatedTasks.indexWhere((item) => item.id == taskID);
+    final hidden = updatedTasks[index].hiddenBriefing;
+    if (hidden == null) {
+      return;
+    }
+    final images = [...hidden.images]..removeWhere((item) => item.id == imageID);
+    updatedTasks[index] = updatedTasks[index].copyWith(hiddenBriefing: hidden.copyWith(images: images));
+    tasks = [...TaskUtils.sortBySerialNumber(allTasks: updatedTasks)];
+    emit(EditTasksStates.loaded(tasks: tasks));
+  }
+
+  _addHiddenAudios({required int id, required Emitter<EditTasksStates> emit}) async {
+    try {
+      const maxAudioSize = 1;
+
+      final updatedTasks = [...tasks];
+      final index = updatedTasks.indexWhere((item) => item.id == id);
+      final hidden = updatedTasks[index].hiddenBriefing;
+      if (hidden == null) {
+        return;
+      }
+
+      final result = await FilePicker.platform.pickFiles(
+        type: FileType.audio,
+        allowMultiple: true
+      );
+      if (result == null || result.files.isEmpty) {
+        return;
+      }
+
+      List<UploadedFileModel> audios = [];
+      for (final audioPath in result.paths) {
+        final audioFile = File(audioPath!);
+        if (audioFile.lengthSync() > maxAudioSize * 1024 * 1024) {
+          continue;
+        }
+        final encodedAudio = audioFile.readAsBytesSync();
+        audios.add(UploadedFileModel(
+          id: GeneralUtils.generateID(),
+          name: path.basename(audioPath),
+          stringifiedUint8ListFile: base64.encode(encodedAudio)
+        ));
+      }
+      if (audios.isNotEmpty) {
+        updatedTasks[index] = updatedTasks[index].copyWith(
+          hiddenBriefing: hidden.copyWith(audios: [...hidden.audios, ...audios])
+        );
+      }
+      tasks = [...TaskUtils.sortBySerialNumber(allTasks: updatedTasks)];
+      emit(EditTasksStates.loaded(tasks: tasks));
+    } catch (e) {
+      log("Ошибка чтения файла: $e", name: "EditTasksBloc:_addHiddenAudios");
+    }
+  }
+
+  _deleteHiddenAudio({required int taskID, required int audioID, required Emitter<EditTasksStates> emit}) {
+    final updatedTasks = [...tasks];
+    final index = updatedTasks.indexWhere((item) => item.id == taskID);
+    final hidden = updatedTasks[index].hiddenBriefing;
+    if (hidden == null) {
+      return;
+    }
+    final updatedAudios = [...hidden.audios]..removeWhere((item) => item.id == audioID);
+    updatedTasks[index] = updatedTasks[index].copyWith(hiddenBriefing: hidden.copyWith(audios: updatedAudios));
+    tasks = [...TaskUtils.sortBySerialNumber(allTasks: updatedTasks)];
+    emit(EditTasksStates.loaded(tasks: tasks));
+  }
+
+  _changeHiddenAudioName({required int taskID, required int audioID, required String name, required Emitter<EditTasksStates> emit}) {
+    final updatedTasks = [...tasks];
+    final taskIndex = updatedTasks.indexWhere((item) => item.id == taskID);
+    final hidden = updatedTasks[taskIndex].hiddenBriefing;
+    if (hidden == null) {
+      return;
+    }
+    final updatedAudios = [...hidden.audios];
+    final audioIndex = updatedAudios.indexWhere((item) => item.id == audioID);
+    updatedAudios[audioIndex] = updatedAudios[audioIndex].copyWith(name: name);
+    updatedTasks[taskIndex] = updatedTasks[taskIndex].copyWith(hiddenBriefing: hidden.copyWith(audios: updatedAudios));
+    tasks = [...TaskUtils.sortBySerialNumber(allTasks: updatedTasks)];
+    emit(EditTasksStates.loaded(tasks: tasks));
   }
   
   _changeEnemyInfo({required int id, required String info}) {

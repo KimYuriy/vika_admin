@@ -9,11 +9,13 @@ import 'package:vika_lib/vika_lib.dart';
 class ImageTile extends StatelessWidget {
   final UploadedFileModel image;
   final int? taskID;
+  final void Function(int imageID)? onDelete;
 
   const ImageTile({
     super.key,
     required this.image,
-    this.taskID
+    this.taskID,
+    this.onDelete,
   });
 
   @override
@@ -27,7 +29,7 @@ class ImageTile extends StatelessWidget {
       ),
       leading: Image.memory(bytes),
       title: Text(image.name),
-      trailing: taskID != null
+      trailing: taskID != null || onDelete != null
       ? PopupMenuButton(
         itemBuilder: (_) => [
           PopupMenuItem(
@@ -40,7 +42,13 @@ class ImageTile extends StatelessWidget {
             )
           ),
           PopupMenuItem(
-            onTap: () => EditTaskInherited.of(context)?.onDeleteImage(taskID!, image.id),
+            onTap: () {
+              if (onDelete != null) {
+                onDelete!(image.id);
+              } else {
+                EditTaskInherited.of(context)?.onDeleteImage(taskID!, image.id);
+              }
+            },
             child: const ListTile(
               leading: Icon(Icons.delete, color: Colors.red),
               title: Text('Удалить'),

@@ -166,6 +166,28 @@ class PdfGenerator {
                   ]
                 )
               ]
+            ),
+          if (task.hiddenBriefing != null)
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(height: 20),
+                Paragraph(
+                  text: "Скрытый брифинг:",
+                  style: TextStyle(
+                    fontSize: 15,
+                    font: font
+                  )
+                ),
+                SizedBox(height: 8),
+                BarcodeWidget(
+                  data: HiddenBriefingModel.qrPayload(task.id),
+                  barcode: Barcode.qrCode(),
+                  width: 80,
+                  height: 80
+                ),
+              ]
             )
       ],
     );

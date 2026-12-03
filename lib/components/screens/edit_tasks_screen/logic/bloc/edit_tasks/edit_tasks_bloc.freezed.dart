@@ -28,6 +28,15 @@ mixin _$EditTasksEvents {
     required TResult Function(int id, String briefing)
         changeAlternativeBriefing,
     required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
     required TResult Function(int id, String info) changeEnemyInfo,
     required TResult Function(int id, String location) changeLocation,
     required TResult Function(int id, String code) changePassCode,
@@ -65,6 +74,15 @@ mixin _$EditTasksEvents {
     TResult? Function(int id, String briefing)? changeMainBriefing,
     TResult? Function(int id, String briefing)? changeAlternativeBriefing,
     TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult? Function(int id, String info)? changeEnemyInfo,
     TResult? Function(int id, String location)? changeLocation,
     TResult? Function(int id, String code)? changePassCode,
@@ -98,6 +116,15 @@ mixin _$EditTasksEvents {
     TResult Function(int id, String briefing)? changeMainBriefing,
     TResult Function(int id, String briefing)? changeAlternativeBriefing,
     TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult Function(int id, String info)? changeEnemyInfo,
     TResult Function(int id, String location)? changeLocation,
     TResult Function(int id, String code)? changePassCode,
@@ -133,6 +160,16 @@ mixin _$EditTasksEvents {
     required TResult Function(_ChangeAlternativeBriefing value)
         changeAlternativeBriefing,
     required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
     required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
     required TResult Function(_ChangeLocation value) changeLocation,
     required TResult Function(_ChangePassCode value) changePassCode,
@@ -169,6 +206,15 @@ mixin _$EditTasksEvents {
     TResult? Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult? Function(_ChangeLocation value)? changeLocation,
     TResult? Function(_ChangePassCode value)? changePassCode,
@@ -204,6 +250,14 @@ mixin _$EditTasksEvents {
     TResult Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult Function(_ChangeLocation value)? changeLocation,
     TResult Function(_ChangePassCode value)? changePassCode,
@@ -246,9 +300,6 @@ class _$EditTasksEventsCopyWithImpl<$Res, $Val extends EditTasksEvents>
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
-
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
 }
 
 /// @nodoc
@@ -268,8 +319,6 @@ class __$$SetDataImplCopyWithImpl<$Res>
       _$SetDataImpl _value, $Res Function(_$SetDataImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -314,9 +363,7 @@ class _$SetDataImpl implements _SetData {
   int get hashCode =>
       Object.hash(runtimeType, const DeepCollectionEquality().hash(_tasks));
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$SetDataImplCopyWith<_$SetDataImpl> get copyWith =>
@@ -335,6 +382,15 @@ class _$SetDataImpl implements _SetData {
     required TResult Function(int id, String briefing)
         changeAlternativeBriefing,
     required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
     required TResult Function(int id, String info) changeEnemyInfo,
     required TResult Function(int id, String location) changeLocation,
     required TResult Function(int id, String code) changePassCode,
@@ -375,6 +431,15 @@ class _$SetDataImpl implements _SetData {
     TResult? Function(int id, String briefing)? changeMainBriefing,
     TResult? Function(int id, String briefing)? changeAlternativeBriefing,
     TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult? Function(int id, String info)? changeEnemyInfo,
     TResult? Function(int id, String location)? changeLocation,
     TResult? Function(int id, String code)? changePassCode,
@@ -411,6 +476,15 @@ class _$SetDataImpl implements _SetData {
     TResult Function(int id, String briefing)? changeMainBriefing,
     TResult Function(int id, String briefing)? changeAlternativeBriefing,
     TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult Function(int id, String info)? changeEnemyInfo,
     TResult Function(int id, String location)? changeLocation,
     TResult Function(int id, String code)? changePassCode,
@@ -452,6 +526,16 @@ class _$SetDataImpl implements _SetData {
     required TResult Function(_ChangeAlternativeBriefing value)
         changeAlternativeBriefing,
     required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
     required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
     required TResult Function(_ChangeLocation value) changeLocation,
     required TResult Function(_ChangePassCode value) changePassCode,
@@ -491,6 +575,15 @@ class _$SetDataImpl implements _SetData {
     TResult? Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult? Function(_ChangeLocation value)? changeLocation,
     TResult? Function(_ChangePassCode value)? changePassCode,
@@ -529,6 +622,14 @@ class _$SetDataImpl implements _SetData {
     TResult Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult Function(_ChangeLocation value)? changeLocation,
     TResult Function(_ChangePassCode value)? changePassCode,
@@ -564,10 +665,7 @@ abstract class _SetData implements EditTasksEvents {
       _$SetDataImpl;
 
   List<TaskModel> get tasks;
-
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   _$$SetDataImplCopyWith<_$SetDataImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -586,9 +684,6 @@ class __$$AddTaskImplCopyWithImpl<$Res>
   __$$AddTaskImplCopyWithImpl(
       _$AddTaskImpl _value, $Res Function(_$AddTaskImpl) _then)
       : super(_value, _then);
-
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
 }
 
 /// @nodoc
@@ -623,6 +718,15 @@ class _$AddTaskImpl implements _AddTask {
     required TResult Function(int id, String briefing)
         changeAlternativeBriefing,
     required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
     required TResult Function(int id, String info) changeEnemyInfo,
     required TResult Function(int id, String location) changeLocation,
     required TResult Function(int id, String code) changePassCode,
@@ -663,6 +767,15 @@ class _$AddTaskImpl implements _AddTask {
     TResult? Function(int id, String briefing)? changeMainBriefing,
     TResult? Function(int id, String briefing)? changeAlternativeBriefing,
     TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult? Function(int id, String info)? changeEnemyInfo,
     TResult? Function(int id, String location)? changeLocation,
     TResult? Function(int id, String code)? changePassCode,
@@ -699,6 +812,15 @@ class _$AddTaskImpl implements _AddTask {
     TResult Function(int id, String briefing)? changeMainBriefing,
     TResult Function(int id, String briefing)? changeAlternativeBriefing,
     TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult Function(int id, String info)? changeEnemyInfo,
     TResult Function(int id, String location)? changeLocation,
     TResult Function(int id, String code)? changePassCode,
@@ -740,6 +862,16 @@ class _$AddTaskImpl implements _AddTask {
     required TResult Function(_ChangeAlternativeBriefing value)
         changeAlternativeBriefing,
     required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
     required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
     required TResult Function(_ChangeLocation value) changeLocation,
     required TResult Function(_ChangePassCode value) changePassCode,
@@ -779,6 +911,15 @@ class _$AddTaskImpl implements _AddTask {
     TResult? Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult? Function(_ChangeLocation value)? changeLocation,
     TResult? Function(_ChangePassCode value)? changePassCode,
@@ -817,6 +958,14 @@ class _$AddTaskImpl implements _AddTask {
     TResult Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult Function(_ChangeLocation value)? changeLocation,
     TResult Function(_ChangePassCode value)? changePassCode,
@@ -868,8 +1017,6 @@ class __$$DeleteTaskImplCopyWithImpl<$Res>
       _$DeleteTaskImpl _value, $Res Function(_$DeleteTaskImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -908,9 +1055,7 @@ class _$DeleteTaskImpl implements _DeleteTask {
   @override
   int get hashCode => Object.hash(runtimeType, id);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$DeleteTaskImplCopyWith<_$DeleteTaskImpl> get copyWith =>
@@ -929,6 +1074,15 @@ class _$DeleteTaskImpl implements _DeleteTask {
     required TResult Function(int id, String briefing)
         changeAlternativeBriefing,
     required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
     required TResult Function(int id, String info) changeEnemyInfo,
     required TResult Function(int id, String location) changeLocation,
     required TResult Function(int id, String code) changePassCode,
@@ -969,6 +1123,15 @@ class _$DeleteTaskImpl implements _DeleteTask {
     TResult? Function(int id, String briefing)? changeMainBriefing,
     TResult? Function(int id, String briefing)? changeAlternativeBriefing,
     TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult? Function(int id, String info)? changeEnemyInfo,
     TResult? Function(int id, String location)? changeLocation,
     TResult? Function(int id, String code)? changePassCode,
@@ -1005,6 +1168,15 @@ class _$DeleteTaskImpl implements _DeleteTask {
     TResult Function(int id, String briefing)? changeMainBriefing,
     TResult Function(int id, String briefing)? changeAlternativeBriefing,
     TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult Function(int id, String info)? changeEnemyInfo,
     TResult Function(int id, String location)? changeLocation,
     TResult Function(int id, String code)? changePassCode,
@@ -1046,6 +1218,16 @@ class _$DeleteTaskImpl implements _DeleteTask {
     required TResult Function(_ChangeAlternativeBriefing value)
         changeAlternativeBriefing,
     required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
     required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
     required TResult Function(_ChangeLocation value) changeLocation,
     required TResult Function(_ChangePassCode value) changePassCode,
@@ -1085,6 +1267,15 @@ class _$DeleteTaskImpl implements _DeleteTask {
     TResult? Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult? Function(_ChangeLocation value)? changeLocation,
     TResult? Function(_ChangePassCode value)? changePassCode,
@@ -1123,6 +1314,14 @@ class _$DeleteTaskImpl implements _DeleteTask {
     TResult Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult Function(_ChangeLocation value)? changeLocation,
     TResult Function(_ChangePassCode value)? changePassCode,
@@ -1157,10 +1356,7 @@ abstract class _DeleteTask implements EditTasksEvents {
   const factory _DeleteTask({required final int id}) = _$DeleteTaskImpl;
 
   int get id;
-
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   _$$DeleteTaskImplCopyWith<_$DeleteTaskImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -1182,8 +1378,6 @@ class __$$ChangeTaskNameImplCopyWithImpl<$Res>
       _$ChangeTaskNameImpl _value, $Res Function(_$ChangeTaskNameImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -1230,9 +1424,7 @@ class _$ChangeTaskNameImpl implements _ChangeTaskName {
   @override
   int get hashCode => Object.hash(runtimeType, id, name);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$ChangeTaskNameImplCopyWith<_$ChangeTaskNameImpl> get copyWith =>
@@ -1252,6 +1444,15 @@ class _$ChangeTaskNameImpl implements _ChangeTaskName {
     required TResult Function(int id, String briefing)
         changeAlternativeBriefing,
     required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
     required TResult Function(int id, String info) changeEnemyInfo,
     required TResult Function(int id, String location) changeLocation,
     required TResult Function(int id, String code) changePassCode,
@@ -1292,6 +1493,15 @@ class _$ChangeTaskNameImpl implements _ChangeTaskName {
     TResult? Function(int id, String briefing)? changeMainBriefing,
     TResult? Function(int id, String briefing)? changeAlternativeBriefing,
     TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult? Function(int id, String info)? changeEnemyInfo,
     TResult? Function(int id, String location)? changeLocation,
     TResult? Function(int id, String code)? changePassCode,
@@ -1328,6 +1538,15 @@ class _$ChangeTaskNameImpl implements _ChangeTaskName {
     TResult Function(int id, String briefing)? changeMainBriefing,
     TResult Function(int id, String briefing)? changeAlternativeBriefing,
     TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult Function(int id, String info)? changeEnemyInfo,
     TResult Function(int id, String location)? changeLocation,
     TResult Function(int id, String code)? changePassCode,
@@ -1369,6 +1588,16 @@ class _$ChangeTaskNameImpl implements _ChangeTaskName {
     required TResult Function(_ChangeAlternativeBriefing value)
         changeAlternativeBriefing,
     required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
     required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
     required TResult Function(_ChangeLocation value) changeLocation,
     required TResult Function(_ChangePassCode value) changePassCode,
@@ -1408,6 +1637,15 @@ class _$ChangeTaskNameImpl implements _ChangeTaskName {
     TResult? Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult? Function(_ChangeLocation value)? changeLocation,
     TResult? Function(_ChangePassCode value)? changePassCode,
@@ -1446,6 +1684,14 @@ class _$ChangeTaskNameImpl implements _ChangeTaskName {
     TResult Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult Function(_ChangeLocation value)? changeLocation,
     TResult Function(_ChangePassCode value)? changePassCode,
@@ -1483,10 +1729,7 @@ abstract class _ChangeTaskName implements EditTasksEvents {
 
   int get id;
   String get name;
-
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   _$$ChangeTaskNameImplCopyWith<_$ChangeTaskNameImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -1508,8 +1751,6 @@ class __$$ChangeSerialNumberImplCopyWithImpl<$Res>
       $Res Function(_$ChangeSerialNumberImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -1556,9 +1797,7 @@ class _$ChangeSerialNumberImpl implements _ChangeSerialNumber {
   @override
   int get hashCode => Object.hash(runtimeType, id, number);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$ChangeSerialNumberImplCopyWith<_$ChangeSerialNumberImpl> get copyWith =>
@@ -1578,6 +1817,15 @@ class _$ChangeSerialNumberImpl implements _ChangeSerialNumber {
     required TResult Function(int id, String briefing)
         changeAlternativeBriefing,
     required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
     required TResult Function(int id, String info) changeEnemyInfo,
     required TResult Function(int id, String location) changeLocation,
     required TResult Function(int id, String code) changePassCode,
@@ -1618,6 +1866,15 @@ class _$ChangeSerialNumberImpl implements _ChangeSerialNumber {
     TResult? Function(int id, String briefing)? changeMainBriefing,
     TResult? Function(int id, String briefing)? changeAlternativeBriefing,
     TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult? Function(int id, String info)? changeEnemyInfo,
     TResult? Function(int id, String location)? changeLocation,
     TResult? Function(int id, String code)? changePassCode,
@@ -1654,6 +1911,15 @@ class _$ChangeSerialNumberImpl implements _ChangeSerialNumber {
     TResult Function(int id, String briefing)? changeMainBriefing,
     TResult Function(int id, String briefing)? changeAlternativeBriefing,
     TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult Function(int id, String info)? changeEnemyInfo,
     TResult Function(int id, String location)? changeLocation,
     TResult Function(int id, String code)? changePassCode,
@@ -1695,6 +1961,16 @@ class _$ChangeSerialNumberImpl implements _ChangeSerialNumber {
     required TResult Function(_ChangeAlternativeBriefing value)
         changeAlternativeBriefing,
     required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
     required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
     required TResult Function(_ChangeLocation value) changeLocation,
     required TResult Function(_ChangePassCode value) changePassCode,
@@ -1734,6 +2010,15 @@ class _$ChangeSerialNumberImpl implements _ChangeSerialNumber {
     TResult? Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult? Function(_ChangeLocation value)? changeLocation,
     TResult? Function(_ChangePassCode value)? changePassCode,
@@ -1772,6 +2057,14 @@ class _$ChangeSerialNumberImpl implements _ChangeSerialNumber {
     TResult Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult Function(_ChangeLocation value)? changeLocation,
     TResult Function(_ChangePassCode value)? changePassCode,
@@ -1809,10 +2102,7 @@ abstract class _ChangeSerialNumber implements EditTasksEvents {
 
   int get id;
   String get number;
-
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   _$$ChangeSerialNumberImplCopyWith<_$ChangeSerialNumberImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -1834,8 +2124,6 @@ class __$$ChangeIsEndingImplCopyWithImpl<$Res>
       _$ChangeIsEndingImpl _value, $Res Function(_$ChangeIsEndingImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -1883,9 +2171,7 @@ class _$ChangeIsEndingImpl implements _ChangeIsEnding {
   @override
   int get hashCode => Object.hash(runtimeType, id, isEnding);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$ChangeIsEndingImplCopyWith<_$ChangeIsEndingImpl> get copyWith =>
@@ -1905,6 +2191,15 @@ class _$ChangeIsEndingImpl implements _ChangeIsEnding {
     required TResult Function(int id, String briefing)
         changeAlternativeBriefing,
     required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
     required TResult Function(int id, String info) changeEnemyInfo,
     required TResult Function(int id, String location) changeLocation,
     required TResult Function(int id, String code) changePassCode,
@@ -1945,6 +2240,15 @@ class _$ChangeIsEndingImpl implements _ChangeIsEnding {
     TResult? Function(int id, String briefing)? changeMainBriefing,
     TResult? Function(int id, String briefing)? changeAlternativeBriefing,
     TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult? Function(int id, String info)? changeEnemyInfo,
     TResult? Function(int id, String location)? changeLocation,
     TResult? Function(int id, String code)? changePassCode,
@@ -1981,6 +2285,15 @@ class _$ChangeIsEndingImpl implements _ChangeIsEnding {
     TResult Function(int id, String briefing)? changeMainBriefing,
     TResult Function(int id, String briefing)? changeAlternativeBriefing,
     TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult Function(int id, String info)? changeEnemyInfo,
     TResult Function(int id, String location)? changeLocation,
     TResult Function(int id, String code)? changePassCode,
@@ -2022,6 +2335,16 @@ class _$ChangeIsEndingImpl implements _ChangeIsEnding {
     required TResult Function(_ChangeAlternativeBriefing value)
         changeAlternativeBriefing,
     required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
     required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
     required TResult Function(_ChangeLocation value) changeLocation,
     required TResult Function(_ChangePassCode value) changePassCode,
@@ -2061,6 +2384,15 @@ class _$ChangeIsEndingImpl implements _ChangeIsEnding {
     TResult? Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult? Function(_ChangeLocation value)? changeLocation,
     TResult? Function(_ChangePassCode value)? changePassCode,
@@ -2099,6 +2431,14 @@ class _$ChangeIsEndingImpl implements _ChangeIsEnding {
     TResult Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult Function(_ChangeLocation value)? changeLocation,
     TResult Function(_ChangePassCode value)? changePassCode,
@@ -2136,10 +2476,7 @@ abstract class _ChangeIsEnding implements EditTasksEvents {
 
   int get id;
   bool get isEnding;
-
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   _$$ChangeIsEndingImplCopyWith<_$ChangeIsEndingImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -2161,8 +2498,6 @@ class __$$ChangeMainBriefingImplCopyWithImpl<$Res>
       $Res Function(_$ChangeMainBriefingImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -2210,9 +2545,7 @@ class _$ChangeMainBriefingImpl implements _ChangeMainBriefing {
   @override
   int get hashCode => Object.hash(runtimeType, id, briefing);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$ChangeMainBriefingImplCopyWith<_$ChangeMainBriefingImpl> get copyWith =>
@@ -2232,6 +2565,15 @@ class _$ChangeMainBriefingImpl implements _ChangeMainBriefing {
     required TResult Function(int id, String briefing)
         changeAlternativeBriefing,
     required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
     required TResult Function(int id, String info) changeEnemyInfo,
     required TResult Function(int id, String location) changeLocation,
     required TResult Function(int id, String code) changePassCode,
@@ -2272,6 +2614,15 @@ class _$ChangeMainBriefingImpl implements _ChangeMainBriefing {
     TResult? Function(int id, String briefing)? changeMainBriefing,
     TResult? Function(int id, String briefing)? changeAlternativeBriefing,
     TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult? Function(int id, String info)? changeEnemyInfo,
     TResult? Function(int id, String location)? changeLocation,
     TResult? Function(int id, String code)? changePassCode,
@@ -2308,6 +2659,15 @@ class _$ChangeMainBriefingImpl implements _ChangeMainBriefing {
     TResult Function(int id, String briefing)? changeMainBriefing,
     TResult Function(int id, String briefing)? changeAlternativeBriefing,
     TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult Function(int id, String info)? changeEnemyInfo,
     TResult Function(int id, String location)? changeLocation,
     TResult Function(int id, String code)? changePassCode,
@@ -2349,6 +2709,16 @@ class _$ChangeMainBriefingImpl implements _ChangeMainBriefing {
     required TResult Function(_ChangeAlternativeBriefing value)
         changeAlternativeBriefing,
     required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
     required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
     required TResult Function(_ChangeLocation value) changeLocation,
     required TResult Function(_ChangePassCode value) changePassCode,
@@ -2388,6 +2758,15 @@ class _$ChangeMainBriefingImpl implements _ChangeMainBriefing {
     TResult? Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult? Function(_ChangeLocation value)? changeLocation,
     TResult? Function(_ChangePassCode value)? changePassCode,
@@ -2426,6 +2805,14 @@ class _$ChangeMainBriefingImpl implements _ChangeMainBriefing {
     TResult Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult Function(_ChangeLocation value)? changeLocation,
     TResult Function(_ChangePassCode value)? changePassCode,
@@ -2463,10 +2850,7 @@ abstract class _ChangeMainBriefing implements EditTasksEvents {
 
   int get id;
   String get briefing;
-
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   _$$ChangeMainBriefingImplCopyWith<_$ChangeMainBriefingImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -2490,8 +2874,6 @@ class __$$ChangeAlternativeBriefingImplCopyWithImpl<$Res>
       $Res Function(_$ChangeAlternativeBriefingImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -2540,9 +2922,7 @@ class _$ChangeAlternativeBriefingImpl implements _ChangeAlternativeBriefing {
   @override
   int get hashCode => Object.hash(runtimeType, id, briefing);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$ChangeAlternativeBriefingImplCopyWith<_$ChangeAlternativeBriefingImpl>
@@ -2562,6 +2942,15 @@ class _$ChangeAlternativeBriefingImpl implements _ChangeAlternativeBriefing {
     required TResult Function(int id, String briefing)
         changeAlternativeBriefing,
     required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
     required TResult Function(int id, String info) changeEnemyInfo,
     required TResult Function(int id, String location) changeLocation,
     required TResult Function(int id, String code) changePassCode,
@@ -2602,6 +2991,15 @@ class _$ChangeAlternativeBriefingImpl implements _ChangeAlternativeBriefing {
     TResult? Function(int id, String briefing)? changeMainBriefing,
     TResult? Function(int id, String briefing)? changeAlternativeBriefing,
     TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult? Function(int id, String info)? changeEnemyInfo,
     TResult? Function(int id, String location)? changeLocation,
     TResult? Function(int id, String code)? changePassCode,
@@ -2638,6 +3036,15 @@ class _$ChangeAlternativeBriefingImpl implements _ChangeAlternativeBriefing {
     TResult Function(int id, String briefing)? changeMainBriefing,
     TResult Function(int id, String briefing)? changeAlternativeBriefing,
     TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult Function(int id, String info)? changeEnemyInfo,
     TResult Function(int id, String location)? changeLocation,
     TResult Function(int id, String code)? changePassCode,
@@ -2679,6 +3086,16 @@ class _$ChangeAlternativeBriefingImpl implements _ChangeAlternativeBriefing {
     required TResult Function(_ChangeAlternativeBriefing value)
         changeAlternativeBriefing,
     required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
     required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
     required TResult Function(_ChangeLocation value) changeLocation,
     required TResult Function(_ChangePassCode value) changePassCode,
@@ -2718,6 +3135,15 @@ class _$ChangeAlternativeBriefingImpl implements _ChangeAlternativeBriefing {
     TResult? Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult? Function(_ChangeLocation value)? changeLocation,
     TResult? Function(_ChangePassCode value)? changePassCode,
@@ -2756,6 +3182,14 @@ class _$ChangeAlternativeBriefingImpl implements _ChangeAlternativeBriefing {
     TResult Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult Function(_ChangeLocation value)? changeLocation,
     TResult Function(_ChangePassCode value)? changePassCode,
@@ -2793,10 +3227,7 @@ abstract class _ChangeAlternativeBriefing implements EditTasksEvents {
 
   int get id;
   String get briefing;
-
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   _$$ChangeAlternativeBriefingImplCopyWith<_$ChangeAlternativeBriefingImpl>
       get copyWith => throw _privateConstructorUsedError;
 }
@@ -2818,8 +3249,6 @@ class __$$ChangeFormalBriefingImplCopyWithImpl<$Res>
       $Res Function(_$ChangeFormalBriefingImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -2867,9 +3296,7 @@ class _$ChangeFormalBriefingImpl implements _ChangeFormalBriefing {
   @override
   int get hashCode => Object.hash(runtimeType, id, briefing);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$ChangeFormalBriefingImplCopyWith<_$ChangeFormalBriefingImpl>
@@ -2890,6 +3317,15 @@ class _$ChangeFormalBriefingImpl implements _ChangeFormalBriefing {
     required TResult Function(int id, String briefing)
         changeAlternativeBriefing,
     required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
     required TResult Function(int id, String info) changeEnemyInfo,
     required TResult Function(int id, String location) changeLocation,
     required TResult Function(int id, String code) changePassCode,
@@ -2930,6 +3366,15 @@ class _$ChangeFormalBriefingImpl implements _ChangeFormalBriefing {
     TResult? Function(int id, String briefing)? changeMainBriefing,
     TResult? Function(int id, String briefing)? changeAlternativeBriefing,
     TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult? Function(int id, String info)? changeEnemyInfo,
     TResult? Function(int id, String location)? changeLocation,
     TResult? Function(int id, String code)? changePassCode,
@@ -2966,6 +3411,15 @@ class _$ChangeFormalBriefingImpl implements _ChangeFormalBriefing {
     TResult Function(int id, String briefing)? changeMainBriefing,
     TResult Function(int id, String briefing)? changeAlternativeBriefing,
     TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult Function(int id, String info)? changeEnemyInfo,
     TResult Function(int id, String location)? changeLocation,
     TResult Function(int id, String code)? changePassCode,
@@ -3007,6 +3461,16 @@ class _$ChangeFormalBriefingImpl implements _ChangeFormalBriefing {
     required TResult Function(_ChangeAlternativeBriefing value)
         changeAlternativeBriefing,
     required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
     required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
     required TResult Function(_ChangeLocation value) changeLocation,
     required TResult Function(_ChangePassCode value) changePassCode,
@@ -3046,6 +3510,15 @@ class _$ChangeFormalBriefingImpl implements _ChangeFormalBriefing {
     TResult? Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult? Function(_ChangeLocation value)? changeLocation,
     TResult? Function(_ChangePassCode value)? changePassCode,
@@ -3084,6 +3557,14 @@ class _$ChangeFormalBriefingImpl implements _ChangeFormalBriefing {
     TResult Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult Function(_ChangeLocation value)? changeLocation,
     TResult Function(_ChangePassCode value)? changePassCode,
@@ -3121,12 +3602,2968 @@ abstract class _ChangeFormalBriefing implements EditTasksEvents {
 
   int get id;
   String get briefing;
-
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   _$$ChangeFormalBriefingImplCopyWith<_$ChangeFormalBriefingImpl>
       get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$AddHiddenBriefingImplCopyWith<$Res> {
+  factory _$$AddHiddenBriefingImplCopyWith(_$AddHiddenBriefingImpl value,
+          $Res Function(_$AddHiddenBriefingImpl) then) =
+      __$$AddHiddenBriefingImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({int id});
+}
+
+/// @nodoc
+class __$$AddHiddenBriefingImplCopyWithImpl<$Res>
+    extends _$EditTasksEventsCopyWithImpl<$Res, _$AddHiddenBriefingImpl>
+    implements _$$AddHiddenBriefingImplCopyWith<$Res> {
+  __$$AddHiddenBriefingImplCopyWithImpl(_$AddHiddenBriefingImpl _value,
+      $Res Function(_$AddHiddenBriefingImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+  }) {
+    return _then(_$AddHiddenBriefingImpl(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$AddHiddenBriefingImpl implements _AddHiddenBriefing {
+  const _$AddHiddenBriefingImpl({required this.id});
+
+  @override
+  final int id;
+
+  @override
+  String toString() {
+    return 'EditTasksEvents.addHiddenBriefing(id: $id)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$AddHiddenBriefingImpl &&
+            (identical(other.id, id) || other.id == id));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, id);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$AddHiddenBriefingImplCopyWith<_$AddHiddenBriefingImpl> get copyWith =>
+      __$$AddHiddenBriefingImplCopyWithImpl<_$AddHiddenBriefingImpl>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(List<TaskModel> tasks) setData,
+    required TResult Function() addTask,
+    required TResult Function(int id) deleteTask,
+    required TResult Function(int id, String name) changeTaskName,
+    required TResult Function(int id, String number) changeSerialNumber,
+    required TResult Function(int id, bool isEnding) changeIsEnding,
+    required TResult Function(int id, String briefing) changeMainBriefing,
+    required TResult Function(int id, String briefing)
+        changeAlternativeBriefing,
+    required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
+    required TResult Function(int id, String info) changeEnemyInfo,
+    required TResult Function(int id, String location) changeLocation,
+    required TResult Function(int id, String code) changePassCode,
+    required TResult Function(int id, bool allow) allowPassWithoutCode,
+    required TResult Function(int id) addImages,
+    required TResult Function(int taskID, int imageID) deleteImage,
+    required TResult Function(int id) addAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeAudioName,
+    required TResult Function(int taskID, int audioID) deleteAudio,
+    required TResult Function(int taskID, int prevTaskID) addPreviousTask,
+    required TResult Function(int taskID, int prevTaskID) deletePreviousTask,
+    required TResult Function(int id, String action) addAction,
+    required TResult Function(int taskID, int actionID, String action)
+        editAction,
+    required TResult Function(int taskID, int actionID) deleteAction,
+    required TResult Function(int id, bool marked) checkAllConditionsRequired,
+    required TResult Function(int id, ActionModel action)
+        addConditionFromAction,
+    required TResult Function(int taskID, int conditionID, bool marked)
+        markCondition,
+    required TResult Function(int taskID, int conditionID) deleteCondition,
+    required TResult Function(bool saving) emitCurrentData,
+    required TResult Function() clearData,
+  }) {
+    return addHiddenBriefing(id);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(List<TaskModel> tasks)? setData,
+    TResult? Function()? addTask,
+    TResult? Function(int id)? deleteTask,
+    TResult? Function(int id, String name)? changeTaskName,
+    TResult? Function(int id, String number)? changeSerialNumber,
+    TResult? Function(int id, bool isEnding)? changeIsEnding,
+    TResult? Function(int id, String briefing)? changeMainBriefing,
+    TResult? Function(int id, String briefing)? changeAlternativeBriefing,
+    TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
+    TResult? Function(int id, String info)? changeEnemyInfo,
+    TResult? Function(int id, String location)? changeLocation,
+    TResult? Function(int id, String code)? changePassCode,
+    TResult? Function(int id, bool allow)? allowPassWithoutCode,
+    TResult? Function(int id)? addImages,
+    TResult? Function(int taskID, int imageID)? deleteImage,
+    TResult? Function(int id)? addAudios,
+    TResult? Function(int taskID, int audioID, String name)? changeAudioName,
+    TResult? Function(int taskID, int audioID)? deleteAudio,
+    TResult? Function(int taskID, int prevTaskID)? addPreviousTask,
+    TResult? Function(int taskID, int prevTaskID)? deletePreviousTask,
+    TResult? Function(int id, String action)? addAction,
+    TResult? Function(int taskID, int actionID, String action)? editAction,
+    TResult? Function(int taskID, int actionID)? deleteAction,
+    TResult? Function(int id, bool marked)? checkAllConditionsRequired,
+    TResult? Function(int id, ActionModel action)? addConditionFromAction,
+    TResult? Function(int taskID, int conditionID, bool marked)? markCondition,
+    TResult? Function(int taskID, int conditionID)? deleteCondition,
+    TResult? Function(bool saving)? emitCurrentData,
+    TResult? Function()? clearData,
+  }) {
+    return addHiddenBriefing?.call(id);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(List<TaskModel> tasks)? setData,
+    TResult Function()? addTask,
+    TResult Function(int id)? deleteTask,
+    TResult Function(int id, String name)? changeTaskName,
+    TResult Function(int id, String number)? changeSerialNumber,
+    TResult Function(int id, bool isEnding)? changeIsEnding,
+    TResult Function(int id, String briefing)? changeMainBriefing,
+    TResult Function(int id, String briefing)? changeAlternativeBriefing,
+    TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
+    TResult Function(int id, String info)? changeEnemyInfo,
+    TResult Function(int id, String location)? changeLocation,
+    TResult Function(int id, String code)? changePassCode,
+    TResult Function(int id, bool allow)? allowPassWithoutCode,
+    TResult Function(int id)? addImages,
+    TResult Function(int taskID, int imageID)? deleteImage,
+    TResult Function(int id)? addAudios,
+    TResult Function(int taskID, int audioID, String name)? changeAudioName,
+    TResult Function(int taskID, int audioID)? deleteAudio,
+    TResult Function(int taskID, int prevTaskID)? addPreviousTask,
+    TResult Function(int taskID, int prevTaskID)? deletePreviousTask,
+    TResult Function(int id, String action)? addAction,
+    TResult Function(int taskID, int actionID, String action)? editAction,
+    TResult Function(int taskID, int actionID)? deleteAction,
+    TResult Function(int id, bool marked)? checkAllConditionsRequired,
+    TResult Function(int id, ActionModel action)? addConditionFromAction,
+    TResult Function(int taskID, int conditionID, bool marked)? markCondition,
+    TResult Function(int taskID, int conditionID)? deleteCondition,
+    TResult Function(bool saving)? emitCurrentData,
+    TResult Function()? clearData,
+    required TResult orElse(),
+  }) {
+    if (addHiddenBriefing != null) {
+      return addHiddenBriefing(id);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_SetData value) setData,
+    required TResult Function(_AddTask value) addTask,
+    required TResult Function(_DeleteTask value) deleteTask,
+    required TResult Function(_ChangeTaskName value) changeTaskName,
+    required TResult Function(_ChangeSerialNumber value) changeSerialNumber,
+    required TResult Function(_ChangeIsEnding value) changeIsEnding,
+    required TResult Function(_ChangeMainBriefing value) changeMainBriefing,
+    required TResult Function(_ChangeAlternativeBriefing value)
+        changeAlternativeBriefing,
+    required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
+    required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
+    required TResult Function(_ChangeLocation value) changeLocation,
+    required TResult Function(_ChangePassCode value) changePassCode,
+    required TResult Function(_AllowPassWithoutCode value) allowPassWithoutCode,
+    required TResult Function(_AddImages value) addImages,
+    required TResult Function(_DeleteImage value) deleteImage,
+    required TResult Function(_AddAudios value) addAudios,
+    required TResult Function(_ChangeAudioName value) changeAudioName,
+    required TResult Function(_DeleteAudio value) deleteAudio,
+    required TResult Function(_AddPreviousTask value) addPreviousTask,
+    required TResult Function(_DeletePreviousTask value) deletePreviousTask,
+    required TResult Function(_AddAction value) addAction,
+    required TResult Function(_EditAction value) editAction,
+    required TResult Function(_DeleteAction value) deleteAction,
+    required TResult Function(_CheckAllConditionsRequired value)
+        checkAllConditionsRequired,
+    required TResult Function(_AddConditionFromAction value)
+        addConditionFromAction,
+    required TResult Function(_MarkCondition value) markCondition,
+    required TResult Function(_DeleteCondition value) deleteCondition,
+    required TResult Function(_EmitCurrentData value) emitCurrentData,
+    required TResult Function(_ClearData value) clearData,
+  }) {
+    return addHiddenBriefing(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_SetData value)? setData,
+    TResult? Function(_AddTask value)? addTask,
+    TResult? Function(_DeleteTask value)? deleteTask,
+    TResult? Function(_ChangeTaskName value)? changeTaskName,
+    TResult? Function(_ChangeSerialNumber value)? changeSerialNumber,
+    TResult? Function(_ChangeIsEnding value)? changeIsEnding,
+    TResult? Function(_ChangeMainBriefing value)? changeMainBriefing,
+    TResult? Function(_ChangeAlternativeBriefing value)?
+        changeAlternativeBriefing,
+    TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
+    TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
+    TResult? Function(_ChangeLocation value)? changeLocation,
+    TResult? Function(_ChangePassCode value)? changePassCode,
+    TResult? Function(_AllowPassWithoutCode value)? allowPassWithoutCode,
+    TResult? Function(_AddImages value)? addImages,
+    TResult? Function(_DeleteImage value)? deleteImage,
+    TResult? Function(_AddAudios value)? addAudios,
+    TResult? Function(_ChangeAudioName value)? changeAudioName,
+    TResult? Function(_DeleteAudio value)? deleteAudio,
+    TResult? Function(_AddPreviousTask value)? addPreviousTask,
+    TResult? Function(_DeletePreviousTask value)? deletePreviousTask,
+    TResult? Function(_AddAction value)? addAction,
+    TResult? Function(_EditAction value)? editAction,
+    TResult? Function(_DeleteAction value)? deleteAction,
+    TResult? Function(_CheckAllConditionsRequired value)?
+        checkAllConditionsRequired,
+    TResult? Function(_AddConditionFromAction value)? addConditionFromAction,
+    TResult? Function(_MarkCondition value)? markCondition,
+    TResult? Function(_DeleteCondition value)? deleteCondition,
+    TResult? Function(_EmitCurrentData value)? emitCurrentData,
+    TResult? Function(_ClearData value)? clearData,
+  }) {
+    return addHiddenBriefing?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_SetData value)? setData,
+    TResult Function(_AddTask value)? addTask,
+    TResult Function(_DeleteTask value)? deleteTask,
+    TResult Function(_ChangeTaskName value)? changeTaskName,
+    TResult Function(_ChangeSerialNumber value)? changeSerialNumber,
+    TResult Function(_ChangeIsEnding value)? changeIsEnding,
+    TResult Function(_ChangeMainBriefing value)? changeMainBriefing,
+    TResult Function(_ChangeAlternativeBriefing value)?
+        changeAlternativeBriefing,
+    TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
+    TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
+    TResult Function(_ChangeLocation value)? changeLocation,
+    TResult Function(_ChangePassCode value)? changePassCode,
+    TResult Function(_AllowPassWithoutCode value)? allowPassWithoutCode,
+    TResult Function(_AddImages value)? addImages,
+    TResult Function(_DeleteImage value)? deleteImage,
+    TResult Function(_AddAudios value)? addAudios,
+    TResult Function(_ChangeAudioName value)? changeAudioName,
+    TResult Function(_DeleteAudio value)? deleteAudio,
+    TResult Function(_AddPreviousTask value)? addPreviousTask,
+    TResult Function(_DeletePreviousTask value)? deletePreviousTask,
+    TResult Function(_AddAction value)? addAction,
+    TResult Function(_EditAction value)? editAction,
+    TResult Function(_DeleteAction value)? deleteAction,
+    TResult Function(_CheckAllConditionsRequired value)?
+        checkAllConditionsRequired,
+    TResult Function(_AddConditionFromAction value)? addConditionFromAction,
+    TResult Function(_MarkCondition value)? markCondition,
+    TResult Function(_DeleteCondition value)? deleteCondition,
+    TResult Function(_EmitCurrentData value)? emitCurrentData,
+    TResult Function(_ClearData value)? clearData,
+    required TResult orElse(),
+  }) {
+    if (addHiddenBriefing != null) {
+      return addHiddenBriefing(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _AddHiddenBriefing implements EditTasksEvents {
+  const factory _AddHiddenBriefing({required final int id}) =
+      _$AddHiddenBriefingImpl;
+
+  int get id;
+  @JsonKey(ignore: true)
+  _$$AddHiddenBriefingImplCopyWith<_$AddHiddenBriefingImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$DeleteHiddenBriefingImplCopyWith<$Res> {
+  factory _$$DeleteHiddenBriefingImplCopyWith(_$DeleteHiddenBriefingImpl value,
+          $Res Function(_$DeleteHiddenBriefingImpl) then) =
+      __$$DeleteHiddenBriefingImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({int id});
+}
+
+/// @nodoc
+class __$$DeleteHiddenBriefingImplCopyWithImpl<$Res>
+    extends _$EditTasksEventsCopyWithImpl<$Res, _$DeleteHiddenBriefingImpl>
+    implements _$$DeleteHiddenBriefingImplCopyWith<$Res> {
+  __$$DeleteHiddenBriefingImplCopyWithImpl(_$DeleteHiddenBriefingImpl _value,
+      $Res Function(_$DeleteHiddenBriefingImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+  }) {
+    return _then(_$DeleteHiddenBriefingImpl(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$DeleteHiddenBriefingImpl implements _DeleteHiddenBriefing {
+  const _$DeleteHiddenBriefingImpl({required this.id});
+
+  @override
+  final int id;
+
+  @override
+  String toString() {
+    return 'EditTasksEvents.deleteHiddenBriefing(id: $id)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$DeleteHiddenBriefingImpl &&
+            (identical(other.id, id) || other.id == id));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, id);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$DeleteHiddenBriefingImplCopyWith<_$DeleteHiddenBriefingImpl>
+      get copyWith =>
+          __$$DeleteHiddenBriefingImplCopyWithImpl<_$DeleteHiddenBriefingImpl>(
+              this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(List<TaskModel> tasks) setData,
+    required TResult Function() addTask,
+    required TResult Function(int id) deleteTask,
+    required TResult Function(int id, String name) changeTaskName,
+    required TResult Function(int id, String number) changeSerialNumber,
+    required TResult Function(int id, bool isEnding) changeIsEnding,
+    required TResult Function(int id, String briefing) changeMainBriefing,
+    required TResult Function(int id, String briefing)
+        changeAlternativeBriefing,
+    required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
+    required TResult Function(int id, String info) changeEnemyInfo,
+    required TResult Function(int id, String location) changeLocation,
+    required TResult Function(int id, String code) changePassCode,
+    required TResult Function(int id, bool allow) allowPassWithoutCode,
+    required TResult Function(int id) addImages,
+    required TResult Function(int taskID, int imageID) deleteImage,
+    required TResult Function(int id) addAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeAudioName,
+    required TResult Function(int taskID, int audioID) deleteAudio,
+    required TResult Function(int taskID, int prevTaskID) addPreviousTask,
+    required TResult Function(int taskID, int prevTaskID) deletePreviousTask,
+    required TResult Function(int id, String action) addAction,
+    required TResult Function(int taskID, int actionID, String action)
+        editAction,
+    required TResult Function(int taskID, int actionID) deleteAction,
+    required TResult Function(int id, bool marked) checkAllConditionsRequired,
+    required TResult Function(int id, ActionModel action)
+        addConditionFromAction,
+    required TResult Function(int taskID, int conditionID, bool marked)
+        markCondition,
+    required TResult Function(int taskID, int conditionID) deleteCondition,
+    required TResult Function(bool saving) emitCurrentData,
+    required TResult Function() clearData,
+  }) {
+    return deleteHiddenBriefing(id);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(List<TaskModel> tasks)? setData,
+    TResult? Function()? addTask,
+    TResult? Function(int id)? deleteTask,
+    TResult? Function(int id, String name)? changeTaskName,
+    TResult? Function(int id, String number)? changeSerialNumber,
+    TResult? Function(int id, bool isEnding)? changeIsEnding,
+    TResult? Function(int id, String briefing)? changeMainBriefing,
+    TResult? Function(int id, String briefing)? changeAlternativeBriefing,
+    TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
+    TResult? Function(int id, String info)? changeEnemyInfo,
+    TResult? Function(int id, String location)? changeLocation,
+    TResult? Function(int id, String code)? changePassCode,
+    TResult? Function(int id, bool allow)? allowPassWithoutCode,
+    TResult? Function(int id)? addImages,
+    TResult? Function(int taskID, int imageID)? deleteImage,
+    TResult? Function(int id)? addAudios,
+    TResult? Function(int taskID, int audioID, String name)? changeAudioName,
+    TResult? Function(int taskID, int audioID)? deleteAudio,
+    TResult? Function(int taskID, int prevTaskID)? addPreviousTask,
+    TResult? Function(int taskID, int prevTaskID)? deletePreviousTask,
+    TResult? Function(int id, String action)? addAction,
+    TResult? Function(int taskID, int actionID, String action)? editAction,
+    TResult? Function(int taskID, int actionID)? deleteAction,
+    TResult? Function(int id, bool marked)? checkAllConditionsRequired,
+    TResult? Function(int id, ActionModel action)? addConditionFromAction,
+    TResult? Function(int taskID, int conditionID, bool marked)? markCondition,
+    TResult? Function(int taskID, int conditionID)? deleteCondition,
+    TResult? Function(bool saving)? emitCurrentData,
+    TResult? Function()? clearData,
+  }) {
+    return deleteHiddenBriefing?.call(id);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(List<TaskModel> tasks)? setData,
+    TResult Function()? addTask,
+    TResult Function(int id)? deleteTask,
+    TResult Function(int id, String name)? changeTaskName,
+    TResult Function(int id, String number)? changeSerialNumber,
+    TResult Function(int id, bool isEnding)? changeIsEnding,
+    TResult Function(int id, String briefing)? changeMainBriefing,
+    TResult Function(int id, String briefing)? changeAlternativeBriefing,
+    TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
+    TResult Function(int id, String info)? changeEnemyInfo,
+    TResult Function(int id, String location)? changeLocation,
+    TResult Function(int id, String code)? changePassCode,
+    TResult Function(int id, bool allow)? allowPassWithoutCode,
+    TResult Function(int id)? addImages,
+    TResult Function(int taskID, int imageID)? deleteImage,
+    TResult Function(int id)? addAudios,
+    TResult Function(int taskID, int audioID, String name)? changeAudioName,
+    TResult Function(int taskID, int audioID)? deleteAudio,
+    TResult Function(int taskID, int prevTaskID)? addPreviousTask,
+    TResult Function(int taskID, int prevTaskID)? deletePreviousTask,
+    TResult Function(int id, String action)? addAction,
+    TResult Function(int taskID, int actionID, String action)? editAction,
+    TResult Function(int taskID, int actionID)? deleteAction,
+    TResult Function(int id, bool marked)? checkAllConditionsRequired,
+    TResult Function(int id, ActionModel action)? addConditionFromAction,
+    TResult Function(int taskID, int conditionID, bool marked)? markCondition,
+    TResult Function(int taskID, int conditionID)? deleteCondition,
+    TResult Function(bool saving)? emitCurrentData,
+    TResult Function()? clearData,
+    required TResult orElse(),
+  }) {
+    if (deleteHiddenBriefing != null) {
+      return deleteHiddenBriefing(id);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_SetData value) setData,
+    required TResult Function(_AddTask value) addTask,
+    required TResult Function(_DeleteTask value) deleteTask,
+    required TResult Function(_ChangeTaskName value) changeTaskName,
+    required TResult Function(_ChangeSerialNumber value) changeSerialNumber,
+    required TResult Function(_ChangeIsEnding value) changeIsEnding,
+    required TResult Function(_ChangeMainBriefing value) changeMainBriefing,
+    required TResult Function(_ChangeAlternativeBriefing value)
+        changeAlternativeBriefing,
+    required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
+    required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
+    required TResult Function(_ChangeLocation value) changeLocation,
+    required TResult Function(_ChangePassCode value) changePassCode,
+    required TResult Function(_AllowPassWithoutCode value) allowPassWithoutCode,
+    required TResult Function(_AddImages value) addImages,
+    required TResult Function(_DeleteImage value) deleteImage,
+    required TResult Function(_AddAudios value) addAudios,
+    required TResult Function(_ChangeAudioName value) changeAudioName,
+    required TResult Function(_DeleteAudio value) deleteAudio,
+    required TResult Function(_AddPreviousTask value) addPreviousTask,
+    required TResult Function(_DeletePreviousTask value) deletePreviousTask,
+    required TResult Function(_AddAction value) addAction,
+    required TResult Function(_EditAction value) editAction,
+    required TResult Function(_DeleteAction value) deleteAction,
+    required TResult Function(_CheckAllConditionsRequired value)
+        checkAllConditionsRequired,
+    required TResult Function(_AddConditionFromAction value)
+        addConditionFromAction,
+    required TResult Function(_MarkCondition value) markCondition,
+    required TResult Function(_DeleteCondition value) deleteCondition,
+    required TResult Function(_EmitCurrentData value) emitCurrentData,
+    required TResult Function(_ClearData value) clearData,
+  }) {
+    return deleteHiddenBriefing(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_SetData value)? setData,
+    TResult? Function(_AddTask value)? addTask,
+    TResult? Function(_DeleteTask value)? deleteTask,
+    TResult? Function(_ChangeTaskName value)? changeTaskName,
+    TResult? Function(_ChangeSerialNumber value)? changeSerialNumber,
+    TResult? Function(_ChangeIsEnding value)? changeIsEnding,
+    TResult? Function(_ChangeMainBriefing value)? changeMainBriefing,
+    TResult? Function(_ChangeAlternativeBriefing value)?
+        changeAlternativeBriefing,
+    TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
+    TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
+    TResult? Function(_ChangeLocation value)? changeLocation,
+    TResult? Function(_ChangePassCode value)? changePassCode,
+    TResult? Function(_AllowPassWithoutCode value)? allowPassWithoutCode,
+    TResult? Function(_AddImages value)? addImages,
+    TResult? Function(_DeleteImage value)? deleteImage,
+    TResult? Function(_AddAudios value)? addAudios,
+    TResult? Function(_ChangeAudioName value)? changeAudioName,
+    TResult? Function(_DeleteAudio value)? deleteAudio,
+    TResult? Function(_AddPreviousTask value)? addPreviousTask,
+    TResult? Function(_DeletePreviousTask value)? deletePreviousTask,
+    TResult? Function(_AddAction value)? addAction,
+    TResult? Function(_EditAction value)? editAction,
+    TResult? Function(_DeleteAction value)? deleteAction,
+    TResult? Function(_CheckAllConditionsRequired value)?
+        checkAllConditionsRequired,
+    TResult? Function(_AddConditionFromAction value)? addConditionFromAction,
+    TResult? Function(_MarkCondition value)? markCondition,
+    TResult? Function(_DeleteCondition value)? deleteCondition,
+    TResult? Function(_EmitCurrentData value)? emitCurrentData,
+    TResult? Function(_ClearData value)? clearData,
+  }) {
+    return deleteHiddenBriefing?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_SetData value)? setData,
+    TResult Function(_AddTask value)? addTask,
+    TResult Function(_DeleteTask value)? deleteTask,
+    TResult Function(_ChangeTaskName value)? changeTaskName,
+    TResult Function(_ChangeSerialNumber value)? changeSerialNumber,
+    TResult Function(_ChangeIsEnding value)? changeIsEnding,
+    TResult Function(_ChangeMainBriefing value)? changeMainBriefing,
+    TResult Function(_ChangeAlternativeBriefing value)?
+        changeAlternativeBriefing,
+    TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
+    TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
+    TResult Function(_ChangeLocation value)? changeLocation,
+    TResult Function(_ChangePassCode value)? changePassCode,
+    TResult Function(_AllowPassWithoutCode value)? allowPassWithoutCode,
+    TResult Function(_AddImages value)? addImages,
+    TResult Function(_DeleteImage value)? deleteImage,
+    TResult Function(_AddAudios value)? addAudios,
+    TResult Function(_ChangeAudioName value)? changeAudioName,
+    TResult Function(_DeleteAudio value)? deleteAudio,
+    TResult Function(_AddPreviousTask value)? addPreviousTask,
+    TResult Function(_DeletePreviousTask value)? deletePreviousTask,
+    TResult Function(_AddAction value)? addAction,
+    TResult Function(_EditAction value)? editAction,
+    TResult Function(_DeleteAction value)? deleteAction,
+    TResult Function(_CheckAllConditionsRequired value)?
+        checkAllConditionsRequired,
+    TResult Function(_AddConditionFromAction value)? addConditionFromAction,
+    TResult Function(_MarkCondition value)? markCondition,
+    TResult Function(_DeleteCondition value)? deleteCondition,
+    TResult Function(_EmitCurrentData value)? emitCurrentData,
+    TResult Function(_ClearData value)? clearData,
+    required TResult orElse(),
+  }) {
+    if (deleteHiddenBriefing != null) {
+      return deleteHiddenBriefing(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _DeleteHiddenBriefing implements EditTasksEvents {
+  const factory _DeleteHiddenBriefing({required final int id}) =
+      _$DeleteHiddenBriefingImpl;
+
+  int get id;
+  @JsonKey(ignore: true)
+  _$$DeleteHiddenBriefingImplCopyWith<_$DeleteHiddenBriefingImpl>
+      get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$ChangeHiddenBriefingTextImplCopyWith<$Res> {
+  factory _$$ChangeHiddenBriefingTextImplCopyWith(
+          _$ChangeHiddenBriefingTextImpl value,
+          $Res Function(_$ChangeHiddenBriefingTextImpl) then) =
+      __$$ChangeHiddenBriefingTextImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({int id, String text});
+}
+
+/// @nodoc
+class __$$ChangeHiddenBriefingTextImplCopyWithImpl<$Res>
+    extends _$EditTasksEventsCopyWithImpl<$Res, _$ChangeHiddenBriefingTextImpl>
+    implements _$$ChangeHiddenBriefingTextImplCopyWith<$Res> {
+  __$$ChangeHiddenBriefingTextImplCopyWithImpl(
+      _$ChangeHiddenBriefingTextImpl _value,
+      $Res Function(_$ChangeHiddenBriefingTextImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? text = null,
+  }) {
+    return _then(_$ChangeHiddenBriefingTextImpl(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+      text: null == text
+          ? _value.text
+          : text // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$ChangeHiddenBriefingTextImpl implements _ChangeHiddenBriefingText {
+  const _$ChangeHiddenBriefingTextImpl({required this.id, required this.text});
+
+  @override
+  final int id;
+  @override
+  final String text;
+
+  @override
+  String toString() {
+    return 'EditTasksEvents.changeHiddenBriefingText(id: $id, text: $text)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ChangeHiddenBriefingTextImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.text, text) || other.text == text));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, id, text);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ChangeHiddenBriefingTextImplCopyWith<_$ChangeHiddenBriefingTextImpl>
+      get copyWith => __$$ChangeHiddenBriefingTextImplCopyWithImpl<
+          _$ChangeHiddenBriefingTextImpl>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(List<TaskModel> tasks) setData,
+    required TResult Function() addTask,
+    required TResult Function(int id) deleteTask,
+    required TResult Function(int id, String name) changeTaskName,
+    required TResult Function(int id, String number) changeSerialNumber,
+    required TResult Function(int id, bool isEnding) changeIsEnding,
+    required TResult Function(int id, String briefing) changeMainBriefing,
+    required TResult Function(int id, String briefing)
+        changeAlternativeBriefing,
+    required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
+    required TResult Function(int id, String info) changeEnemyInfo,
+    required TResult Function(int id, String location) changeLocation,
+    required TResult Function(int id, String code) changePassCode,
+    required TResult Function(int id, bool allow) allowPassWithoutCode,
+    required TResult Function(int id) addImages,
+    required TResult Function(int taskID, int imageID) deleteImage,
+    required TResult Function(int id) addAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeAudioName,
+    required TResult Function(int taskID, int audioID) deleteAudio,
+    required TResult Function(int taskID, int prevTaskID) addPreviousTask,
+    required TResult Function(int taskID, int prevTaskID) deletePreviousTask,
+    required TResult Function(int id, String action) addAction,
+    required TResult Function(int taskID, int actionID, String action)
+        editAction,
+    required TResult Function(int taskID, int actionID) deleteAction,
+    required TResult Function(int id, bool marked) checkAllConditionsRequired,
+    required TResult Function(int id, ActionModel action)
+        addConditionFromAction,
+    required TResult Function(int taskID, int conditionID, bool marked)
+        markCondition,
+    required TResult Function(int taskID, int conditionID) deleteCondition,
+    required TResult Function(bool saving) emitCurrentData,
+    required TResult Function() clearData,
+  }) {
+    return changeHiddenBriefingText(id, text);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(List<TaskModel> tasks)? setData,
+    TResult? Function()? addTask,
+    TResult? Function(int id)? deleteTask,
+    TResult? Function(int id, String name)? changeTaskName,
+    TResult? Function(int id, String number)? changeSerialNumber,
+    TResult? Function(int id, bool isEnding)? changeIsEnding,
+    TResult? Function(int id, String briefing)? changeMainBriefing,
+    TResult? Function(int id, String briefing)? changeAlternativeBriefing,
+    TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
+    TResult? Function(int id, String info)? changeEnemyInfo,
+    TResult? Function(int id, String location)? changeLocation,
+    TResult? Function(int id, String code)? changePassCode,
+    TResult? Function(int id, bool allow)? allowPassWithoutCode,
+    TResult? Function(int id)? addImages,
+    TResult? Function(int taskID, int imageID)? deleteImage,
+    TResult? Function(int id)? addAudios,
+    TResult? Function(int taskID, int audioID, String name)? changeAudioName,
+    TResult? Function(int taskID, int audioID)? deleteAudio,
+    TResult? Function(int taskID, int prevTaskID)? addPreviousTask,
+    TResult? Function(int taskID, int prevTaskID)? deletePreviousTask,
+    TResult? Function(int id, String action)? addAction,
+    TResult? Function(int taskID, int actionID, String action)? editAction,
+    TResult? Function(int taskID, int actionID)? deleteAction,
+    TResult? Function(int id, bool marked)? checkAllConditionsRequired,
+    TResult? Function(int id, ActionModel action)? addConditionFromAction,
+    TResult? Function(int taskID, int conditionID, bool marked)? markCondition,
+    TResult? Function(int taskID, int conditionID)? deleteCondition,
+    TResult? Function(bool saving)? emitCurrentData,
+    TResult? Function()? clearData,
+  }) {
+    return changeHiddenBriefingText?.call(id, text);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(List<TaskModel> tasks)? setData,
+    TResult Function()? addTask,
+    TResult Function(int id)? deleteTask,
+    TResult Function(int id, String name)? changeTaskName,
+    TResult Function(int id, String number)? changeSerialNumber,
+    TResult Function(int id, bool isEnding)? changeIsEnding,
+    TResult Function(int id, String briefing)? changeMainBriefing,
+    TResult Function(int id, String briefing)? changeAlternativeBriefing,
+    TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
+    TResult Function(int id, String info)? changeEnemyInfo,
+    TResult Function(int id, String location)? changeLocation,
+    TResult Function(int id, String code)? changePassCode,
+    TResult Function(int id, bool allow)? allowPassWithoutCode,
+    TResult Function(int id)? addImages,
+    TResult Function(int taskID, int imageID)? deleteImage,
+    TResult Function(int id)? addAudios,
+    TResult Function(int taskID, int audioID, String name)? changeAudioName,
+    TResult Function(int taskID, int audioID)? deleteAudio,
+    TResult Function(int taskID, int prevTaskID)? addPreviousTask,
+    TResult Function(int taskID, int prevTaskID)? deletePreviousTask,
+    TResult Function(int id, String action)? addAction,
+    TResult Function(int taskID, int actionID, String action)? editAction,
+    TResult Function(int taskID, int actionID)? deleteAction,
+    TResult Function(int id, bool marked)? checkAllConditionsRequired,
+    TResult Function(int id, ActionModel action)? addConditionFromAction,
+    TResult Function(int taskID, int conditionID, bool marked)? markCondition,
+    TResult Function(int taskID, int conditionID)? deleteCondition,
+    TResult Function(bool saving)? emitCurrentData,
+    TResult Function()? clearData,
+    required TResult orElse(),
+  }) {
+    if (changeHiddenBriefingText != null) {
+      return changeHiddenBriefingText(id, text);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_SetData value) setData,
+    required TResult Function(_AddTask value) addTask,
+    required TResult Function(_DeleteTask value) deleteTask,
+    required TResult Function(_ChangeTaskName value) changeTaskName,
+    required TResult Function(_ChangeSerialNumber value) changeSerialNumber,
+    required TResult Function(_ChangeIsEnding value) changeIsEnding,
+    required TResult Function(_ChangeMainBriefing value) changeMainBriefing,
+    required TResult Function(_ChangeAlternativeBriefing value)
+        changeAlternativeBriefing,
+    required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
+    required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
+    required TResult Function(_ChangeLocation value) changeLocation,
+    required TResult Function(_ChangePassCode value) changePassCode,
+    required TResult Function(_AllowPassWithoutCode value) allowPassWithoutCode,
+    required TResult Function(_AddImages value) addImages,
+    required TResult Function(_DeleteImage value) deleteImage,
+    required TResult Function(_AddAudios value) addAudios,
+    required TResult Function(_ChangeAudioName value) changeAudioName,
+    required TResult Function(_DeleteAudio value) deleteAudio,
+    required TResult Function(_AddPreviousTask value) addPreviousTask,
+    required TResult Function(_DeletePreviousTask value) deletePreviousTask,
+    required TResult Function(_AddAction value) addAction,
+    required TResult Function(_EditAction value) editAction,
+    required TResult Function(_DeleteAction value) deleteAction,
+    required TResult Function(_CheckAllConditionsRequired value)
+        checkAllConditionsRequired,
+    required TResult Function(_AddConditionFromAction value)
+        addConditionFromAction,
+    required TResult Function(_MarkCondition value) markCondition,
+    required TResult Function(_DeleteCondition value) deleteCondition,
+    required TResult Function(_EmitCurrentData value) emitCurrentData,
+    required TResult Function(_ClearData value) clearData,
+  }) {
+    return changeHiddenBriefingText(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_SetData value)? setData,
+    TResult? Function(_AddTask value)? addTask,
+    TResult? Function(_DeleteTask value)? deleteTask,
+    TResult? Function(_ChangeTaskName value)? changeTaskName,
+    TResult? Function(_ChangeSerialNumber value)? changeSerialNumber,
+    TResult? Function(_ChangeIsEnding value)? changeIsEnding,
+    TResult? Function(_ChangeMainBriefing value)? changeMainBriefing,
+    TResult? Function(_ChangeAlternativeBriefing value)?
+        changeAlternativeBriefing,
+    TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
+    TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
+    TResult? Function(_ChangeLocation value)? changeLocation,
+    TResult? Function(_ChangePassCode value)? changePassCode,
+    TResult? Function(_AllowPassWithoutCode value)? allowPassWithoutCode,
+    TResult? Function(_AddImages value)? addImages,
+    TResult? Function(_DeleteImage value)? deleteImage,
+    TResult? Function(_AddAudios value)? addAudios,
+    TResult? Function(_ChangeAudioName value)? changeAudioName,
+    TResult? Function(_DeleteAudio value)? deleteAudio,
+    TResult? Function(_AddPreviousTask value)? addPreviousTask,
+    TResult? Function(_DeletePreviousTask value)? deletePreviousTask,
+    TResult? Function(_AddAction value)? addAction,
+    TResult? Function(_EditAction value)? editAction,
+    TResult? Function(_DeleteAction value)? deleteAction,
+    TResult? Function(_CheckAllConditionsRequired value)?
+        checkAllConditionsRequired,
+    TResult? Function(_AddConditionFromAction value)? addConditionFromAction,
+    TResult? Function(_MarkCondition value)? markCondition,
+    TResult? Function(_DeleteCondition value)? deleteCondition,
+    TResult? Function(_EmitCurrentData value)? emitCurrentData,
+    TResult? Function(_ClearData value)? clearData,
+  }) {
+    return changeHiddenBriefingText?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_SetData value)? setData,
+    TResult Function(_AddTask value)? addTask,
+    TResult Function(_DeleteTask value)? deleteTask,
+    TResult Function(_ChangeTaskName value)? changeTaskName,
+    TResult Function(_ChangeSerialNumber value)? changeSerialNumber,
+    TResult Function(_ChangeIsEnding value)? changeIsEnding,
+    TResult Function(_ChangeMainBriefing value)? changeMainBriefing,
+    TResult Function(_ChangeAlternativeBriefing value)?
+        changeAlternativeBriefing,
+    TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
+    TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
+    TResult Function(_ChangeLocation value)? changeLocation,
+    TResult Function(_ChangePassCode value)? changePassCode,
+    TResult Function(_AllowPassWithoutCode value)? allowPassWithoutCode,
+    TResult Function(_AddImages value)? addImages,
+    TResult Function(_DeleteImage value)? deleteImage,
+    TResult Function(_AddAudios value)? addAudios,
+    TResult Function(_ChangeAudioName value)? changeAudioName,
+    TResult Function(_DeleteAudio value)? deleteAudio,
+    TResult Function(_AddPreviousTask value)? addPreviousTask,
+    TResult Function(_DeletePreviousTask value)? deletePreviousTask,
+    TResult Function(_AddAction value)? addAction,
+    TResult Function(_EditAction value)? editAction,
+    TResult Function(_DeleteAction value)? deleteAction,
+    TResult Function(_CheckAllConditionsRequired value)?
+        checkAllConditionsRequired,
+    TResult Function(_AddConditionFromAction value)? addConditionFromAction,
+    TResult Function(_MarkCondition value)? markCondition,
+    TResult Function(_DeleteCondition value)? deleteCondition,
+    TResult Function(_EmitCurrentData value)? emitCurrentData,
+    TResult Function(_ClearData value)? clearData,
+    required TResult orElse(),
+  }) {
+    if (changeHiddenBriefingText != null) {
+      return changeHiddenBriefingText(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _ChangeHiddenBriefingText implements EditTasksEvents {
+  const factory _ChangeHiddenBriefingText(
+      {required final int id,
+      required final String text}) = _$ChangeHiddenBriefingTextImpl;
+
+  int get id;
+  String get text;
+  @JsonKey(ignore: true)
+  _$$ChangeHiddenBriefingTextImplCopyWith<_$ChangeHiddenBriefingTextImpl>
+      get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$AddHiddenImagesImplCopyWith<$Res> {
+  factory _$$AddHiddenImagesImplCopyWith(_$AddHiddenImagesImpl value,
+          $Res Function(_$AddHiddenImagesImpl) then) =
+      __$$AddHiddenImagesImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({int id});
+}
+
+/// @nodoc
+class __$$AddHiddenImagesImplCopyWithImpl<$Res>
+    extends _$EditTasksEventsCopyWithImpl<$Res, _$AddHiddenImagesImpl>
+    implements _$$AddHiddenImagesImplCopyWith<$Res> {
+  __$$AddHiddenImagesImplCopyWithImpl(
+      _$AddHiddenImagesImpl _value, $Res Function(_$AddHiddenImagesImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+  }) {
+    return _then(_$AddHiddenImagesImpl(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$AddHiddenImagesImpl implements _AddHiddenImages {
+  const _$AddHiddenImagesImpl({required this.id});
+
+  @override
+  final int id;
+
+  @override
+  String toString() {
+    return 'EditTasksEvents.addHiddenImages(id: $id)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$AddHiddenImagesImpl &&
+            (identical(other.id, id) || other.id == id));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, id);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$AddHiddenImagesImplCopyWith<_$AddHiddenImagesImpl> get copyWith =>
+      __$$AddHiddenImagesImplCopyWithImpl<_$AddHiddenImagesImpl>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(List<TaskModel> tasks) setData,
+    required TResult Function() addTask,
+    required TResult Function(int id) deleteTask,
+    required TResult Function(int id, String name) changeTaskName,
+    required TResult Function(int id, String number) changeSerialNumber,
+    required TResult Function(int id, bool isEnding) changeIsEnding,
+    required TResult Function(int id, String briefing) changeMainBriefing,
+    required TResult Function(int id, String briefing)
+        changeAlternativeBriefing,
+    required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
+    required TResult Function(int id, String info) changeEnemyInfo,
+    required TResult Function(int id, String location) changeLocation,
+    required TResult Function(int id, String code) changePassCode,
+    required TResult Function(int id, bool allow) allowPassWithoutCode,
+    required TResult Function(int id) addImages,
+    required TResult Function(int taskID, int imageID) deleteImage,
+    required TResult Function(int id) addAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeAudioName,
+    required TResult Function(int taskID, int audioID) deleteAudio,
+    required TResult Function(int taskID, int prevTaskID) addPreviousTask,
+    required TResult Function(int taskID, int prevTaskID) deletePreviousTask,
+    required TResult Function(int id, String action) addAction,
+    required TResult Function(int taskID, int actionID, String action)
+        editAction,
+    required TResult Function(int taskID, int actionID) deleteAction,
+    required TResult Function(int id, bool marked) checkAllConditionsRequired,
+    required TResult Function(int id, ActionModel action)
+        addConditionFromAction,
+    required TResult Function(int taskID, int conditionID, bool marked)
+        markCondition,
+    required TResult Function(int taskID, int conditionID) deleteCondition,
+    required TResult Function(bool saving) emitCurrentData,
+    required TResult Function() clearData,
+  }) {
+    return addHiddenImages(id);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(List<TaskModel> tasks)? setData,
+    TResult? Function()? addTask,
+    TResult? Function(int id)? deleteTask,
+    TResult? Function(int id, String name)? changeTaskName,
+    TResult? Function(int id, String number)? changeSerialNumber,
+    TResult? Function(int id, bool isEnding)? changeIsEnding,
+    TResult? Function(int id, String briefing)? changeMainBriefing,
+    TResult? Function(int id, String briefing)? changeAlternativeBriefing,
+    TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
+    TResult? Function(int id, String info)? changeEnemyInfo,
+    TResult? Function(int id, String location)? changeLocation,
+    TResult? Function(int id, String code)? changePassCode,
+    TResult? Function(int id, bool allow)? allowPassWithoutCode,
+    TResult? Function(int id)? addImages,
+    TResult? Function(int taskID, int imageID)? deleteImage,
+    TResult? Function(int id)? addAudios,
+    TResult? Function(int taskID, int audioID, String name)? changeAudioName,
+    TResult? Function(int taskID, int audioID)? deleteAudio,
+    TResult? Function(int taskID, int prevTaskID)? addPreviousTask,
+    TResult? Function(int taskID, int prevTaskID)? deletePreviousTask,
+    TResult? Function(int id, String action)? addAction,
+    TResult? Function(int taskID, int actionID, String action)? editAction,
+    TResult? Function(int taskID, int actionID)? deleteAction,
+    TResult? Function(int id, bool marked)? checkAllConditionsRequired,
+    TResult? Function(int id, ActionModel action)? addConditionFromAction,
+    TResult? Function(int taskID, int conditionID, bool marked)? markCondition,
+    TResult? Function(int taskID, int conditionID)? deleteCondition,
+    TResult? Function(bool saving)? emitCurrentData,
+    TResult? Function()? clearData,
+  }) {
+    return addHiddenImages?.call(id);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(List<TaskModel> tasks)? setData,
+    TResult Function()? addTask,
+    TResult Function(int id)? deleteTask,
+    TResult Function(int id, String name)? changeTaskName,
+    TResult Function(int id, String number)? changeSerialNumber,
+    TResult Function(int id, bool isEnding)? changeIsEnding,
+    TResult Function(int id, String briefing)? changeMainBriefing,
+    TResult Function(int id, String briefing)? changeAlternativeBriefing,
+    TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
+    TResult Function(int id, String info)? changeEnemyInfo,
+    TResult Function(int id, String location)? changeLocation,
+    TResult Function(int id, String code)? changePassCode,
+    TResult Function(int id, bool allow)? allowPassWithoutCode,
+    TResult Function(int id)? addImages,
+    TResult Function(int taskID, int imageID)? deleteImage,
+    TResult Function(int id)? addAudios,
+    TResult Function(int taskID, int audioID, String name)? changeAudioName,
+    TResult Function(int taskID, int audioID)? deleteAudio,
+    TResult Function(int taskID, int prevTaskID)? addPreviousTask,
+    TResult Function(int taskID, int prevTaskID)? deletePreviousTask,
+    TResult Function(int id, String action)? addAction,
+    TResult Function(int taskID, int actionID, String action)? editAction,
+    TResult Function(int taskID, int actionID)? deleteAction,
+    TResult Function(int id, bool marked)? checkAllConditionsRequired,
+    TResult Function(int id, ActionModel action)? addConditionFromAction,
+    TResult Function(int taskID, int conditionID, bool marked)? markCondition,
+    TResult Function(int taskID, int conditionID)? deleteCondition,
+    TResult Function(bool saving)? emitCurrentData,
+    TResult Function()? clearData,
+    required TResult orElse(),
+  }) {
+    if (addHiddenImages != null) {
+      return addHiddenImages(id);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_SetData value) setData,
+    required TResult Function(_AddTask value) addTask,
+    required TResult Function(_DeleteTask value) deleteTask,
+    required TResult Function(_ChangeTaskName value) changeTaskName,
+    required TResult Function(_ChangeSerialNumber value) changeSerialNumber,
+    required TResult Function(_ChangeIsEnding value) changeIsEnding,
+    required TResult Function(_ChangeMainBriefing value) changeMainBriefing,
+    required TResult Function(_ChangeAlternativeBriefing value)
+        changeAlternativeBriefing,
+    required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
+    required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
+    required TResult Function(_ChangeLocation value) changeLocation,
+    required TResult Function(_ChangePassCode value) changePassCode,
+    required TResult Function(_AllowPassWithoutCode value) allowPassWithoutCode,
+    required TResult Function(_AddImages value) addImages,
+    required TResult Function(_DeleteImage value) deleteImage,
+    required TResult Function(_AddAudios value) addAudios,
+    required TResult Function(_ChangeAudioName value) changeAudioName,
+    required TResult Function(_DeleteAudio value) deleteAudio,
+    required TResult Function(_AddPreviousTask value) addPreviousTask,
+    required TResult Function(_DeletePreviousTask value) deletePreviousTask,
+    required TResult Function(_AddAction value) addAction,
+    required TResult Function(_EditAction value) editAction,
+    required TResult Function(_DeleteAction value) deleteAction,
+    required TResult Function(_CheckAllConditionsRequired value)
+        checkAllConditionsRequired,
+    required TResult Function(_AddConditionFromAction value)
+        addConditionFromAction,
+    required TResult Function(_MarkCondition value) markCondition,
+    required TResult Function(_DeleteCondition value) deleteCondition,
+    required TResult Function(_EmitCurrentData value) emitCurrentData,
+    required TResult Function(_ClearData value) clearData,
+  }) {
+    return addHiddenImages(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_SetData value)? setData,
+    TResult? Function(_AddTask value)? addTask,
+    TResult? Function(_DeleteTask value)? deleteTask,
+    TResult? Function(_ChangeTaskName value)? changeTaskName,
+    TResult? Function(_ChangeSerialNumber value)? changeSerialNumber,
+    TResult? Function(_ChangeIsEnding value)? changeIsEnding,
+    TResult? Function(_ChangeMainBriefing value)? changeMainBriefing,
+    TResult? Function(_ChangeAlternativeBriefing value)?
+        changeAlternativeBriefing,
+    TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
+    TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
+    TResult? Function(_ChangeLocation value)? changeLocation,
+    TResult? Function(_ChangePassCode value)? changePassCode,
+    TResult? Function(_AllowPassWithoutCode value)? allowPassWithoutCode,
+    TResult? Function(_AddImages value)? addImages,
+    TResult? Function(_DeleteImage value)? deleteImage,
+    TResult? Function(_AddAudios value)? addAudios,
+    TResult? Function(_ChangeAudioName value)? changeAudioName,
+    TResult? Function(_DeleteAudio value)? deleteAudio,
+    TResult? Function(_AddPreviousTask value)? addPreviousTask,
+    TResult? Function(_DeletePreviousTask value)? deletePreviousTask,
+    TResult? Function(_AddAction value)? addAction,
+    TResult? Function(_EditAction value)? editAction,
+    TResult? Function(_DeleteAction value)? deleteAction,
+    TResult? Function(_CheckAllConditionsRequired value)?
+        checkAllConditionsRequired,
+    TResult? Function(_AddConditionFromAction value)? addConditionFromAction,
+    TResult? Function(_MarkCondition value)? markCondition,
+    TResult? Function(_DeleteCondition value)? deleteCondition,
+    TResult? Function(_EmitCurrentData value)? emitCurrentData,
+    TResult? Function(_ClearData value)? clearData,
+  }) {
+    return addHiddenImages?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_SetData value)? setData,
+    TResult Function(_AddTask value)? addTask,
+    TResult Function(_DeleteTask value)? deleteTask,
+    TResult Function(_ChangeTaskName value)? changeTaskName,
+    TResult Function(_ChangeSerialNumber value)? changeSerialNumber,
+    TResult Function(_ChangeIsEnding value)? changeIsEnding,
+    TResult Function(_ChangeMainBriefing value)? changeMainBriefing,
+    TResult Function(_ChangeAlternativeBriefing value)?
+        changeAlternativeBriefing,
+    TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
+    TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
+    TResult Function(_ChangeLocation value)? changeLocation,
+    TResult Function(_ChangePassCode value)? changePassCode,
+    TResult Function(_AllowPassWithoutCode value)? allowPassWithoutCode,
+    TResult Function(_AddImages value)? addImages,
+    TResult Function(_DeleteImage value)? deleteImage,
+    TResult Function(_AddAudios value)? addAudios,
+    TResult Function(_ChangeAudioName value)? changeAudioName,
+    TResult Function(_DeleteAudio value)? deleteAudio,
+    TResult Function(_AddPreviousTask value)? addPreviousTask,
+    TResult Function(_DeletePreviousTask value)? deletePreviousTask,
+    TResult Function(_AddAction value)? addAction,
+    TResult Function(_EditAction value)? editAction,
+    TResult Function(_DeleteAction value)? deleteAction,
+    TResult Function(_CheckAllConditionsRequired value)?
+        checkAllConditionsRequired,
+    TResult Function(_AddConditionFromAction value)? addConditionFromAction,
+    TResult Function(_MarkCondition value)? markCondition,
+    TResult Function(_DeleteCondition value)? deleteCondition,
+    TResult Function(_EmitCurrentData value)? emitCurrentData,
+    TResult Function(_ClearData value)? clearData,
+    required TResult orElse(),
+  }) {
+    if (addHiddenImages != null) {
+      return addHiddenImages(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _AddHiddenImages implements EditTasksEvents {
+  const factory _AddHiddenImages({required final int id}) =
+      _$AddHiddenImagesImpl;
+
+  int get id;
+  @JsonKey(ignore: true)
+  _$$AddHiddenImagesImplCopyWith<_$AddHiddenImagesImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$DeleteHiddenImageImplCopyWith<$Res> {
+  factory _$$DeleteHiddenImageImplCopyWith(_$DeleteHiddenImageImpl value,
+          $Res Function(_$DeleteHiddenImageImpl) then) =
+      __$$DeleteHiddenImageImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({int taskID, int imageID});
+}
+
+/// @nodoc
+class __$$DeleteHiddenImageImplCopyWithImpl<$Res>
+    extends _$EditTasksEventsCopyWithImpl<$Res, _$DeleteHiddenImageImpl>
+    implements _$$DeleteHiddenImageImplCopyWith<$Res> {
+  __$$DeleteHiddenImageImplCopyWithImpl(_$DeleteHiddenImageImpl _value,
+      $Res Function(_$DeleteHiddenImageImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? taskID = null,
+    Object? imageID = null,
+  }) {
+    return _then(_$DeleteHiddenImageImpl(
+      taskID: null == taskID
+          ? _value.taskID
+          : taskID // ignore: cast_nullable_to_non_nullable
+              as int,
+      imageID: null == imageID
+          ? _value.imageID
+          : imageID // ignore: cast_nullable_to_non_nullable
+              as int,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$DeleteHiddenImageImpl implements _DeleteHiddenImage {
+  const _$DeleteHiddenImageImpl({required this.taskID, required this.imageID});
+
+  @override
+  final int taskID;
+  @override
+  final int imageID;
+
+  @override
+  String toString() {
+    return 'EditTasksEvents.deleteHiddenImage(taskID: $taskID, imageID: $imageID)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$DeleteHiddenImageImpl &&
+            (identical(other.taskID, taskID) || other.taskID == taskID) &&
+            (identical(other.imageID, imageID) || other.imageID == imageID));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, taskID, imageID);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$DeleteHiddenImageImplCopyWith<_$DeleteHiddenImageImpl> get copyWith =>
+      __$$DeleteHiddenImageImplCopyWithImpl<_$DeleteHiddenImageImpl>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(List<TaskModel> tasks) setData,
+    required TResult Function() addTask,
+    required TResult Function(int id) deleteTask,
+    required TResult Function(int id, String name) changeTaskName,
+    required TResult Function(int id, String number) changeSerialNumber,
+    required TResult Function(int id, bool isEnding) changeIsEnding,
+    required TResult Function(int id, String briefing) changeMainBriefing,
+    required TResult Function(int id, String briefing)
+        changeAlternativeBriefing,
+    required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
+    required TResult Function(int id, String info) changeEnemyInfo,
+    required TResult Function(int id, String location) changeLocation,
+    required TResult Function(int id, String code) changePassCode,
+    required TResult Function(int id, bool allow) allowPassWithoutCode,
+    required TResult Function(int id) addImages,
+    required TResult Function(int taskID, int imageID) deleteImage,
+    required TResult Function(int id) addAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeAudioName,
+    required TResult Function(int taskID, int audioID) deleteAudio,
+    required TResult Function(int taskID, int prevTaskID) addPreviousTask,
+    required TResult Function(int taskID, int prevTaskID) deletePreviousTask,
+    required TResult Function(int id, String action) addAction,
+    required TResult Function(int taskID, int actionID, String action)
+        editAction,
+    required TResult Function(int taskID, int actionID) deleteAction,
+    required TResult Function(int id, bool marked) checkAllConditionsRequired,
+    required TResult Function(int id, ActionModel action)
+        addConditionFromAction,
+    required TResult Function(int taskID, int conditionID, bool marked)
+        markCondition,
+    required TResult Function(int taskID, int conditionID) deleteCondition,
+    required TResult Function(bool saving) emitCurrentData,
+    required TResult Function() clearData,
+  }) {
+    return deleteHiddenImage(taskID, imageID);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(List<TaskModel> tasks)? setData,
+    TResult? Function()? addTask,
+    TResult? Function(int id)? deleteTask,
+    TResult? Function(int id, String name)? changeTaskName,
+    TResult? Function(int id, String number)? changeSerialNumber,
+    TResult? Function(int id, bool isEnding)? changeIsEnding,
+    TResult? Function(int id, String briefing)? changeMainBriefing,
+    TResult? Function(int id, String briefing)? changeAlternativeBriefing,
+    TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
+    TResult? Function(int id, String info)? changeEnemyInfo,
+    TResult? Function(int id, String location)? changeLocation,
+    TResult? Function(int id, String code)? changePassCode,
+    TResult? Function(int id, bool allow)? allowPassWithoutCode,
+    TResult? Function(int id)? addImages,
+    TResult? Function(int taskID, int imageID)? deleteImage,
+    TResult? Function(int id)? addAudios,
+    TResult? Function(int taskID, int audioID, String name)? changeAudioName,
+    TResult? Function(int taskID, int audioID)? deleteAudio,
+    TResult? Function(int taskID, int prevTaskID)? addPreviousTask,
+    TResult? Function(int taskID, int prevTaskID)? deletePreviousTask,
+    TResult? Function(int id, String action)? addAction,
+    TResult? Function(int taskID, int actionID, String action)? editAction,
+    TResult? Function(int taskID, int actionID)? deleteAction,
+    TResult? Function(int id, bool marked)? checkAllConditionsRequired,
+    TResult? Function(int id, ActionModel action)? addConditionFromAction,
+    TResult? Function(int taskID, int conditionID, bool marked)? markCondition,
+    TResult? Function(int taskID, int conditionID)? deleteCondition,
+    TResult? Function(bool saving)? emitCurrentData,
+    TResult? Function()? clearData,
+  }) {
+    return deleteHiddenImage?.call(taskID, imageID);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(List<TaskModel> tasks)? setData,
+    TResult Function()? addTask,
+    TResult Function(int id)? deleteTask,
+    TResult Function(int id, String name)? changeTaskName,
+    TResult Function(int id, String number)? changeSerialNumber,
+    TResult Function(int id, bool isEnding)? changeIsEnding,
+    TResult Function(int id, String briefing)? changeMainBriefing,
+    TResult Function(int id, String briefing)? changeAlternativeBriefing,
+    TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
+    TResult Function(int id, String info)? changeEnemyInfo,
+    TResult Function(int id, String location)? changeLocation,
+    TResult Function(int id, String code)? changePassCode,
+    TResult Function(int id, bool allow)? allowPassWithoutCode,
+    TResult Function(int id)? addImages,
+    TResult Function(int taskID, int imageID)? deleteImage,
+    TResult Function(int id)? addAudios,
+    TResult Function(int taskID, int audioID, String name)? changeAudioName,
+    TResult Function(int taskID, int audioID)? deleteAudio,
+    TResult Function(int taskID, int prevTaskID)? addPreviousTask,
+    TResult Function(int taskID, int prevTaskID)? deletePreviousTask,
+    TResult Function(int id, String action)? addAction,
+    TResult Function(int taskID, int actionID, String action)? editAction,
+    TResult Function(int taskID, int actionID)? deleteAction,
+    TResult Function(int id, bool marked)? checkAllConditionsRequired,
+    TResult Function(int id, ActionModel action)? addConditionFromAction,
+    TResult Function(int taskID, int conditionID, bool marked)? markCondition,
+    TResult Function(int taskID, int conditionID)? deleteCondition,
+    TResult Function(bool saving)? emitCurrentData,
+    TResult Function()? clearData,
+    required TResult orElse(),
+  }) {
+    if (deleteHiddenImage != null) {
+      return deleteHiddenImage(taskID, imageID);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_SetData value) setData,
+    required TResult Function(_AddTask value) addTask,
+    required TResult Function(_DeleteTask value) deleteTask,
+    required TResult Function(_ChangeTaskName value) changeTaskName,
+    required TResult Function(_ChangeSerialNumber value) changeSerialNumber,
+    required TResult Function(_ChangeIsEnding value) changeIsEnding,
+    required TResult Function(_ChangeMainBriefing value) changeMainBriefing,
+    required TResult Function(_ChangeAlternativeBriefing value)
+        changeAlternativeBriefing,
+    required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
+    required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
+    required TResult Function(_ChangeLocation value) changeLocation,
+    required TResult Function(_ChangePassCode value) changePassCode,
+    required TResult Function(_AllowPassWithoutCode value) allowPassWithoutCode,
+    required TResult Function(_AddImages value) addImages,
+    required TResult Function(_DeleteImage value) deleteImage,
+    required TResult Function(_AddAudios value) addAudios,
+    required TResult Function(_ChangeAudioName value) changeAudioName,
+    required TResult Function(_DeleteAudio value) deleteAudio,
+    required TResult Function(_AddPreviousTask value) addPreviousTask,
+    required TResult Function(_DeletePreviousTask value) deletePreviousTask,
+    required TResult Function(_AddAction value) addAction,
+    required TResult Function(_EditAction value) editAction,
+    required TResult Function(_DeleteAction value) deleteAction,
+    required TResult Function(_CheckAllConditionsRequired value)
+        checkAllConditionsRequired,
+    required TResult Function(_AddConditionFromAction value)
+        addConditionFromAction,
+    required TResult Function(_MarkCondition value) markCondition,
+    required TResult Function(_DeleteCondition value) deleteCondition,
+    required TResult Function(_EmitCurrentData value) emitCurrentData,
+    required TResult Function(_ClearData value) clearData,
+  }) {
+    return deleteHiddenImage(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_SetData value)? setData,
+    TResult? Function(_AddTask value)? addTask,
+    TResult? Function(_DeleteTask value)? deleteTask,
+    TResult? Function(_ChangeTaskName value)? changeTaskName,
+    TResult? Function(_ChangeSerialNumber value)? changeSerialNumber,
+    TResult? Function(_ChangeIsEnding value)? changeIsEnding,
+    TResult? Function(_ChangeMainBriefing value)? changeMainBriefing,
+    TResult? Function(_ChangeAlternativeBriefing value)?
+        changeAlternativeBriefing,
+    TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
+    TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
+    TResult? Function(_ChangeLocation value)? changeLocation,
+    TResult? Function(_ChangePassCode value)? changePassCode,
+    TResult? Function(_AllowPassWithoutCode value)? allowPassWithoutCode,
+    TResult? Function(_AddImages value)? addImages,
+    TResult? Function(_DeleteImage value)? deleteImage,
+    TResult? Function(_AddAudios value)? addAudios,
+    TResult? Function(_ChangeAudioName value)? changeAudioName,
+    TResult? Function(_DeleteAudio value)? deleteAudio,
+    TResult? Function(_AddPreviousTask value)? addPreviousTask,
+    TResult? Function(_DeletePreviousTask value)? deletePreviousTask,
+    TResult? Function(_AddAction value)? addAction,
+    TResult? Function(_EditAction value)? editAction,
+    TResult? Function(_DeleteAction value)? deleteAction,
+    TResult? Function(_CheckAllConditionsRequired value)?
+        checkAllConditionsRequired,
+    TResult? Function(_AddConditionFromAction value)? addConditionFromAction,
+    TResult? Function(_MarkCondition value)? markCondition,
+    TResult? Function(_DeleteCondition value)? deleteCondition,
+    TResult? Function(_EmitCurrentData value)? emitCurrentData,
+    TResult? Function(_ClearData value)? clearData,
+  }) {
+    return deleteHiddenImage?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_SetData value)? setData,
+    TResult Function(_AddTask value)? addTask,
+    TResult Function(_DeleteTask value)? deleteTask,
+    TResult Function(_ChangeTaskName value)? changeTaskName,
+    TResult Function(_ChangeSerialNumber value)? changeSerialNumber,
+    TResult Function(_ChangeIsEnding value)? changeIsEnding,
+    TResult Function(_ChangeMainBriefing value)? changeMainBriefing,
+    TResult Function(_ChangeAlternativeBriefing value)?
+        changeAlternativeBriefing,
+    TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
+    TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
+    TResult Function(_ChangeLocation value)? changeLocation,
+    TResult Function(_ChangePassCode value)? changePassCode,
+    TResult Function(_AllowPassWithoutCode value)? allowPassWithoutCode,
+    TResult Function(_AddImages value)? addImages,
+    TResult Function(_DeleteImage value)? deleteImage,
+    TResult Function(_AddAudios value)? addAudios,
+    TResult Function(_ChangeAudioName value)? changeAudioName,
+    TResult Function(_DeleteAudio value)? deleteAudio,
+    TResult Function(_AddPreviousTask value)? addPreviousTask,
+    TResult Function(_DeletePreviousTask value)? deletePreviousTask,
+    TResult Function(_AddAction value)? addAction,
+    TResult Function(_EditAction value)? editAction,
+    TResult Function(_DeleteAction value)? deleteAction,
+    TResult Function(_CheckAllConditionsRequired value)?
+        checkAllConditionsRequired,
+    TResult Function(_AddConditionFromAction value)? addConditionFromAction,
+    TResult Function(_MarkCondition value)? markCondition,
+    TResult Function(_DeleteCondition value)? deleteCondition,
+    TResult Function(_EmitCurrentData value)? emitCurrentData,
+    TResult Function(_ClearData value)? clearData,
+    required TResult orElse(),
+  }) {
+    if (deleteHiddenImage != null) {
+      return deleteHiddenImage(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _DeleteHiddenImage implements EditTasksEvents {
+  const factory _DeleteHiddenImage(
+      {required final int taskID,
+      required final int imageID}) = _$DeleteHiddenImageImpl;
+
+  int get taskID;
+  int get imageID;
+  @JsonKey(ignore: true)
+  _$$DeleteHiddenImageImplCopyWith<_$DeleteHiddenImageImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$AddHiddenAudiosImplCopyWith<$Res> {
+  factory _$$AddHiddenAudiosImplCopyWith(_$AddHiddenAudiosImpl value,
+          $Res Function(_$AddHiddenAudiosImpl) then) =
+      __$$AddHiddenAudiosImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({int id});
+}
+
+/// @nodoc
+class __$$AddHiddenAudiosImplCopyWithImpl<$Res>
+    extends _$EditTasksEventsCopyWithImpl<$Res, _$AddHiddenAudiosImpl>
+    implements _$$AddHiddenAudiosImplCopyWith<$Res> {
+  __$$AddHiddenAudiosImplCopyWithImpl(
+      _$AddHiddenAudiosImpl _value, $Res Function(_$AddHiddenAudiosImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+  }) {
+    return _then(_$AddHiddenAudiosImpl(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$AddHiddenAudiosImpl implements _AddHiddenAudios {
+  const _$AddHiddenAudiosImpl({required this.id});
+
+  @override
+  final int id;
+
+  @override
+  String toString() {
+    return 'EditTasksEvents.addHiddenAudios(id: $id)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$AddHiddenAudiosImpl &&
+            (identical(other.id, id) || other.id == id));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, id);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$AddHiddenAudiosImplCopyWith<_$AddHiddenAudiosImpl> get copyWith =>
+      __$$AddHiddenAudiosImplCopyWithImpl<_$AddHiddenAudiosImpl>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(List<TaskModel> tasks) setData,
+    required TResult Function() addTask,
+    required TResult Function(int id) deleteTask,
+    required TResult Function(int id, String name) changeTaskName,
+    required TResult Function(int id, String number) changeSerialNumber,
+    required TResult Function(int id, bool isEnding) changeIsEnding,
+    required TResult Function(int id, String briefing) changeMainBriefing,
+    required TResult Function(int id, String briefing)
+        changeAlternativeBriefing,
+    required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
+    required TResult Function(int id, String info) changeEnemyInfo,
+    required TResult Function(int id, String location) changeLocation,
+    required TResult Function(int id, String code) changePassCode,
+    required TResult Function(int id, bool allow) allowPassWithoutCode,
+    required TResult Function(int id) addImages,
+    required TResult Function(int taskID, int imageID) deleteImage,
+    required TResult Function(int id) addAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeAudioName,
+    required TResult Function(int taskID, int audioID) deleteAudio,
+    required TResult Function(int taskID, int prevTaskID) addPreviousTask,
+    required TResult Function(int taskID, int prevTaskID) deletePreviousTask,
+    required TResult Function(int id, String action) addAction,
+    required TResult Function(int taskID, int actionID, String action)
+        editAction,
+    required TResult Function(int taskID, int actionID) deleteAction,
+    required TResult Function(int id, bool marked) checkAllConditionsRequired,
+    required TResult Function(int id, ActionModel action)
+        addConditionFromAction,
+    required TResult Function(int taskID, int conditionID, bool marked)
+        markCondition,
+    required TResult Function(int taskID, int conditionID) deleteCondition,
+    required TResult Function(bool saving) emitCurrentData,
+    required TResult Function() clearData,
+  }) {
+    return addHiddenAudios(id);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(List<TaskModel> tasks)? setData,
+    TResult? Function()? addTask,
+    TResult? Function(int id)? deleteTask,
+    TResult? Function(int id, String name)? changeTaskName,
+    TResult? Function(int id, String number)? changeSerialNumber,
+    TResult? Function(int id, bool isEnding)? changeIsEnding,
+    TResult? Function(int id, String briefing)? changeMainBriefing,
+    TResult? Function(int id, String briefing)? changeAlternativeBriefing,
+    TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
+    TResult? Function(int id, String info)? changeEnemyInfo,
+    TResult? Function(int id, String location)? changeLocation,
+    TResult? Function(int id, String code)? changePassCode,
+    TResult? Function(int id, bool allow)? allowPassWithoutCode,
+    TResult? Function(int id)? addImages,
+    TResult? Function(int taskID, int imageID)? deleteImage,
+    TResult? Function(int id)? addAudios,
+    TResult? Function(int taskID, int audioID, String name)? changeAudioName,
+    TResult? Function(int taskID, int audioID)? deleteAudio,
+    TResult? Function(int taskID, int prevTaskID)? addPreviousTask,
+    TResult? Function(int taskID, int prevTaskID)? deletePreviousTask,
+    TResult? Function(int id, String action)? addAction,
+    TResult? Function(int taskID, int actionID, String action)? editAction,
+    TResult? Function(int taskID, int actionID)? deleteAction,
+    TResult? Function(int id, bool marked)? checkAllConditionsRequired,
+    TResult? Function(int id, ActionModel action)? addConditionFromAction,
+    TResult? Function(int taskID, int conditionID, bool marked)? markCondition,
+    TResult? Function(int taskID, int conditionID)? deleteCondition,
+    TResult? Function(bool saving)? emitCurrentData,
+    TResult? Function()? clearData,
+  }) {
+    return addHiddenAudios?.call(id);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(List<TaskModel> tasks)? setData,
+    TResult Function()? addTask,
+    TResult Function(int id)? deleteTask,
+    TResult Function(int id, String name)? changeTaskName,
+    TResult Function(int id, String number)? changeSerialNumber,
+    TResult Function(int id, bool isEnding)? changeIsEnding,
+    TResult Function(int id, String briefing)? changeMainBriefing,
+    TResult Function(int id, String briefing)? changeAlternativeBriefing,
+    TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
+    TResult Function(int id, String info)? changeEnemyInfo,
+    TResult Function(int id, String location)? changeLocation,
+    TResult Function(int id, String code)? changePassCode,
+    TResult Function(int id, bool allow)? allowPassWithoutCode,
+    TResult Function(int id)? addImages,
+    TResult Function(int taskID, int imageID)? deleteImage,
+    TResult Function(int id)? addAudios,
+    TResult Function(int taskID, int audioID, String name)? changeAudioName,
+    TResult Function(int taskID, int audioID)? deleteAudio,
+    TResult Function(int taskID, int prevTaskID)? addPreviousTask,
+    TResult Function(int taskID, int prevTaskID)? deletePreviousTask,
+    TResult Function(int id, String action)? addAction,
+    TResult Function(int taskID, int actionID, String action)? editAction,
+    TResult Function(int taskID, int actionID)? deleteAction,
+    TResult Function(int id, bool marked)? checkAllConditionsRequired,
+    TResult Function(int id, ActionModel action)? addConditionFromAction,
+    TResult Function(int taskID, int conditionID, bool marked)? markCondition,
+    TResult Function(int taskID, int conditionID)? deleteCondition,
+    TResult Function(bool saving)? emitCurrentData,
+    TResult Function()? clearData,
+    required TResult orElse(),
+  }) {
+    if (addHiddenAudios != null) {
+      return addHiddenAudios(id);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_SetData value) setData,
+    required TResult Function(_AddTask value) addTask,
+    required TResult Function(_DeleteTask value) deleteTask,
+    required TResult Function(_ChangeTaskName value) changeTaskName,
+    required TResult Function(_ChangeSerialNumber value) changeSerialNumber,
+    required TResult Function(_ChangeIsEnding value) changeIsEnding,
+    required TResult Function(_ChangeMainBriefing value) changeMainBriefing,
+    required TResult Function(_ChangeAlternativeBriefing value)
+        changeAlternativeBriefing,
+    required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
+    required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
+    required TResult Function(_ChangeLocation value) changeLocation,
+    required TResult Function(_ChangePassCode value) changePassCode,
+    required TResult Function(_AllowPassWithoutCode value) allowPassWithoutCode,
+    required TResult Function(_AddImages value) addImages,
+    required TResult Function(_DeleteImage value) deleteImage,
+    required TResult Function(_AddAudios value) addAudios,
+    required TResult Function(_ChangeAudioName value) changeAudioName,
+    required TResult Function(_DeleteAudio value) deleteAudio,
+    required TResult Function(_AddPreviousTask value) addPreviousTask,
+    required TResult Function(_DeletePreviousTask value) deletePreviousTask,
+    required TResult Function(_AddAction value) addAction,
+    required TResult Function(_EditAction value) editAction,
+    required TResult Function(_DeleteAction value) deleteAction,
+    required TResult Function(_CheckAllConditionsRequired value)
+        checkAllConditionsRequired,
+    required TResult Function(_AddConditionFromAction value)
+        addConditionFromAction,
+    required TResult Function(_MarkCondition value) markCondition,
+    required TResult Function(_DeleteCondition value) deleteCondition,
+    required TResult Function(_EmitCurrentData value) emitCurrentData,
+    required TResult Function(_ClearData value) clearData,
+  }) {
+    return addHiddenAudios(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_SetData value)? setData,
+    TResult? Function(_AddTask value)? addTask,
+    TResult? Function(_DeleteTask value)? deleteTask,
+    TResult? Function(_ChangeTaskName value)? changeTaskName,
+    TResult? Function(_ChangeSerialNumber value)? changeSerialNumber,
+    TResult? Function(_ChangeIsEnding value)? changeIsEnding,
+    TResult? Function(_ChangeMainBriefing value)? changeMainBriefing,
+    TResult? Function(_ChangeAlternativeBriefing value)?
+        changeAlternativeBriefing,
+    TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
+    TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
+    TResult? Function(_ChangeLocation value)? changeLocation,
+    TResult? Function(_ChangePassCode value)? changePassCode,
+    TResult? Function(_AllowPassWithoutCode value)? allowPassWithoutCode,
+    TResult? Function(_AddImages value)? addImages,
+    TResult? Function(_DeleteImage value)? deleteImage,
+    TResult? Function(_AddAudios value)? addAudios,
+    TResult? Function(_ChangeAudioName value)? changeAudioName,
+    TResult? Function(_DeleteAudio value)? deleteAudio,
+    TResult? Function(_AddPreviousTask value)? addPreviousTask,
+    TResult? Function(_DeletePreviousTask value)? deletePreviousTask,
+    TResult? Function(_AddAction value)? addAction,
+    TResult? Function(_EditAction value)? editAction,
+    TResult? Function(_DeleteAction value)? deleteAction,
+    TResult? Function(_CheckAllConditionsRequired value)?
+        checkAllConditionsRequired,
+    TResult? Function(_AddConditionFromAction value)? addConditionFromAction,
+    TResult? Function(_MarkCondition value)? markCondition,
+    TResult? Function(_DeleteCondition value)? deleteCondition,
+    TResult? Function(_EmitCurrentData value)? emitCurrentData,
+    TResult? Function(_ClearData value)? clearData,
+  }) {
+    return addHiddenAudios?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_SetData value)? setData,
+    TResult Function(_AddTask value)? addTask,
+    TResult Function(_DeleteTask value)? deleteTask,
+    TResult Function(_ChangeTaskName value)? changeTaskName,
+    TResult Function(_ChangeSerialNumber value)? changeSerialNumber,
+    TResult Function(_ChangeIsEnding value)? changeIsEnding,
+    TResult Function(_ChangeMainBriefing value)? changeMainBriefing,
+    TResult Function(_ChangeAlternativeBriefing value)?
+        changeAlternativeBriefing,
+    TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
+    TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
+    TResult Function(_ChangeLocation value)? changeLocation,
+    TResult Function(_ChangePassCode value)? changePassCode,
+    TResult Function(_AllowPassWithoutCode value)? allowPassWithoutCode,
+    TResult Function(_AddImages value)? addImages,
+    TResult Function(_DeleteImage value)? deleteImage,
+    TResult Function(_AddAudios value)? addAudios,
+    TResult Function(_ChangeAudioName value)? changeAudioName,
+    TResult Function(_DeleteAudio value)? deleteAudio,
+    TResult Function(_AddPreviousTask value)? addPreviousTask,
+    TResult Function(_DeletePreviousTask value)? deletePreviousTask,
+    TResult Function(_AddAction value)? addAction,
+    TResult Function(_EditAction value)? editAction,
+    TResult Function(_DeleteAction value)? deleteAction,
+    TResult Function(_CheckAllConditionsRequired value)?
+        checkAllConditionsRequired,
+    TResult Function(_AddConditionFromAction value)? addConditionFromAction,
+    TResult Function(_MarkCondition value)? markCondition,
+    TResult Function(_DeleteCondition value)? deleteCondition,
+    TResult Function(_EmitCurrentData value)? emitCurrentData,
+    TResult Function(_ClearData value)? clearData,
+    required TResult orElse(),
+  }) {
+    if (addHiddenAudios != null) {
+      return addHiddenAudios(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _AddHiddenAudios implements EditTasksEvents {
+  const factory _AddHiddenAudios({required final int id}) =
+      _$AddHiddenAudiosImpl;
+
+  int get id;
+  @JsonKey(ignore: true)
+  _$$AddHiddenAudiosImplCopyWith<_$AddHiddenAudiosImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$ChangeHiddenAudioNameImplCopyWith<$Res> {
+  factory _$$ChangeHiddenAudioNameImplCopyWith(
+          _$ChangeHiddenAudioNameImpl value,
+          $Res Function(_$ChangeHiddenAudioNameImpl) then) =
+      __$$ChangeHiddenAudioNameImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({int taskID, int audioID, String name});
+}
+
+/// @nodoc
+class __$$ChangeHiddenAudioNameImplCopyWithImpl<$Res>
+    extends _$EditTasksEventsCopyWithImpl<$Res, _$ChangeHiddenAudioNameImpl>
+    implements _$$ChangeHiddenAudioNameImplCopyWith<$Res> {
+  __$$ChangeHiddenAudioNameImplCopyWithImpl(_$ChangeHiddenAudioNameImpl _value,
+      $Res Function(_$ChangeHiddenAudioNameImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? taskID = null,
+    Object? audioID = null,
+    Object? name = null,
+  }) {
+    return _then(_$ChangeHiddenAudioNameImpl(
+      taskID: null == taskID
+          ? _value.taskID
+          : taskID // ignore: cast_nullable_to_non_nullable
+              as int,
+      audioID: null == audioID
+          ? _value.audioID
+          : audioID // ignore: cast_nullable_to_non_nullable
+              as int,
+      name: null == name
+          ? _value.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$ChangeHiddenAudioNameImpl implements _ChangeHiddenAudioName {
+  const _$ChangeHiddenAudioNameImpl(
+      {required this.taskID, required this.audioID, required this.name});
+
+  @override
+  final int taskID;
+  @override
+  final int audioID;
+  @override
+  final String name;
+
+  @override
+  String toString() {
+    return 'EditTasksEvents.changeHiddenAudioName(taskID: $taskID, audioID: $audioID, name: $name)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ChangeHiddenAudioNameImpl &&
+            (identical(other.taskID, taskID) || other.taskID == taskID) &&
+            (identical(other.audioID, audioID) || other.audioID == audioID) &&
+            (identical(other.name, name) || other.name == name));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, taskID, audioID, name);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ChangeHiddenAudioNameImplCopyWith<_$ChangeHiddenAudioNameImpl>
+      get copyWith => __$$ChangeHiddenAudioNameImplCopyWithImpl<
+          _$ChangeHiddenAudioNameImpl>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(List<TaskModel> tasks) setData,
+    required TResult Function() addTask,
+    required TResult Function(int id) deleteTask,
+    required TResult Function(int id, String name) changeTaskName,
+    required TResult Function(int id, String number) changeSerialNumber,
+    required TResult Function(int id, bool isEnding) changeIsEnding,
+    required TResult Function(int id, String briefing) changeMainBriefing,
+    required TResult Function(int id, String briefing)
+        changeAlternativeBriefing,
+    required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
+    required TResult Function(int id, String info) changeEnemyInfo,
+    required TResult Function(int id, String location) changeLocation,
+    required TResult Function(int id, String code) changePassCode,
+    required TResult Function(int id, bool allow) allowPassWithoutCode,
+    required TResult Function(int id) addImages,
+    required TResult Function(int taskID, int imageID) deleteImage,
+    required TResult Function(int id) addAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeAudioName,
+    required TResult Function(int taskID, int audioID) deleteAudio,
+    required TResult Function(int taskID, int prevTaskID) addPreviousTask,
+    required TResult Function(int taskID, int prevTaskID) deletePreviousTask,
+    required TResult Function(int id, String action) addAction,
+    required TResult Function(int taskID, int actionID, String action)
+        editAction,
+    required TResult Function(int taskID, int actionID) deleteAction,
+    required TResult Function(int id, bool marked) checkAllConditionsRequired,
+    required TResult Function(int id, ActionModel action)
+        addConditionFromAction,
+    required TResult Function(int taskID, int conditionID, bool marked)
+        markCondition,
+    required TResult Function(int taskID, int conditionID) deleteCondition,
+    required TResult Function(bool saving) emitCurrentData,
+    required TResult Function() clearData,
+  }) {
+    return changeHiddenAudioName(taskID, audioID, name);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(List<TaskModel> tasks)? setData,
+    TResult? Function()? addTask,
+    TResult? Function(int id)? deleteTask,
+    TResult? Function(int id, String name)? changeTaskName,
+    TResult? Function(int id, String number)? changeSerialNumber,
+    TResult? Function(int id, bool isEnding)? changeIsEnding,
+    TResult? Function(int id, String briefing)? changeMainBriefing,
+    TResult? Function(int id, String briefing)? changeAlternativeBriefing,
+    TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
+    TResult? Function(int id, String info)? changeEnemyInfo,
+    TResult? Function(int id, String location)? changeLocation,
+    TResult? Function(int id, String code)? changePassCode,
+    TResult? Function(int id, bool allow)? allowPassWithoutCode,
+    TResult? Function(int id)? addImages,
+    TResult? Function(int taskID, int imageID)? deleteImage,
+    TResult? Function(int id)? addAudios,
+    TResult? Function(int taskID, int audioID, String name)? changeAudioName,
+    TResult? Function(int taskID, int audioID)? deleteAudio,
+    TResult? Function(int taskID, int prevTaskID)? addPreviousTask,
+    TResult? Function(int taskID, int prevTaskID)? deletePreviousTask,
+    TResult? Function(int id, String action)? addAction,
+    TResult? Function(int taskID, int actionID, String action)? editAction,
+    TResult? Function(int taskID, int actionID)? deleteAction,
+    TResult? Function(int id, bool marked)? checkAllConditionsRequired,
+    TResult? Function(int id, ActionModel action)? addConditionFromAction,
+    TResult? Function(int taskID, int conditionID, bool marked)? markCondition,
+    TResult? Function(int taskID, int conditionID)? deleteCondition,
+    TResult? Function(bool saving)? emitCurrentData,
+    TResult? Function()? clearData,
+  }) {
+    return changeHiddenAudioName?.call(taskID, audioID, name);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(List<TaskModel> tasks)? setData,
+    TResult Function()? addTask,
+    TResult Function(int id)? deleteTask,
+    TResult Function(int id, String name)? changeTaskName,
+    TResult Function(int id, String number)? changeSerialNumber,
+    TResult Function(int id, bool isEnding)? changeIsEnding,
+    TResult Function(int id, String briefing)? changeMainBriefing,
+    TResult Function(int id, String briefing)? changeAlternativeBriefing,
+    TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
+    TResult Function(int id, String info)? changeEnemyInfo,
+    TResult Function(int id, String location)? changeLocation,
+    TResult Function(int id, String code)? changePassCode,
+    TResult Function(int id, bool allow)? allowPassWithoutCode,
+    TResult Function(int id)? addImages,
+    TResult Function(int taskID, int imageID)? deleteImage,
+    TResult Function(int id)? addAudios,
+    TResult Function(int taskID, int audioID, String name)? changeAudioName,
+    TResult Function(int taskID, int audioID)? deleteAudio,
+    TResult Function(int taskID, int prevTaskID)? addPreviousTask,
+    TResult Function(int taskID, int prevTaskID)? deletePreviousTask,
+    TResult Function(int id, String action)? addAction,
+    TResult Function(int taskID, int actionID, String action)? editAction,
+    TResult Function(int taskID, int actionID)? deleteAction,
+    TResult Function(int id, bool marked)? checkAllConditionsRequired,
+    TResult Function(int id, ActionModel action)? addConditionFromAction,
+    TResult Function(int taskID, int conditionID, bool marked)? markCondition,
+    TResult Function(int taskID, int conditionID)? deleteCondition,
+    TResult Function(bool saving)? emitCurrentData,
+    TResult Function()? clearData,
+    required TResult orElse(),
+  }) {
+    if (changeHiddenAudioName != null) {
+      return changeHiddenAudioName(taskID, audioID, name);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_SetData value) setData,
+    required TResult Function(_AddTask value) addTask,
+    required TResult Function(_DeleteTask value) deleteTask,
+    required TResult Function(_ChangeTaskName value) changeTaskName,
+    required TResult Function(_ChangeSerialNumber value) changeSerialNumber,
+    required TResult Function(_ChangeIsEnding value) changeIsEnding,
+    required TResult Function(_ChangeMainBriefing value) changeMainBriefing,
+    required TResult Function(_ChangeAlternativeBriefing value)
+        changeAlternativeBriefing,
+    required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
+    required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
+    required TResult Function(_ChangeLocation value) changeLocation,
+    required TResult Function(_ChangePassCode value) changePassCode,
+    required TResult Function(_AllowPassWithoutCode value) allowPassWithoutCode,
+    required TResult Function(_AddImages value) addImages,
+    required TResult Function(_DeleteImage value) deleteImage,
+    required TResult Function(_AddAudios value) addAudios,
+    required TResult Function(_ChangeAudioName value) changeAudioName,
+    required TResult Function(_DeleteAudio value) deleteAudio,
+    required TResult Function(_AddPreviousTask value) addPreviousTask,
+    required TResult Function(_DeletePreviousTask value) deletePreviousTask,
+    required TResult Function(_AddAction value) addAction,
+    required TResult Function(_EditAction value) editAction,
+    required TResult Function(_DeleteAction value) deleteAction,
+    required TResult Function(_CheckAllConditionsRequired value)
+        checkAllConditionsRequired,
+    required TResult Function(_AddConditionFromAction value)
+        addConditionFromAction,
+    required TResult Function(_MarkCondition value) markCondition,
+    required TResult Function(_DeleteCondition value) deleteCondition,
+    required TResult Function(_EmitCurrentData value) emitCurrentData,
+    required TResult Function(_ClearData value) clearData,
+  }) {
+    return changeHiddenAudioName(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_SetData value)? setData,
+    TResult? Function(_AddTask value)? addTask,
+    TResult? Function(_DeleteTask value)? deleteTask,
+    TResult? Function(_ChangeTaskName value)? changeTaskName,
+    TResult? Function(_ChangeSerialNumber value)? changeSerialNumber,
+    TResult? Function(_ChangeIsEnding value)? changeIsEnding,
+    TResult? Function(_ChangeMainBriefing value)? changeMainBriefing,
+    TResult? Function(_ChangeAlternativeBriefing value)?
+        changeAlternativeBriefing,
+    TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
+    TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
+    TResult? Function(_ChangeLocation value)? changeLocation,
+    TResult? Function(_ChangePassCode value)? changePassCode,
+    TResult? Function(_AllowPassWithoutCode value)? allowPassWithoutCode,
+    TResult? Function(_AddImages value)? addImages,
+    TResult? Function(_DeleteImage value)? deleteImage,
+    TResult? Function(_AddAudios value)? addAudios,
+    TResult? Function(_ChangeAudioName value)? changeAudioName,
+    TResult? Function(_DeleteAudio value)? deleteAudio,
+    TResult? Function(_AddPreviousTask value)? addPreviousTask,
+    TResult? Function(_DeletePreviousTask value)? deletePreviousTask,
+    TResult? Function(_AddAction value)? addAction,
+    TResult? Function(_EditAction value)? editAction,
+    TResult? Function(_DeleteAction value)? deleteAction,
+    TResult? Function(_CheckAllConditionsRequired value)?
+        checkAllConditionsRequired,
+    TResult? Function(_AddConditionFromAction value)? addConditionFromAction,
+    TResult? Function(_MarkCondition value)? markCondition,
+    TResult? Function(_DeleteCondition value)? deleteCondition,
+    TResult? Function(_EmitCurrentData value)? emitCurrentData,
+    TResult? Function(_ClearData value)? clearData,
+  }) {
+    return changeHiddenAudioName?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_SetData value)? setData,
+    TResult Function(_AddTask value)? addTask,
+    TResult Function(_DeleteTask value)? deleteTask,
+    TResult Function(_ChangeTaskName value)? changeTaskName,
+    TResult Function(_ChangeSerialNumber value)? changeSerialNumber,
+    TResult Function(_ChangeIsEnding value)? changeIsEnding,
+    TResult Function(_ChangeMainBriefing value)? changeMainBriefing,
+    TResult Function(_ChangeAlternativeBriefing value)?
+        changeAlternativeBriefing,
+    TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
+    TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
+    TResult Function(_ChangeLocation value)? changeLocation,
+    TResult Function(_ChangePassCode value)? changePassCode,
+    TResult Function(_AllowPassWithoutCode value)? allowPassWithoutCode,
+    TResult Function(_AddImages value)? addImages,
+    TResult Function(_DeleteImage value)? deleteImage,
+    TResult Function(_AddAudios value)? addAudios,
+    TResult Function(_ChangeAudioName value)? changeAudioName,
+    TResult Function(_DeleteAudio value)? deleteAudio,
+    TResult Function(_AddPreviousTask value)? addPreviousTask,
+    TResult Function(_DeletePreviousTask value)? deletePreviousTask,
+    TResult Function(_AddAction value)? addAction,
+    TResult Function(_EditAction value)? editAction,
+    TResult Function(_DeleteAction value)? deleteAction,
+    TResult Function(_CheckAllConditionsRequired value)?
+        checkAllConditionsRequired,
+    TResult Function(_AddConditionFromAction value)? addConditionFromAction,
+    TResult Function(_MarkCondition value)? markCondition,
+    TResult Function(_DeleteCondition value)? deleteCondition,
+    TResult Function(_EmitCurrentData value)? emitCurrentData,
+    TResult Function(_ClearData value)? clearData,
+    required TResult orElse(),
+  }) {
+    if (changeHiddenAudioName != null) {
+      return changeHiddenAudioName(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _ChangeHiddenAudioName implements EditTasksEvents {
+  const factory _ChangeHiddenAudioName(
+      {required final int taskID,
+      required final int audioID,
+      required final String name}) = _$ChangeHiddenAudioNameImpl;
+
+  int get taskID;
+  int get audioID;
+  String get name;
+  @JsonKey(ignore: true)
+  _$$ChangeHiddenAudioNameImplCopyWith<_$ChangeHiddenAudioNameImpl>
+      get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$DeleteHiddenAudioImplCopyWith<$Res> {
+  factory _$$DeleteHiddenAudioImplCopyWith(_$DeleteHiddenAudioImpl value,
+          $Res Function(_$DeleteHiddenAudioImpl) then) =
+      __$$DeleteHiddenAudioImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({int taskID, int audioID});
+}
+
+/// @nodoc
+class __$$DeleteHiddenAudioImplCopyWithImpl<$Res>
+    extends _$EditTasksEventsCopyWithImpl<$Res, _$DeleteHiddenAudioImpl>
+    implements _$$DeleteHiddenAudioImplCopyWith<$Res> {
+  __$$DeleteHiddenAudioImplCopyWithImpl(_$DeleteHiddenAudioImpl _value,
+      $Res Function(_$DeleteHiddenAudioImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? taskID = null,
+    Object? audioID = null,
+  }) {
+    return _then(_$DeleteHiddenAudioImpl(
+      taskID: null == taskID
+          ? _value.taskID
+          : taskID // ignore: cast_nullable_to_non_nullable
+              as int,
+      audioID: null == audioID
+          ? _value.audioID
+          : audioID // ignore: cast_nullable_to_non_nullable
+              as int,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$DeleteHiddenAudioImpl implements _DeleteHiddenAudio {
+  const _$DeleteHiddenAudioImpl({required this.taskID, required this.audioID});
+
+  @override
+  final int taskID;
+  @override
+  final int audioID;
+
+  @override
+  String toString() {
+    return 'EditTasksEvents.deleteHiddenAudio(taskID: $taskID, audioID: $audioID)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$DeleteHiddenAudioImpl &&
+            (identical(other.taskID, taskID) || other.taskID == taskID) &&
+            (identical(other.audioID, audioID) || other.audioID == audioID));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, taskID, audioID);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$DeleteHiddenAudioImplCopyWith<_$DeleteHiddenAudioImpl> get copyWith =>
+      __$$DeleteHiddenAudioImplCopyWithImpl<_$DeleteHiddenAudioImpl>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(List<TaskModel> tasks) setData,
+    required TResult Function() addTask,
+    required TResult Function(int id) deleteTask,
+    required TResult Function(int id, String name) changeTaskName,
+    required TResult Function(int id, String number) changeSerialNumber,
+    required TResult Function(int id, bool isEnding) changeIsEnding,
+    required TResult Function(int id, String briefing) changeMainBriefing,
+    required TResult Function(int id, String briefing)
+        changeAlternativeBriefing,
+    required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
+    required TResult Function(int id, String info) changeEnemyInfo,
+    required TResult Function(int id, String location) changeLocation,
+    required TResult Function(int id, String code) changePassCode,
+    required TResult Function(int id, bool allow) allowPassWithoutCode,
+    required TResult Function(int id) addImages,
+    required TResult Function(int taskID, int imageID) deleteImage,
+    required TResult Function(int id) addAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeAudioName,
+    required TResult Function(int taskID, int audioID) deleteAudio,
+    required TResult Function(int taskID, int prevTaskID) addPreviousTask,
+    required TResult Function(int taskID, int prevTaskID) deletePreviousTask,
+    required TResult Function(int id, String action) addAction,
+    required TResult Function(int taskID, int actionID, String action)
+        editAction,
+    required TResult Function(int taskID, int actionID) deleteAction,
+    required TResult Function(int id, bool marked) checkAllConditionsRequired,
+    required TResult Function(int id, ActionModel action)
+        addConditionFromAction,
+    required TResult Function(int taskID, int conditionID, bool marked)
+        markCondition,
+    required TResult Function(int taskID, int conditionID) deleteCondition,
+    required TResult Function(bool saving) emitCurrentData,
+    required TResult Function() clearData,
+  }) {
+    return deleteHiddenAudio(taskID, audioID);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(List<TaskModel> tasks)? setData,
+    TResult? Function()? addTask,
+    TResult? Function(int id)? deleteTask,
+    TResult? Function(int id, String name)? changeTaskName,
+    TResult? Function(int id, String number)? changeSerialNumber,
+    TResult? Function(int id, bool isEnding)? changeIsEnding,
+    TResult? Function(int id, String briefing)? changeMainBriefing,
+    TResult? Function(int id, String briefing)? changeAlternativeBriefing,
+    TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
+    TResult? Function(int id, String info)? changeEnemyInfo,
+    TResult? Function(int id, String location)? changeLocation,
+    TResult? Function(int id, String code)? changePassCode,
+    TResult? Function(int id, bool allow)? allowPassWithoutCode,
+    TResult? Function(int id)? addImages,
+    TResult? Function(int taskID, int imageID)? deleteImage,
+    TResult? Function(int id)? addAudios,
+    TResult? Function(int taskID, int audioID, String name)? changeAudioName,
+    TResult? Function(int taskID, int audioID)? deleteAudio,
+    TResult? Function(int taskID, int prevTaskID)? addPreviousTask,
+    TResult? Function(int taskID, int prevTaskID)? deletePreviousTask,
+    TResult? Function(int id, String action)? addAction,
+    TResult? Function(int taskID, int actionID, String action)? editAction,
+    TResult? Function(int taskID, int actionID)? deleteAction,
+    TResult? Function(int id, bool marked)? checkAllConditionsRequired,
+    TResult? Function(int id, ActionModel action)? addConditionFromAction,
+    TResult? Function(int taskID, int conditionID, bool marked)? markCondition,
+    TResult? Function(int taskID, int conditionID)? deleteCondition,
+    TResult? Function(bool saving)? emitCurrentData,
+    TResult? Function()? clearData,
+  }) {
+    return deleteHiddenAudio?.call(taskID, audioID);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(List<TaskModel> tasks)? setData,
+    TResult Function()? addTask,
+    TResult Function(int id)? deleteTask,
+    TResult Function(int id, String name)? changeTaskName,
+    TResult Function(int id, String number)? changeSerialNumber,
+    TResult Function(int id, bool isEnding)? changeIsEnding,
+    TResult Function(int id, String briefing)? changeMainBriefing,
+    TResult Function(int id, String briefing)? changeAlternativeBriefing,
+    TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
+    TResult Function(int id, String info)? changeEnemyInfo,
+    TResult Function(int id, String location)? changeLocation,
+    TResult Function(int id, String code)? changePassCode,
+    TResult Function(int id, bool allow)? allowPassWithoutCode,
+    TResult Function(int id)? addImages,
+    TResult Function(int taskID, int imageID)? deleteImage,
+    TResult Function(int id)? addAudios,
+    TResult Function(int taskID, int audioID, String name)? changeAudioName,
+    TResult Function(int taskID, int audioID)? deleteAudio,
+    TResult Function(int taskID, int prevTaskID)? addPreviousTask,
+    TResult Function(int taskID, int prevTaskID)? deletePreviousTask,
+    TResult Function(int id, String action)? addAction,
+    TResult Function(int taskID, int actionID, String action)? editAction,
+    TResult Function(int taskID, int actionID)? deleteAction,
+    TResult Function(int id, bool marked)? checkAllConditionsRequired,
+    TResult Function(int id, ActionModel action)? addConditionFromAction,
+    TResult Function(int taskID, int conditionID, bool marked)? markCondition,
+    TResult Function(int taskID, int conditionID)? deleteCondition,
+    TResult Function(bool saving)? emitCurrentData,
+    TResult Function()? clearData,
+    required TResult orElse(),
+  }) {
+    if (deleteHiddenAudio != null) {
+      return deleteHiddenAudio(taskID, audioID);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_SetData value) setData,
+    required TResult Function(_AddTask value) addTask,
+    required TResult Function(_DeleteTask value) deleteTask,
+    required TResult Function(_ChangeTaskName value) changeTaskName,
+    required TResult Function(_ChangeSerialNumber value) changeSerialNumber,
+    required TResult Function(_ChangeIsEnding value) changeIsEnding,
+    required TResult Function(_ChangeMainBriefing value) changeMainBriefing,
+    required TResult Function(_ChangeAlternativeBriefing value)
+        changeAlternativeBriefing,
+    required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
+    required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
+    required TResult Function(_ChangeLocation value) changeLocation,
+    required TResult Function(_ChangePassCode value) changePassCode,
+    required TResult Function(_AllowPassWithoutCode value) allowPassWithoutCode,
+    required TResult Function(_AddImages value) addImages,
+    required TResult Function(_DeleteImage value) deleteImage,
+    required TResult Function(_AddAudios value) addAudios,
+    required TResult Function(_ChangeAudioName value) changeAudioName,
+    required TResult Function(_DeleteAudio value) deleteAudio,
+    required TResult Function(_AddPreviousTask value) addPreviousTask,
+    required TResult Function(_DeletePreviousTask value) deletePreviousTask,
+    required TResult Function(_AddAction value) addAction,
+    required TResult Function(_EditAction value) editAction,
+    required TResult Function(_DeleteAction value) deleteAction,
+    required TResult Function(_CheckAllConditionsRequired value)
+        checkAllConditionsRequired,
+    required TResult Function(_AddConditionFromAction value)
+        addConditionFromAction,
+    required TResult Function(_MarkCondition value) markCondition,
+    required TResult Function(_DeleteCondition value) deleteCondition,
+    required TResult Function(_EmitCurrentData value) emitCurrentData,
+    required TResult Function(_ClearData value) clearData,
+  }) {
+    return deleteHiddenAudio(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_SetData value)? setData,
+    TResult? Function(_AddTask value)? addTask,
+    TResult? Function(_DeleteTask value)? deleteTask,
+    TResult? Function(_ChangeTaskName value)? changeTaskName,
+    TResult? Function(_ChangeSerialNumber value)? changeSerialNumber,
+    TResult? Function(_ChangeIsEnding value)? changeIsEnding,
+    TResult? Function(_ChangeMainBriefing value)? changeMainBriefing,
+    TResult? Function(_ChangeAlternativeBriefing value)?
+        changeAlternativeBriefing,
+    TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
+    TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
+    TResult? Function(_ChangeLocation value)? changeLocation,
+    TResult? Function(_ChangePassCode value)? changePassCode,
+    TResult? Function(_AllowPassWithoutCode value)? allowPassWithoutCode,
+    TResult? Function(_AddImages value)? addImages,
+    TResult? Function(_DeleteImage value)? deleteImage,
+    TResult? Function(_AddAudios value)? addAudios,
+    TResult? Function(_ChangeAudioName value)? changeAudioName,
+    TResult? Function(_DeleteAudio value)? deleteAudio,
+    TResult? Function(_AddPreviousTask value)? addPreviousTask,
+    TResult? Function(_DeletePreviousTask value)? deletePreviousTask,
+    TResult? Function(_AddAction value)? addAction,
+    TResult? Function(_EditAction value)? editAction,
+    TResult? Function(_DeleteAction value)? deleteAction,
+    TResult? Function(_CheckAllConditionsRequired value)?
+        checkAllConditionsRequired,
+    TResult? Function(_AddConditionFromAction value)? addConditionFromAction,
+    TResult? Function(_MarkCondition value)? markCondition,
+    TResult? Function(_DeleteCondition value)? deleteCondition,
+    TResult? Function(_EmitCurrentData value)? emitCurrentData,
+    TResult? Function(_ClearData value)? clearData,
+  }) {
+    return deleteHiddenAudio?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_SetData value)? setData,
+    TResult Function(_AddTask value)? addTask,
+    TResult Function(_DeleteTask value)? deleteTask,
+    TResult Function(_ChangeTaskName value)? changeTaskName,
+    TResult Function(_ChangeSerialNumber value)? changeSerialNumber,
+    TResult Function(_ChangeIsEnding value)? changeIsEnding,
+    TResult Function(_ChangeMainBriefing value)? changeMainBriefing,
+    TResult Function(_ChangeAlternativeBriefing value)?
+        changeAlternativeBriefing,
+    TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
+    TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
+    TResult Function(_ChangeLocation value)? changeLocation,
+    TResult Function(_ChangePassCode value)? changePassCode,
+    TResult Function(_AllowPassWithoutCode value)? allowPassWithoutCode,
+    TResult Function(_AddImages value)? addImages,
+    TResult Function(_DeleteImage value)? deleteImage,
+    TResult Function(_AddAudios value)? addAudios,
+    TResult Function(_ChangeAudioName value)? changeAudioName,
+    TResult Function(_DeleteAudio value)? deleteAudio,
+    TResult Function(_AddPreviousTask value)? addPreviousTask,
+    TResult Function(_DeletePreviousTask value)? deletePreviousTask,
+    TResult Function(_AddAction value)? addAction,
+    TResult Function(_EditAction value)? editAction,
+    TResult Function(_DeleteAction value)? deleteAction,
+    TResult Function(_CheckAllConditionsRequired value)?
+        checkAllConditionsRequired,
+    TResult Function(_AddConditionFromAction value)? addConditionFromAction,
+    TResult Function(_MarkCondition value)? markCondition,
+    TResult Function(_DeleteCondition value)? deleteCondition,
+    TResult Function(_EmitCurrentData value)? emitCurrentData,
+    TResult Function(_ClearData value)? clearData,
+    required TResult orElse(),
+  }) {
+    if (deleteHiddenAudio != null) {
+      return deleteHiddenAudio(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _DeleteHiddenAudio implements EditTasksEvents {
+  const factory _DeleteHiddenAudio(
+      {required final int taskID,
+      required final int audioID}) = _$DeleteHiddenAudioImpl;
+
+  int get taskID;
+  int get audioID;
+  @JsonKey(ignore: true)
+  _$$DeleteHiddenAudioImplCopyWith<_$DeleteHiddenAudioImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
@@ -3146,8 +6583,6 @@ class __$$ChangeEnemyInfoImplCopyWithImpl<$Res>
       _$ChangeEnemyInfoImpl _value, $Res Function(_$ChangeEnemyInfoImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -3194,9 +6629,7 @@ class _$ChangeEnemyInfoImpl implements _ChangeEnemyInfo {
   @override
   int get hashCode => Object.hash(runtimeType, id, info);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$ChangeEnemyInfoImplCopyWith<_$ChangeEnemyInfoImpl> get copyWith =>
@@ -3216,6 +6649,15 @@ class _$ChangeEnemyInfoImpl implements _ChangeEnemyInfo {
     required TResult Function(int id, String briefing)
         changeAlternativeBriefing,
     required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
     required TResult Function(int id, String info) changeEnemyInfo,
     required TResult Function(int id, String location) changeLocation,
     required TResult Function(int id, String code) changePassCode,
@@ -3256,6 +6698,15 @@ class _$ChangeEnemyInfoImpl implements _ChangeEnemyInfo {
     TResult? Function(int id, String briefing)? changeMainBriefing,
     TResult? Function(int id, String briefing)? changeAlternativeBriefing,
     TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult? Function(int id, String info)? changeEnemyInfo,
     TResult? Function(int id, String location)? changeLocation,
     TResult? Function(int id, String code)? changePassCode,
@@ -3292,6 +6743,15 @@ class _$ChangeEnemyInfoImpl implements _ChangeEnemyInfo {
     TResult Function(int id, String briefing)? changeMainBriefing,
     TResult Function(int id, String briefing)? changeAlternativeBriefing,
     TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult Function(int id, String info)? changeEnemyInfo,
     TResult Function(int id, String location)? changeLocation,
     TResult Function(int id, String code)? changePassCode,
@@ -3333,6 +6793,16 @@ class _$ChangeEnemyInfoImpl implements _ChangeEnemyInfo {
     required TResult Function(_ChangeAlternativeBriefing value)
         changeAlternativeBriefing,
     required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
     required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
     required TResult Function(_ChangeLocation value) changeLocation,
     required TResult Function(_ChangePassCode value) changePassCode,
@@ -3372,6 +6842,15 @@ class _$ChangeEnemyInfoImpl implements _ChangeEnemyInfo {
     TResult? Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult? Function(_ChangeLocation value)? changeLocation,
     TResult? Function(_ChangePassCode value)? changePassCode,
@@ -3410,6 +6889,14 @@ class _$ChangeEnemyInfoImpl implements _ChangeEnemyInfo {
     TResult Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult Function(_ChangeLocation value)? changeLocation,
     TResult Function(_ChangePassCode value)? changePassCode,
@@ -3447,10 +6934,7 @@ abstract class _ChangeEnemyInfo implements EditTasksEvents {
 
   int get id;
   String get info;
-
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   _$$ChangeEnemyInfoImplCopyWith<_$ChangeEnemyInfoImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -3472,8 +6956,6 @@ class __$$ChangeLocationImplCopyWithImpl<$Res>
       _$ChangeLocationImpl _value, $Res Function(_$ChangeLocationImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -3521,9 +7003,7 @@ class _$ChangeLocationImpl implements _ChangeLocation {
   @override
   int get hashCode => Object.hash(runtimeType, id, location);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$ChangeLocationImplCopyWith<_$ChangeLocationImpl> get copyWith =>
@@ -3543,6 +7023,15 @@ class _$ChangeLocationImpl implements _ChangeLocation {
     required TResult Function(int id, String briefing)
         changeAlternativeBriefing,
     required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
     required TResult Function(int id, String info) changeEnemyInfo,
     required TResult Function(int id, String location) changeLocation,
     required TResult Function(int id, String code) changePassCode,
@@ -3583,6 +7072,15 @@ class _$ChangeLocationImpl implements _ChangeLocation {
     TResult? Function(int id, String briefing)? changeMainBriefing,
     TResult? Function(int id, String briefing)? changeAlternativeBriefing,
     TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult? Function(int id, String info)? changeEnemyInfo,
     TResult? Function(int id, String location)? changeLocation,
     TResult? Function(int id, String code)? changePassCode,
@@ -3619,6 +7117,15 @@ class _$ChangeLocationImpl implements _ChangeLocation {
     TResult Function(int id, String briefing)? changeMainBriefing,
     TResult Function(int id, String briefing)? changeAlternativeBriefing,
     TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult Function(int id, String info)? changeEnemyInfo,
     TResult Function(int id, String location)? changeLocation,
     TResult Function(int id, String code)? changePassCode,
@@ -3660,6 +7167,16 @@ class _$ChangeLocationImpl implements _ChangeLocation {
     required TResult Function(_ChangeAlternativeBriefing value)
         changeAlternativeBriefing,
     required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
     required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
     required TResult Function(_ChangeLocation value) changeLocation,
     required TResult Function(_ChangePassCode value) changePassCode,
@@ -3699,6 +7216,15 @@ class _$ChangeLocationImpl implements _ChangeLocation {
     TResult? Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult? Function(_ChangeLocation value)? changeLocation,
     TResult? Function(_ChangePassCode value)? changePassCode,
@@ -3737,6 +7263,14 @@ class _$ChangeLocationImpl implements _ChangeLocation {
     TResult Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult Function(_ChangeLocation value)? changeLocation,
     TResult Function(_ChangePassCode value)? changePassCode,
@@ -3774,10 +7308,7 @@ abstract class _ChangeLocation implements EditTasksEvents {
 
   int get id;
   String get location;
-
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   _$$ChangeLocationImplCopyWith<_$ChangeLocationImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -3799,8 +7330,6 @@ class __$$ChangePassCodeImplCopyWithImpl<$Res>
       _$ChangePassCodeImpl _value, $Res Function(_$ChangePassCodeImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -3847,9 +7376,7 @@ class _$ChangePassCodeImpl implements _ChangePassCode {
   @override
   int get hashCode => Object.hash(runtimeType, id, code);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$ChangePassCodeImplCopyWith<_$ChangePassCodeImpl> get copyWith =>
@@ -3869,6 +7396,15 @@ class _$ChangePassCodeImpl implements _ChangePassCode {
     required TResult Function(int id, String briefing)
         changeAlternativeBriefing,
     required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
     required TResult Function(int id, String info) changeEnemyInfo,
     required TResult Function(int id, String location) changeLocation,
     required TResult Function(int id, String code) changePassCode,
@@ -3909,6 +7445,15 @@ class _$ChangePassCodeImpl implements _ChangePassCode {
     TResult? Function(int id, String briefing)? changeMainBriefing,
     TResult? Function(int id, String briefing)? changeAlternativeBriefing,
     TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult? Function(int id, String info)? changeEnemyInfo,
     TResult? Function(int id, String location)? changeLocation,
     TResult? Function(int id, String code)? changePassCode,
@@ -3945,6 +7490,15 @@ class _$ChangePassCodeImpl implements _ChangePassCode {
     TResult Function(int id, String briefing)? changeMainBriefing,
     TResult Function(int id, String briefing)? changeAlternativeBriefing,
     TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult Function(int id, String info)? changeEnemyInfo,
     TResult Function(int id, String location)? changeLocation,
     TResult Function(int id, String code)? changePassCode,
@@ -3986,6 +7540,16 @@ class _$ChangePassCodeImpl implements _ChangePassCode {
     required TResult Function(_ChangeAlternativeBriefing value)
         changeAlternativeBriefing,
     required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
     required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
     required TResult Function(_ChangeLocation value) changeLocation,
     required TResult Function(_ChangePassCode value) changePassCode,
@@ -4025,6 +7589,15 @@ class _$ChangePassCodeImpl implements _ChangePassCode {
     TResult? Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult? Function(_ChangeLocation value)? changeLocation,
     TResult? Function(_ChangePassCode value)? changePassCode,
@@ -4063,6 +7636,14 @@ class _$ChangePassCodeImpl implements _ChangePassCode {
     TResult Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult Function(_ChangeLocation value)? changeLocation,
     TResult Function(_ChangePassCode value)? changePassCode,
@@ -4100,10 +7681,7 @@ abstract class _ChangePassCode implements EditTasksEvents {
 
   int get id;
   String get code;
-
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   _$$ChangePassCodeImplCopyWith<_$ChangePassCodeImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -4125,8 +7703,6 @@ class __$$AllowPassWithoutCodeImplCopyWithImpl<$Res>
       $Res Function(_$AllowPassWithoutCodeImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -4173,9 +7749,7 @@ class _$AllowPassWithoutCodeImpl implements _AllowPassWithoutCode {
   @override
   int get hashCode => Object.hash(runtimeType, id, allow);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$AllowPassWithoutCodeImplCopyWith<_$AllowPassWithoutCodeImpl>
@@ -4196,6 +7770,15 @@ class _$AllowPassWithoutCodeImpl implements _AllowPassWithoutCode {
     required TResult Function(int id, String briefing)
         changeAlternativeBriefing,
     required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
     required TResult Function(int id, String info) changeEnemyInfo,
     required TResult Function(int id, String location) changeLocation,
     required TResult Function(int id, String code) changePassCode,
@@ -4236,6 +7819,15 @@ class _$AllowPassWithoutCodeImpl implements _AllowPassWithoutCode {
     TResult? Function(int id, String briefing)? changeMainBriefing,
     TResult? Function(int id, String briefing)? changeAlternativeBriefing,
     TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult? Function(int id, String info)? changeEnemyInfo,
     TResult? Function(int id, String location)? changeLocation,
     TResult? Function(int id, String code)? changePassCode,
@@ -4272,6 +7864,15 @@ class _$AllowPassWithoutCodeImpl implements _AllowPassWithoutCode {
     TResult Function(int id, String briefing)? changeMainBriefing,
     TResult Function(int id, String briefing)? changeAlternativeBriefing,
     TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult Function(int id, String info)? changeEnemyInfo,
     TResult Function(int id, String location)? changeLocation,
     TResult Function(int id, String code)? changePassCode,
@@ -4313,6 +7914,16 @@ class _$AllowPassWithoutCodeImpl implements _AllowPassWithoutCode {
     required TResult Function(_ChangeAlternativeBriefing value)
         changeAlternativeBriefing,
     required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
     required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
     required TResult Function(_ChangeLocation value) changeLocation,
     required TResult Function(_ChangePassCode value) changePassCode,
@@ -4352,6 +7963,15 @@ class _$AllowPassWithoutCodeImpl implements _AllowPassWithoutCode {
     TResult? Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult? Function(_ChangeLocation value)? changeLocation,
     TResult? Function(_ChangePassCode value)? changePassCode,
@@ -4390,6 +8010,14 @@ class _$AllowPassWithoutCodeImpl implements _AllowPassWithoutCode {
     TResult Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult Function(_ChangeLocation value)? changeLocation,
     TResult Function(_ChangePassCode value)? changePassCode,
@@ -4427,10 +8055,7 @@ abstract class _AllowPassWithoutCode implements EditTasksEvents {
 
   int get id;
   bool get allow;
-
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   _$$AllowPassWithoutCodeImplCopyWith<_$AllowPassWithoutCodeImpl>
       get copyWith => throw _privateConstructorUsedError;
 }
@@ -4452,8 +8077,6 @@ class __$$AddImagesImplCopyWithImpl<$Res>
       _$AddImagesImpl _value, $Res Function(_$AddImagesImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -4492,9 +8115,7 @@ class _$AddImagesImpl implements _AddImages {
   @override
   int get hashCode => Object.hash(runtimeType, id);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$AddImagesImplCopyWith<_$AddImagesImpl> get copyWith =>
@@ -4513,6 +8134,15 @@ class _$AddImagesImpl implements _AddImages {
     required TResult Function(int id, String briefing)
         changeAlternativeBriefing,
     required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
     required TResult Function(int id, String info) changeEnemyInfo,
     required TResult Function(int id, String location) changeLocation,
     required TResult Function(int id, String code) changePassCode,
@@ -4553,6 +8183,15 @@ class _$AddImagesImpl implements _AddImages {
     TResult? Function(int id, String briefing)? changeMainBriefing,
     TResult? Function(int id, String briefing)? changeAlternativeBriefing,
     TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult? Function(int id, String info)? changeEnemyInfo,
     TResult? Function(int id, String location)? changeLocation,
     TResult? Function(int id, String code)? changePassCode,
@@ -4589,6 +8228,15 @@ class _$AddImagesImpl implements _AddImages {
     TResult Function(int id, String briefing)? changeMainBriefing,
     TResult Function(int id, String briefing)? changeAlternativeBriefing,
     TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult Function(int id, String info)? changeEnemyInfo,
     TResult Function(int id, String location)? changeLocation,
     TResult Function(int id, String code)? changePassCode,
@@ -4630,6 +8278,16 @@ class _$AddImagesImpl implements _AddImages {
     required TResult Function(_ChangeAlternativeBriefing value)
         changeAlternativeBriefing,
     required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
     required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
     required TResult Function(_ChangeLocation value) changeLocation,
     required TResult Function(_ChangePassCode value) changePassCode,
@@ -4669,6 +8327,15 @@ class _$AddImagesImpl implements _AddImages {
     TResult? Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult? Function(_ChangeLocation value)? changeLocation,
     TResult? Function(_ChangePassCode value)? changePassCode,
@@ -4707,6 +8374,14 @@ class _$AddImagesImpl implements _AddImages {
     TResult Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult Function(_ChangeLocation value)? changeLocation,
     TResult Function(_ChangePassCode value)? changePassCode,
@@ -4741,10 +8416,7 @@ abstract class _AddImages implements EditTasksEvents {
   const factory _AddImages({required final int id}) = _$AddImagesImpl;
 
   int get id;
-
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   _$$AddImagesImplCopyWith<_$AddImagesImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -4766,8 +8438,6 @@ class __$$DeleteImageImplCopyWithImpl<$Res>
       _$DeleteImageImpl _value, $Res Function(_$DeleteImageImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -4814,9 +8484,7 @@ class _$DeleteImageImpl implements _DeleteImage {
   @override
   int get hashCode => Object.hash(runtimeType, taskID, imageID);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$DeleteImageImplCopyWith<_$DeleteImageImpl> get copyWith =>
@@ -4835,6 +8503,15 @@ class _$DeleteImageImpl implements _DeleteImage {
     required TResult Function(int id, String briefing)
         changeAlternativeBriefing,
     required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
     required TResult Function(int id, String info) changeEnemyInfo,
     required TResult Function(int id, String location) changeLocation,
     required TResult Function(int id, String code) changePassCode,
@@ -4875,6 +8552,15 @@ class _$DeleteImageImpl implements _DeleteImage {
     TResult? Function(int id, String briefing)? changeMainBriefing,
     TResult? Function(int id, String briefing)? changeAlternativeBriefing,
     TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult? Function(int id, String info)? changeEnemyInfo,
     TResult? Function(int id, String location)? changeLocation,
     TResult? Function(int id, String code)? changePassCode,
@@ -4911,6 +8597,15 @@ class _$DeleteImageImpl implements _DeleteImage {
     TResult Function(int id, String briefing)? changeMainBriefing,
     TResult Function(int id, String briefing)? changeAlternativeBriefing,
     TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult Function(int id, String info)? changeEnemyInfo,
     TResult Function(int id, String location)? changeLocation,
     TResult Function(int id, String code)? changePassCode,
@@ -4952,6 +8647,16 @@ class _$DeleteImageImpl implements _DeleteImage {
     required TResult Function(_ChangeAlternativeBriefing value)
         changeAlternativeBriefing,
     required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
     required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
     required TResult Function(_ChangeLocation value) changeLocation,
     required TResult Function(_ChangePassCode value) changePassCode,
@@ -4991,6 +8696,15 @@ class _$DeleteImageImpl implements _DeleteImage {
     TResult? Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult? Function(_ChangeLocation value)? changeLocation,
     TResult? Function(_ChangePassCode value)? changePassCode,
@@ -5029,6 +8743,14 @@ class _$DeleteImageImpl implements _DeleteImage {
     TResult Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult Function(_ChangeLocation value)? changeLocation,
     TResult Function(_ChangePassCode value)? changePassCode,
@@ -5066,10 +8788,7 @@ abstract class _DeleteImage implements EditTasksEvents {
 
   int get taskID;
   int get imageID;
-
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   _$$DeleteImageImplCopyWith<_$DeleteImageImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -5091,8 +8810,6 @@ class __$$AddAudiosImplCopyWithImpl<$Res>
       _$AddAudiosImpl _value, $Res Function(_$AddAudiosImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -5131,9 +8848,7 @@ class _$AddAudiosImpl implements _AddAudios {
   @override
   int get hashCode => Object.hash(runtimeType, id);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$AddAudiosImplCopyWith<_$AddAudiosImpl> get copyWith =>
@@ -5152,6 +8867,15 @@ class _$AddAudiosImpl implements _AddAudios {
     required TResult Function(int id, String briefing)
         changeAlternativeBriefing,
     required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
     required TResult Function(int id, String info) changeEnemyInfo,
     required TResult Function(int id, String location) changeLocation,
     required TResult Function(int id, String code) changePassCode,
@@ -5192,6 +8916,15 @@ class _$AddAudiosImpl implements _AddAudios {
     TResult? Function(int id, String briefing)? changeMainBriefing,
     TResult? Function(int id, String briefing)? changeAlternativeBriefing,
     TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult? Function(int id, String info)? changeEnemyInfo,
     TResult? Function(int id, String location)? changeLocation,
     TResult? Function(int id, String code)? changePassCode,
@@ -5228,6 +8961,15 @@ class _$AddAudiosImpl implements _AddAudios {
     TResult Function(int id, String briefing)? changeMainBriefing,
     TResult Function(int id, String briefing)? changeAlternativeBriefing,
     TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult Function(int id, String info)? changeEnemyInfo,
     TResult Function(int id, String location)? changeLocation,
     TResult Function(int id, String code)? changePassCode,
@@ -5269,6 +9011,16 @@ class _$AddAudiosImpl implements _AddAudios {
     required TResult Function(_ChangeAlternativeBriefing value)
         changeAlternativeBriefing,
     required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
     required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
     required TResult Function(_ChangeLocation value) changeLocation,
     required TResult Function(_ChangePassCode value) changePassCode,
@@ -5308,6 +9060,15 @@ class _$AddAudiosImpl implements _AddAudios {
     TResult? Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult? Function(_ChangeLocation value)? changeLocation,
     TResult? Function(_ChangePassCode value)? changePassCode,
@@ -5346,6 +9107,14 @@ class _$AddAudiosImpl implements _AddAudios {
     TResult Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult Function(_ChangeLocation value)? changeLocation,
     TResult Function(_ChangePassCode value)? changePassCode,
@@ -5380,10 +9149,7 @@ abstract class _AddAudios implements EditTasksEvents {
   const factory _AddAudios({required final int id}) = _$AddAudiosImpl;
 
   int get id;
-
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   _$$AddAudiosImplCopyWith<_$AddAudiosImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -5405,8 +9171,6 @@ class __$$ChangeAudioNameImplCopyWithImpl<$Res>
       _$ChangeAudioNameImpl _value, $Res Function(_$ChangeAudioNameImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -5462,9 +9226,7 @@ class _$ChangeAudioNameImpl implements _ChangeAudioName {
   @override
   int get hashCode => Object.hash(runtimeType, taskID, audioID, name);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$ChangeAudioNameImplCopyWith<_$ChangeAudioNameImpl> get copyWith =>
@@ -5484,6 +9246,15 @@ class _$ChangeAudioNameImpl implements _ChangeAudioName {
     required TResult Function(int id, String briefing)
         changeAlternativeBriefing,
     required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
     required TResult Function(int id, String info) changeEnemyInfo,
     required TResult Function(int id, String location) changeLocation,
     required TResult Function(int id, String code) changePassCode,
@@ -5524,6 +9295,15 @@ class _$ChangeAudioNameImpl implements _ChangeAudioName {
     TResult? Function(int id, String briefing)? changeMainBriefing,
     TResult? Function(int id, String briefing)? changeAlternativeBriefing,
     TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult? Function(int id, String info)? changeEnemyInfo,
     TResult? Function(int id, String location)? changeLocation,
     TResult? Function(int id, String code)? changePassCode,
@@ -5560,6 +9340,15 @@ class _$ChangeAudioNameImpl implements _ChangeAudioName {
     TResult Function(int id, String briefing)? changeMainBriefing,
     TResult Function(int id, String briefing)? changeAlternativeBriefing,
     TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult Function(int id, String info)? changeEnemyInfo,
     TResult Function(int id, String location)? changeLocation,
     TResult Function(int id, String code)? changePassCode,
@@ -5601,6 +9390,16 @@ class _$ChangeAudioNameImpl implements _ChangeAudioName {
     required TResult Function(_ChangeAlternativeBriefing value)
         changeAlternativeBriefing,
     required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
     required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
     required TResult Function(_ChangeLocation value) changeLocation,
     required TResult Function(_ChangePassCode value) changePassCode,
@@ -5640,6 +9439,15 @@ class _$ChangeAudioNameImpl implements _ChangeAudioName {
     TResult? Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult? Function(_ChangeLocation value)? changeLocation,
     TResult? Function(_ChangePassCode value)? changePassCode,
@@ -5678,6 +9486,14 @@ class _$ChangeAudioNameImpl implements _ChangeAudioName {
     TResult Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult Function(_ChangeLocation value)? changeLocation,
     TResult Function(_ChangePassCode value)? changePassCode,
@@ -5717,10 +9533,7 @@ abstract class _ChangeAudioName implements EditTasksEvents {
   int get taskID;
   int get audioID;
   String get name;
-
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   _$$ChangeAudioNameImplCopyWith<_$ChangeAudioNameImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -5742,8 +9555,6 @@ class __$$DeleteAudioImplCopyWithImpl<$Res>
       _$DeleteAudioImpl _value, $Res Function(_$DeleteAudioImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -5790,9 +9601,7 @@ class _$DeleteAudioImpl implements _DeleteAudio {
   @override
   int get hashCode => Object.hash(runtimeType, taskID, audioID);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$DeleteAudioImplCopyWith<_$DeleteAudioImpl> get copyWith =>
@@ -5811,6 +9620,15 @@ class _$DeleteAudioImpl implements _DeleteAudio {
     required TResult Function(int id, String briefing)
         changeAlternativeBriefing,
     required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
     required TResult Function(int id, String info) changeEnemyInfo,
     required TResult Function(int id, String location) changeLocation,
     required TResult Function(int id, String code) changePassCode,
@@ -5851,6 +9669,15 @@ class _$DeleteAudioImpl implements _DeleteAudio {
     TResult? Function(int id, String briefing)? changeMainBriefing,
     TResult? Function(int id, String briefing)? changeAlternativeBriefing,
     TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult? Function(int id, String info)? changeEnemyInfo,
     TResult? Function(int id, String location)? changeLocation,
     TResult? Function(int id, String code)? changePassCode,
@@ -5887,6 +9714,15 @@ class _$DeleteAudioImpl implements _DeleteAudio {
     TResult Function(int id, String briefing)? changeMainBriefing,
     TResult Function(int id, String briefing)? changeAlternativeBriefing,
     TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult Function(int id, String info)? changeEnemyInfo,
     TResult Function(int id, String location)? changeLocation,
     TResult Function(int id, String code)? changePassCode,
@@ -5928,6 +9764,16 @@ class _$DeleteAudioImpl implements _DeleteAudio {
     required TResult Function(_ChangeAlternativeBriefing value)
         changeAlternativeBriefing,
     required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
     required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
     required TResult Function(_ChangeLocation value) changeLocation,
     required TResult Function(_ChangePassCode value) changePassCode,
@@ -5967,6 +9813,15 @@ class _$DeleteAudioImpl implements _DeleteAudio {
     TResult? Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult? Function(_ChangeLocation value)? changeLocation,
     TResult? Function(_ChangePassCode value)? changePassCode,
@@ -6005,6 +9860,14 @@ class _$DeleteAudioImpl implements _DeleteAudio {
     TResult Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult Function(_ChangeLocation value)? changeLocation,
     TResult Function(_ChangePassCode value)? changePassCode,
@@ -6042,10 +9905,7 @@ abstract class _DeleteAudio implements EditTasksEvents {
 
   int get taskID;
   int get audioID;
-
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   _$$DeleteAudioImplCopyWith<_$DeleteAudioImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -6067,8 +9927,6 @@ class __$$AddPreviousTaskImplCopyWithImpl<$Res>
       _$AddPreviousTaskImpl _value, $Res Function(_$AddPreviousTaskImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -6116,9 +9974,7 @@ class _$AddPreviousTaskImpl implements _AddPreviousTask {
   @override
   int get hashCode => Object.hash(runtimeType, taskID, prevTaskID);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$AddPreviousTaskImplCopyWith<_$AddPreviousTaskImpl> get copyWith =>
@@ -6138,6 +9994,15 @@ class _$AddPreviousTaskImpl implements _AddPreviousTask {
     required TResult Function(int id, String briefing)
         changeAlternativeBriefing,
     required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
     required TResult Function(int id, String info) changeEnemyInfo,
     required TResult Function(int id, String location) changeLocation,
     required TResult Function(int id, String code) changePassCode,
@@ -6178,6 +10043,15 @@ class _$AddPreviousTaskImpl implements _AddPreviousTask {
     TResult? Function(int id, String briefing)? changeMainBriefing,
     TResult? Function(int id, String briefing)? changeAlternativeBriefing,
     TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult? Function(int id, String info)? changeEnemyInfo,
     TResult? Function(int id, String location)? changeLocation,
     TResult? Function(int id, String code)? changePassCode,
@@ -6214,6 +10088,15 @@ class _$AddPreviousTaskImpl implements _AddPreviousTask {
     TResult Function(int id, String briefing)? changeMainBriefing,
     TResult Function(int id, String briefing)? changeAlternativeBriefing,
     TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult Function(int id, String info)? changeEnemyInfo,
     TResult Function(int id, String location)? changeLocation,
     TResult Function(int id, String code)? changePassCode,
@@ -6255,6 +10138,16 @@ class _$AddPreviousTaskImpl implements _AddPreviousTask {
     required TResult Function(_ChangeAlternativeBriefing value)
         changeAlternativeBriefing,
     required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
     required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
     required TResult Function(_ChangeLocation value) changeLocation,
     required TResult Function(_ChangePassCode value) changePassCode,
@@ -6294,6 +10187,15 @@ class _$AddPreviousTaskImpl implements _AddPreviousTask {
     TResult? Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult? Function(_ChangeLocation value)? changeLocation,
     TResult? Function(_ChangePassCode value)? changePassCode,
@@ -6332,6 +10234,14 @@ class _$AddPreviousTaskImpl implements _AddPreviousTask {
     TResult Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult Function(_ChangeLocation value)? changeLocation,
     TResult Function(_ChangePassCode value)? changePassCode,
@@ -6369,10 +10279,7 @@ abstract class _AddPreviousTask implements EditTasksEvents {
 
   int get taskID;
   int get prevTaskID;
-
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   _$$AddPreviousTaskImplCopyWith<_$AddPreviousTaskImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -6394,8 +10301,6 @@ class __$$DeletePreviousTaskImplCopyWithImpl<$Res>
       $Res Function(_$DeletePreviousTaskImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -6444,9 +10349,7 @@ class _$DeletePreviousTaskImpl implements _DeletePreviousTask {
   @override
   int get hashCode => Object.hash(runtimeType, taskID, prevTaskID);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$DeletePreviousTaskImplCopyWith<_$DeletePreviousTaskImpl> get copyWith =>
@@ -6466,6 +10369,15 @@ class _$DeletePreviousTaskImpl implements _DeletePreviousTask {
     required TResult Function(int id, String briefing)
         changeAlternativeBriefing,
     required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
     required TResult Function(int id, String info) changeEnemyInfo,
     required TResult Function(int id, String location) changeLocation,
     required TResult Function(int id, String code) changePassCode,
@@ -6506,6 +10418,15 @@ class _$DeletePreviousTaskImpl implements _DeletePreviousTask {
     TResult? Function(int id, String briefing)? changeMainBriefing,
     TResult? Function(int id, String briefing)? changeAlternativeBriefing,
     TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult? Function(int id, String info)? changeEnemyInfo,
     TResult? Function(int id, String location)? changeLocation,
     TResult? Function(int id, String code)? changePassCode,
@@ -6542,6 +10463,15 @@ class _$DeletePreviousTaskImpl implements _DeletePreviousTask {
     TResult Function(int id, String briefing)? changeMainBriefing,
     TResult Function(int id, String briefing)? changeAlternativeBriefing,
     TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult Function(int id, String info)? changeEnemyInfo,
     TResult Function(int id, String location)? changeLocation,
     TResult Function(int id, String code)? changePassCode,
@@ -6583,6 +10513,16 @@ class _$DeletePreviousTaskImpl implements _DeletePreviousTask {
     required TResult Function(_ChangeAlternativeBriefing value)
         changeAlternativeBriefing,
     required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
     required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
     required TResult Function(_ChangeLocation value) changeLocation,
     required TResult Function(_ChangePassCode value) changePassCode,
@@ -6622,6 +10562,15 @@ class _$DeletePreviousTaskImpl implements _DeletePreviousTask {
     TResult? Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult? Function(_ChangeLocation value)? changeLocation,
     TResult? Function(_ChangePassCode value)? changePassCode,
@@ -6660,6 +10609,14 @@ class _$DeletePreviousTaskImpl implements _DeletePreviousTask {
     TResult Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult Function(_ChangeLocation value)? changeLocation,
     TResult Function(_ChangePassCode value)? changePassCode,
@@ -6697,10 +10654,7 @@ abstract class _DeletePreviousTask implements EditTasksEvents {
 
   int get taskID;
   int get prevTaskID;
-
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   _$$DeletePreviousTaskImplCopyWith<_$DeletePreviousTaskImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -6722,8 +10676,6 @@ class __$$AddActionImplCopyWithImpl<$Res>
       _$AddActionImpl _value, $Res Function(_$AddActionImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -6770,9 +10722,7 @@ class _$AddActionImpl implements _AddAction {
   @override
   int get hashCode => Object.hash(runtimeType, id, action);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$AddActionImplCopyWith<_$AddActionImpl> get copyWith =>
@@ -6791,6 +10741,15 @@ class _$AddActionImpl implements _AddAction {
     required TResult Function(int id, String briefing)
         changeAlternativeBriefing,
     required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
     required TResult Function(int id, String info) changeEnemyInfo,
     required TResult Function(int id, String location) changeLocation,
     required TResult Function(int id, String code) changePassCode,
@@ -6831,6 +10790,15 @@ class _$AddActionImpl implements _AddAction {
     TResult? Function(int id, String briefing)? changeMainBriefing,
     TResult? Function(int id, String briefing)? changeAlternativeBriefing,
     TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult? Function(int id, String info)? changeEnemyInfo,
     TResult? Function(int id, String location)? changeLocation,
     TResult? Function(int id, String code)? changePassCode,
@@ -6867,6 +10835,15 @@ class _$AddActionImpl implements _AddAction {
     TResult Function(int id, String briefing)? changeMainBriefing,
     TResult Function(int id, String briefing)? changeAlternativeBriefing,
     TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult Function(int id, String info)? changeEnemyInfo,
     TResult Function(int id, String location)? changeLocation,
     TResult Function(int id, String code)? changePassCode,
@@ -6908,6 +10885,16 @@ class _$AddActionImpl implements _AddAction {
     required TResult Function(_ChangeAlternativeBriefing value)
         changeAlternativeBriefing,
     required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
     required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
     required TResult Function(_ChangeLocation value) changeLocation,
     required TResult Function(_ChangePassCode value) changePassCode,
@@ -6947,6 +10934,15 @@ class _$AddActionImpl implements _AddAction {
     TResult? Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult? Function(_ChangeLocation value)? changeLocation,
     TResult? Function(_ChangePassCode value)? changePassCode,
@@ -6985,6 +10981,14 @@ class _$AddActionImpl implements _AddAction {
     TResult Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult Function(_ChangeLocation value)? changeLocation,
     TResult Function(_ChangePassCode value)? changePassCode,
@@ -7021,10 +11025,7 @@ abstract class _AddAction implements EditTasksEvents {
 
   int get id;
   String get action;
-
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   _$$AddActionImplCopyWith<_$AddActionImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -7046,8 +11047,6 @@ class __$$EditActionImplCopyWithImpl<$Res>
       _$EditActionImpl _value, $Res Function(_$EditActionImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -7104,9 +11103,7 @@ class _$EditActionImpl implements _EditAction {
   @override
   int get hashCode => Object.hash(runtimeType, taskID, actionID, action);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$EditActionImplCopyWith<_$EditActionImpl> get copyWith =>
@@ -7125,6 +11122,15 @@ class _$EditActionImpl implements _EditAction {
     required TResult Function(int id, String briefing)
         changeAlternativeBriefing,
     required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
     required TResult Function(int id, String info) changeEnemyInfo,
     required TResult Function(int id, String location) changeLocation,
     required TResult Function(int id, String code) changePassCode,
@@ -7165,6 +11171,15 @@ class _$EditActionImpl implements _EditAction {
     TResult? Function(int id, String briefing)? changeMainBriefing,
     TResult? Function(int id, String briefing)? changeAlternativeBriefing,
     TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult? Function(int id, String info)? changeEnemyInfo,
     TResult? Function(int id, String location)? changeLocation,
     TResult? Function(int id, String code)? changePassCode,
@@ -7201,6 +11216,15 @@ class _$EditActionImpl implements _EditAction {
     TResult Function(int id, String briefing)? changeMainBriefing,
     TResult Function(int id, String briefing)? changeAlternativeBriefing,
     TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult Function(int id, String info)? changeEnemyInfo,
     TResult Function(int id, String location)? changeLocation,
     TResult Function(int id, String code)? changePassCode,
@@ -7242,6 +11266,16 @@ class _$EditActionImpl implements _EditAction {
     required TResult Function(_ChangeAlternativeBriefing value)
         changeAlternativeBriefing,
     required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
     required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
     required TResult Function(_ChangeLocation value) changeLocation,
     required TResult Function(_ChangePassCode value) changePassCode,
@@ -7281,6 +11315,15 @@ class _$EditActionImpl implements _EditAction {
     TResult? Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult? Function(_ChangeLocation value)? changeLocation,
     TResult? Function(_ChangePassCode value)? changePassCode,
@@ -7319,6 +11362,14 @@ class _$EditActionImpl implements _EditAction {
     TResult Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult Function(_ChangeLocation value)? changeLocation,
     TResult Function(_ChangePassCode value)? changePassCode,
@@ -7358,10 +11409,7 @@ abstract class _EditAction implements EditTasksEvents {
   int get taskID;
   int get actionID;
   String get action;
-
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   _$$EditActionImplCopyWith<_$EditActionImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -7383,8 +11431,6 @@ class __$$DeleteActionImplCopyWithImpl<$Res>
       _$DeleteActionImpl _value, $Res Function(_$DeleteActionImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -7432,9 +11478,7 @@ class _$DeleteActionImpl implements _DeleteAction {
   @override
   int get hashCode => Object.hash(runtimeType, taskID, actionID);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$DeleteActionImplCopyWith<_$DeleteActionImpl> get copyWith =>
@@ -7453,6 +11497,15 @@ class _$DeleteActionImpl implements _DeleteAction {
     required TResult Function(int id, String briefing)
         changeAlternativeBriefing,
     required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
     required TResult Function(int id, String info) changeEnemyInfo,
     required TResult Function(int id, String location) changeLocation,
     required TResult Function(int id, String code) changePassCode,
@@ -7493,6 +11546,15 @@ class _$DeleteActionImpl implements _DeleteAction {
     TResult? Function(int id, String briefing)? changeMainBriefing,
     TResult? Function(int id, String briefing)? changeAlternativeBriefing,
     TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult? Function(int id, String info)? changeEnemyInfo,
     TResult? Function(int id, String location)? changeLocation,
     TResult? Function(int id, String code)? changePassCode,
@@ -7529,6 +11591,15 @@ class _$DeleteActionImpl implements _DeleteAction {
     TResult Function(int id, String briefing)? changeMainBriefing,
     TResult Function(int id, String briefing)? changeAlternativeBriefing,
     TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult Function(int id, String info)? changeEnemyInfo,
     TResult Function(int id, String location)? changeLocation,
     TResult Function(int id, String code)? changePassCode,
@@ -7570,6 +11641,16 @@ class _$DeleteActionImpl implements _DeleteAction {
     required TResult Function(_ChangeAlternativeBriefing value)
         changeAlternativeBriefing,
     required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
     required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
     required TResult Function(_ChangeLocation value) changeLocation,
     required TResult Function(_ChangePassCode value) changePassCode,
@@ -7609,6 +11690,15 @@ class _$DeleteActionImpl implements _DeleteAction {
     TResult? Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult? Function(_ChangeLocation value)? changeLocation,
     TResult? Function(_ChangePassCode value)? changePassCode,
@@ -7647,6 +11737,14 @@ class _$DeleteActionImpl implements _DeleteAction {
     TResult Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult Function(_ChangeLocation value)? changeLocation,
     TResult Function(_ChangePassCode value)? changePassCode,
@@ -7684,10 +11782,7 @@ abstract class _DeleteAction implements EditTasksEvents {
 
   int get taskID;
   int get actionID;
-
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   _$$DeleteActionImplCopyWith<_$DeleteActionImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -7712,8 +11807,6 @@ class __$$CheckAllConditionsRequiredImplCopyWithImpl<$Res>
       $Res Function(_$CheckAllConditionsRequiredImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -7761,9 +11854,7 @@ class _$CheckAllConditionsRequiredImpl implements _CheckAllConditionsRequired {
   @override
   int get hashCode => Object.hash(runtimeType, id, marked);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$CheckAllConditionsRequiredImplCopyWith<_$CheckAllConditionsRequiredImpl>
@@ -7783,6 +11874,15 @@ class _$CheckAllConditionsRequiredImpl implements _CheckAllConditionsRequired {
     required TResult Function(int id, String briefing)
         changeAlternativeBriefing,
     required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
     required TResult Function(int id, String info) changeEnemyInfo,
     required TResult Function(int id, String location) changeLocation,
     required TResult Function(int id, String code) changePassCode,
@@ -7823,6 +11923,15 @@ class _$CheckAllConditionsRequiredImpl implements _CheckAllConditionsRequired {
     TResult? Function(int id, String briefing)? changeMainBriefing,
     TResult? Function(int id, String briefing)? changeAlternativeBriefing,
     TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult? Function(int id, String info)? changeEnemyInfo,
     TResult? Function(int id, String location)? changeLocation,
     TResult? Function(int id, String code)? changePassCode,
@@ -7859,6 +11968,15 @@ class _$CheckAllConditionsRequiredImpl implements _CheckAllConditionsRequired {
     TResult Function(int id, String briefing)? changeMainBriefing,
     TResult Function(int id, String briefing)? changeAlternativeBriefing,
     TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult Function(int id, String info)? changeEnemyInfo,
     TResult Function(int id, String location)? changeLocation,
     TResult Function(int id, String code)? changePassCode,
@@ -7900,6 +12018,16 @@ class _$CheckAllConditionsRequiredImpl implements _CheckAllConditionsRequired {
     required TResult Function(_ChangeAlternativeBriefing value)
         changeAlternativeBriefing,
     required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
     required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
     required TResult Function(_ChangeLocation value) changeLocation,
     required TResult Function(_ChangePassCode value) changePassCode,
@@ -7939,6 +12067,15 @@ class _$CheckAllConditionsRequiredImpl implements _CheckAllConditionsRequired {
     TResult? Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult? Function(_ChangeLocation value)? changeLocation,
     TResult? Function(_ChangePassCode value)? changePassCode,
@@ -7977,6 +12114,14 @@ class _$CheckAllConditionsRequiredImpl implements _CheckAllConditionsRequired {
     TResult Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult Function(_ChangeLocation value)? changeLocation,
     TResult Function(_ChangePassCode value)? changePassCode,
@@ -8014,10 +12159,7 @@ abstract class _CheckAllConditionsRequired implements EditTasksEvents {
 
   int get id;
   bool get marked;
-
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   _$$CheckAllConditionsRequiredImplCopyWith<_$CheckAllConditionsRequiredImpl>
       get copyWith => throw _privateConstructorUsedError;
 }
@@ -8043,8 +12185,6 @@ class __$$AddConditionFromActionImplCopyWithImpl<$Res>
       $Res Function(_$AddConditionFromActionImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -8063,8 +12203,6 @@ class __$$AddConditionFromActionImplCopyWithImpl<$Res>
     ));
   }
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
   @override
   @pragma('vm:prefer-inline')
   $ActionModelCopyWith<$Res> get action {
@@ -8101,9 +12239,7 @@ class _$AddConditionFromActionImpl implements _AddConditionFromAction {
   @override
   int get hashCode => Object.hash(runtimeType, id, action);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$AddConditionFromActionImplCopyWith<_$AddConditionFromActionImpl>
@@ -8123,6 +12259,15 @@ class _$AddConditionFromActionImpl implements _AddConditionFromAction {
     required TResult Function(int id, String briefing)
         changeAlternativeBriefing,
     required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
     required TResult Function(int id, String info) changeEnemyInfo,
     required TResult Function(int id, String location) changeLocation,
     required TResult Function(int id, String code) changePassCode,
@@ -8163,6 +12308,15 @@ class _$AddConditionFromActionImpl implements _AddConditionFromAction {
     TResult? Function(int id, String briefing)? changeMainBriefing,
     TResult? Function(int id, String briefing)? changeAlternativeBriefing,
     TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult? Function(int id, String info)? changeEnemyInfo,
     TResult? Function(int id, String location)? changeLocation,
     TResult? Function(int id, String code)? changePassCode,
@@ -8199,6 +12353,15 @@ class _$AddConditionFromActionImpl implements _AddConditionFromAction {
     TResult Function(int id, String briefing)? changeMainBriefing,
     TResult Function(int id, String briefing)? changeAlternativeBriefing,
     TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult Function(int id, String info)? changeEnemyInfo,
     TResult Function(int id, String location)? changeLocation,
     TResult Function(int id, String code)? changePassCode,
@@ -8240,6 +12403,16 @@ class _$AddConditionFromActionImpl implements _AddConditionFromAction {
     required TResult Function(_ChangeAlternativeBriefing value)
         changeAlternativeBriefing,
     required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
     required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
     required TResult Function(_ChangeLocation value) changeLocation,
     required TResult Function(_ChangePassCode value) changePassCode,
@@ -8279,6 +12452,15 @@ class _$AddConditionFromActionImpl implements _AddConditionFromAction {
     TResult? Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult? Function(_ChangeLocation value)? changeLocation,
     TResult? Function(_ChangePassCode value)? changePassCode,
@@ -8317,6 +12499,14 @@ class _$AddConditionFromActionImpl implements _AddConditionFromAction {
     TResult Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult Function(_ChangeLocation value)? changeLocation,
     TResult Function(_ChangePassCode value)? changePassCode,
@@ -8354,10 +12544,7 @@ abstract class _AddConditionFromAction implements EditTasksEvents {
 
   int get id;
   ActionModel get action;
-
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   _$$AddConditionFromActionImplCopyWith<_$AddConditionFromActionImpl>
       get copyWith => throw _privateConstructorUsedError;
 }
@@ -8379,8 +12566,6 @@ class __$$MarkConditionImplCopyWithImpl<$Res>
       _$MarkConditionImpl _value, $Res Function(_$MarkConditionImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -8437,9 +12622,7 @@ class _$MarkConditionImpl implements _MarkCondition {
   @override
   int get hashCode => Object.hash(runtimeType, taskID, conditionID, marked);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$MarkConditionImplCopyWith<_$MarkConditionImpl> get copyWith =>
@@ -8458,6 +12641,15 @@ class _$MarkConditionImpl implements _MarkCondition {
     required TResult Function(int id, String briefing)
         changeAlternativeBriefing,
     required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
     required TResult Function(int id, String info) changeEnemyInfo,
     required TResult Function(int id, String location) changeLocation,
     required TResult Function(int id, String code) changePassCode,
@@ -8498,6 +12690,15 @@ class _$MarkConditionImpl implements _MarkCondition {
     TResult? Function(int id, String briefing)? changeMainBriefing,
     TResult? Function(int id, String briefing)? changeAlternativeBriefing,
     TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult? Function(int id, String info)? changeEnemyInfo,
     TResult? Function(int id, String location)? changeLocation,
     TResult? Function(int id, String code)? changePassCode,
@@ -8534,6 +12735,15 @@ class _$MarkConditionImpl implements _MarkCondition {
     TResult Function(int id, String briefing)? changeMainBriefing,
     TResult Function(int id, String briefing)? changeAlternativeBriefing,
     TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult Function(int id, String info)? changeEnemyInfo,
     TResult Function(int id, String location)? changeLocation,
     TResult Function(int id, String code)? changePassCode,
@@ -8575,6 +12785,16 @@ class _$MarkConditionImpl implements _MarkCondition {
     required TResult Function(_ChangeAlternativeBriefing value)
         changeAlternativeBriefing,
     required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
     required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
     required TResult Function(_ChangeLocation value) changeLocation,
     required TResult Function(_ChangePassCode value) changePassCode,
@@ -8614,6 +12834,15 @@ class _$MarkConditionImpl implements _MarkCondition {
     TResult? Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult? Function(_ChangeLocation value)? changeLocation,
     TResult? Function(_ChangePassCode value)? changePassCode,
@@ -8652,6 +12881,14 @@ class _$MarkConditionImpl implements _MarkCondition {
     TResult Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult Function(_ChangeLocation value)? changeLocation,
     TResult Function(_ChangePassCode value)? changePassCode,
@@ -8691,10 +12928,7 @@ abstract class _MarkCondition implements EditTasksEvents {
   int get taskID;
   int get conditionID;
   bool get marked;
-
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   _$$MarkConditionImplCopyWith<_$MarkConditionImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -8716,8 +12950,6 @@ class __$$DeleteConditionImplCopyWithImpl<$Res>
       _$DeleteConditionImpl _value, $Res Function(_$DeleteConditionImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -8766,9 +12998,7 @@ class _$DeleteConditionImpl implements _DeleteCondition {
   @override
   int get hashCode => Object.hash(runtimeType, taskID, conditionID);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$DeleteConditionImplCopyWith<_$DeleteConditionImpl> get copyWith =>
@@ -8788,6 +13018,15 @@ class _$DeleteConditionImpl implements _DeleteCondition {
     required TResult Function(int id, String briefing)
         changeAlternativeBriefing,
     required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
     required TResult Function(int id, String info) changeEnemyInfo,
     required TResult Function(int id, String location) changeLocation,
     required TResult Function(int id, String code) changePassCode,
@@ -8828,6 +13067,15 @@ class _$DeleteConditionImpl implements _DeleteCondition {
     TResult? Function(int id, String briefing)? changeMainBriefing,
     TResult? Function(int id, String briefing)? changeAlternativeBriefing,
     TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult? Function(int id, String info)? changeEnemyInfo,
     TResult? Function(int id, String location)? changeLocation,
     TResult? Function(int id, String code)? changePassCode,
@@ -8864,6 +13112,15 @@ class _$DeleteConditionImpl implements _DeleteCondition {
     TResult Function(int id, String briefing)? changeMainBriefing,
     TResult Function(int id, String briefing)? changeAlternativeBriefing,
     TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult Function(int id, String info)? changeEnemyInfo,
     TResult Function(int id, String location)? changeLocation,
     TResult Function(int id, String code)? changePassCode,
@@ -8905,6 +13162,16 @@ class _$DeleteConditionImpl implements _DeleteCondition {
     required TResult Function(_ChangeAlternativeBriefing value)
         changeAlternativeBriefing,
     required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
     required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
     required TResult Function(_ChangeLocation value) changeLocation,
     required TResult Function(_ChangePassCode value) changePassCode,
@@ -8944,6 +13211,15 @@ class _$DeleteConditionImpl implements _DeleteCondition {
     TResult? Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult? Function(_ChangeLocation value)? changeLocation,
     TResult? Function(_ChangePassCode value)? changePassCode,
@@ -8982,6 +13258,14 @@ class _$DeleteConditionImpl implements _DeleteCondition {
     TResult Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult Function(_ChangeLocation value)? changeLocation,
     TResult Function(_ChangePassCode value)? changePassCode,
@@ -9019,10 +13303,7 @@ abstract class _DeleteCondition implements EditTasksEvents {
 
   int get taskID;
   int get conditionID;
-
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   _$$DeleteConditionImplCopyWith<_$DeleteConditionImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -9044,8 +13325,6 @@ class __$$EmitCurrentDataImplCopyWithImpl<$Res>
       _$EmitCurrentDataImpl _value, $Res Function(_$EmitCurrentDataImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -9085,9 +13364,7 @@ class _$EmitCurrentDataImpl implements _EmitCurrentData {
   @override
   int get hashCode => Object.hash(runtimeType, saving);
 
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$EmitCurrentDataImplCopyWith<_$EmitCurrentDataImpl> get copyWith =>
@@ -9107,6 +13384,15 @@ class _$EmitCurrentDataImpl implements _EmitCurrentData {
     required TResult Function(int id, String briefing)
         changeAlternativeBriefing,
     required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
     required TResult Function(int id, String info) changeEnemyInfo,
     required TResult Function(int id, String location) changeLocation,
     required TResult Function(int id, String code) changePassCode,
@@ -9147,6 +13433,15 @@ class _$EmitCurrentDataImpl implements _EmitCurrentData {
     TResult? Function(int id, String briefing)? changeMainBriefing,
     TResult? Function(int id, String briefing)? changeAlternativeBriefing,
     TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult? Function(int id, String info)? changeEnemyInfo,
     TResult? Function(int id, String location)? changeLocation,
     TResult? Function(int id, String code)? changePassCode,
@@ -9183,6 +13478,15 @@ class _$EmitCurrentDataImpl implements _EmitCurrentData {
     TResult Function(int id, String briefing)? changeMainBriefing,
     TResult Function(int id, String briefing)? changeAlternativeBriefing,
     TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult Function(int id, String info)? changeEnemyInfo,
     TResult Function(int id, String location)? changeLocation,
     TResult Function(int id, String code)? changePassCode,
@@ -9224,6 +13528,16 @@ class _$EmitCurrentDataImpl implements _EmitCurrentData {
     required TResult Function(_ChangeAlternativeBriefing value)
         changeAlternativeBriefing,
     required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
     required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
     required TResult Function(_ChangeLocation value) changeLocation,
     required TResult Function(_ChangePassCode value) changePassCode,
@@ -9263,6 +13577,15 @@ class _$EmitCurrentDataImpl implements _EmitCurrentData {
     TResult? Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult? Function(_ChangeLocation value)? changeLocation,
     TResult? Function(_ChangePassCode value)? changePassCode,
@@ -9301,6 +13624,14 @@ class _$EmitCurrentDataImpl implements _EmitCurrentData {
     TResult Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult Function(_ChangeLocation value)? changeLocation,
     TResult Function(_ChangePassCode value)? changePassCode,
@@ -9335,10 +13666,7 @@ abstract class _EmitCurrentData implements EditTasksEvents {
   const factory _EmitCurrentData({final bool saving}) = _$EmitCurrentDataImpl;
 
   bool get saving;
-
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   _$$EmitCurrentDataImplCopyWith<_$EmitCurrentDataImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -9357,9 +13685,6 @@ class __$$ClearDataImplCopyWithImpl<$Res>
   __$$ClearDataImplCopyWithImpl(
       _$ClearDataImpl _value, $Res Function(_$ClearDataImpl) _then)
       : super(_value, _then);
-
-  /// Create a copy of EditTasksEvents
-  /// with the given fields replaced by the non-null parameter values.
 }
 
 /// @nodoc
@@ -9394,6 +13719,15 @@ class _$ClearDataImpl implements _ClearData {
     required TResult Function(int id, String briefing)
         changeAlternativeBriefing,
     required TResult Function(int id, String briefing) changeFormalBriefing,
+    required TResult Function(int id) addHiddenBriefing,
+    required TResult Function(int id) deleteHiddenBriefing,
+    required TResult Function(int id, String text) changeHiddenBriefingText,
+    required TResult Function(int id) addHiddenImages,
+    required TResult Function(int taskID, int imageID) deleteHiddenImage,
+    required TResult Function(int id) addHiddenAudios,
+    required TResult Function(int taskID, int audioID, String name)
+        changeHiddenAudioName,
+    required TResult Function(int taskID, int audioID) deleteHiddenAudio,
     required TResult Function(int id, String info) changeEnemyInfo,
     required TResult Function(int id, String location) changeLocation,
     required TResult Function(int id, String code) changePassCode,
@@ -9434,6 +13768,15 @@ class _$ClearDataImpl implements _ClearData {
     TResult? Function(int id, String briefing)? changeMainBriefing,
     TResult? Function(int id, String briefing)? changeAlternativeBriefing,
     TResult? Function(int id, String briefing)? changeFormalBriefing,
+    TResult? Function(int id)? addHiddenBriefing,
+    TResult? Function(int id)? deleteHiddenBriefing,
+    TResult? Function(int id, String text)? changeHiddenBriefingText,
+    TResult? Function(int id)? addHiddenImages,
+    TResult? Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult? Function(int id)? addHiddenAudios,
+    TResult? Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult? Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult? Function(int id, String info)? changeEnemyInfo,
     TResult? Function(int id, String location)? changeLocation,
     TResult? Function(int id, String code)? changePassCode,
@@ -9470,6 +13813,15 @@ class _$ClearDataImpl implements _ClearData {
     TResult Function(int id, String briefing)? changeMainBriefing,
     TResult Function(int id, String briefing)? changeAlternativeBriefing,
     TResult Function(int id, String briefing)? changeFormalBriefing,
+    TResult Function(int id)? addHiddenBriefing,
+    TResult Function(int id)? deleteHiddenBriefing,
+    TResult Function(int id, String text)? changeHiddenBriefingText,
+    TResult Function(int id)? addHiddenImages,
+    TResult Function(int taskID, int imageID)? deleteHiddenImage,
+    TResult Function(int id)? addHiddenAudios,
+    TResult Function(int taskID, int audioID, String name)?
+        changeHiddenAudioName,
+    TResult Function(int taskID, int audioID)? deleteHiddenAudio,
     TResult Function(int id, String info)? changeEnemyInfo,
     TResult Function(int id, String location)? changeLocation,
     TResult Function(int id, String code)? changePassCode,
@@ -9511,6 +13863,16 @@ class _$ClearDataImpl implements _ClearData {
     required TResult Function(_ChangeAlternativeBriefing value)
         changeAlternativeBriefing,
     required TResult Function(_ChangeFormalBriefing value) changeFormalBriefing,
+    required TResult Function(_AddHiddenBriefing value) addHiddenBriefing,
+    required TResult Function(_DeleteHiddenBriefing value) deleteHiddenBriefing,
+    required TResult Function(_ChangeHiddenBriefingText value)
+        changeHiddenBriefingText,
+    required TResult Function(_AddHiddenImages value) addHiddenImages,
+    required TResult Function(_DeleteHiddenImage value) deleteHiddenImage,
+    required TResult Function(_AddHiddenAudios value) addHiddenAudios,
+    required TResult Function(_ChangeHiddenAudioName value)
+        changeHiddenAudioName,
+    required TResult Function(_DeleteHiddenAudio value) deleteHiddenAudio,
     required TResult Function(_ChangeEnemyInfo value) changeEnemyInfo,
     required TResult Function(_ChangeLocation value) changeLocation,
     required TResult Function(_ChangePassCode value) changePassCode,
@@ -9550,6 +13912,15 @@ class _$ClearDataImpl implements _ClearData {
     TResult? Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult? Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult? Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult? Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult? Function(_ChangeHiddenBriefingText value)?
+        changeHiddenBriefingText,
+    TResult? Function(_AddHiddenImages value)? addHiddenImages,
+    TResult? Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult? Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult? Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult? Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult? Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult? Function(_ChangeLocation value)? changeLocation,
     TResult? Function(_ChangePassCode value)? changePassCode,
@@ -9588,6 +13959,14 @@ class _$ClearDataImpl implements _ClearData {
     TResult Function(_ChangeAlternativeBriefing value)?
         changeAlternativeBriefing,
     TResult Function(_ChangeFormalBriefing value)? changeFormalBriefing,
+    TResult Function(_AddHiddenBriefing value)? addHiddenBriefing,
+    TResult Function(_DeleteHiddenBriefing value)? deleteHiddenBriefing,
+    TResult Function(_ChangeHiddenBriefingText value)? changeHiddenBriefingText,
+    TResult Function(_AddHiddenImages value)? addHiddenImages,
+    TResult Function(_DeleteHiddenImage value)? deleteHiddenImage,
+    TResult Function(_AddHiddenAudios value)? addHiddenAudios,
+    TResult Function(_ChangeHiddenAudioName value)? changeHiddenAudioName,
+    TResult Function(_DeleteHiddenAudio value)? deleteHiddenAudio,
     TResult Function(_ChangeEnemyInfo value)? changeEnemyInfo,
     TResult Function(_ChangeLocation value)? changeLocation,
     TResult Function(_ChangePassCode value)? changePassCode,
@@ -9680,9 +14059,6 @@ class _$EditTasksStatesCopyWithImpl<$Res, $Val extends EditTasksStates>
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
-
-  /// Create a copy of EditTasksStates
-  /// with the given fields replaced by the non-null parameter values.
 }
 
 /// @nodoc
@@ -9699,9 +14075,6 @@ class __$$LoadingImplCopyWithImpl<$Res>
   __$$LoadingImplCopyWithImpl(
       _$LoadingImpl _value, $Res Function(_$LoadingImpl) _then)
       : super(_value, _then);
-
-  /// Create a copy of EditTasksStates
-  /// with the given fields replaced by the non-null parameter values.
 }
 
 /// @nodoc
@@ -9807,8 +14180,6 @@ class __$$LoadedImplCopyWithImpl<$Res>
       _$LoadedImpl _value, $Res Function(_$LoadedImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of EditTasksStates
-  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -9865,9 +14236,7 @@ class _$LoadedImpl implements _Loaded {
   int get hashCode => Object.hash(
       runtimeType, const DeepCollectionEquality().hash(_tasks), saving);
 
-  /// Create a copy of EditTasksStates
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$LoadedImplCopyWith<_$LoadedImpl> get copyWith =>
@@ -9942,10 +14311,7 @@ abstract class _Loaded implements EditTasksStates {
 
   List<TaskModel> get tasks;
   bool get saving;
-
-  /// Create a copy of EditTasksStates
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  @JsonKey(ignore: true)
   _$$LoadedImplCopyWith<_$LoadedImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

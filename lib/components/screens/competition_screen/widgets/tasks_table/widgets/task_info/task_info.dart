@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:vika_admin/components/screens/competition_screen/widgets/tasks_table/widgets/task_info/hidden_briefing_qr_dialog.dart';
 import 'package:vika_admin/components/screens/edit_tasks_screen/widgets/audio_tile.dart';
 import 'package:vika_admin/components/screens/edit_tasks_screen/widgets/image_tile.dart';
 import 'package:vika_lib/vika_lib.dart';
@@ -150,6 +151,37 @@ class _TaskInfoState extends State<TaskInfo> {
                           task.formalBriefing!,
                           textAlign: TextAlign.justify,
                         )
+                      ],
+                    ),
+                  if (task.hiddenBriefing != null)
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Padding(
+                          padding: EdgeInsets.only(top: 15, bottom: 5),
+                          child: Text(
+                            "Скрытый брифинг",
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold
+                            ),
+                          ),
+                        ),
+                        if (task.hiddenBriefing!.text != null && task.hiddenBriefing!.text!.isNotEmpty)
+                          Text(
+                            task.hiddenBriefing!.text!,
+                            textAlign: TextAlign.justify,
+                          ),
+                        ...task.hiddenBriefing!.images.map((image) => ImageTile(image: image)),
+                        ...task.hiddenBriefing!.audios.map((audio) => AudioTile(audio: audio)),
+                        TextButton.icon(
+                          onPressed: () => showDialog(
+                            context: context,
+                            builder: (_) => HiddenBriefingQrDialog(taskId: task.id),
+                          ),
+                          icon: const Icon(Icons.qr_code),
+                          label: const Text('QR скрытого брифинга'),
+                        ),
                       ],
                     ),
                   if (task.images.isNotEmpty)

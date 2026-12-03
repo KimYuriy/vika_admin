@@ -215,6 +215,30 @@ class _EditTasksScreenState extends State<EditTasksScreen> with TickerProviderSt
                                       onFormalBriefingChanged: (taskID, formalBriefing) {
                                         bloc.add(EditTasksEvents.changeFormalBriefing(id: taskID, briefing: formalBriefing));
                                       },
+                                      onAddHiddenBriefing: (taskID) {
+                                        bloc.add(EditTasksEvents.addHiddenBriefing(id: taskID));
+                                      },
+                                      onDeleteHiddenBriefing: (taskID) {
+                                        bloc.add(EditTasksEvents.deleteHiddenBriefing(id: taskID));
+                                      },
+                                      onHiddenBriefingTextChanged: (taskID, text) {
+                                        bloc.add(EditTasksEvents.changeHiddenBriefingText(id: taskID, text: text));
+                                      },
+                                      onAddHiddenImages: (taskID) {
+                                        bloc.add(EditTasksEvents.addHiddenImages(id: taskID));
+                                      },
+                                      onDeleteHiddenImage: (taskID, imageID) {
+                                        bloc.add(EditTasksEvents.deleteHiddenImage(taskID: taskID, imageID: imageID));
+                                      },
+                                      onAddHiddenAudios: (taskID) {
+                                        bloc.add(EditTasksEvents.addHiddenAudios(id: taskID));
+                                      },
+                                      onChangeHiddenAudioName: (taskID, audioID, name) {
+                                        bloc.add(EditTasksEvents.changeHiddenAudioName(taskID: taskID, audioID: audioID, name: name));
+                                      },
+                                      onDeleteHiddenAudio: (taskID, audioID) {
+                                        bloc.add(EditTasksEvents.deleteHiddenAudio(taskID: taskID, audioID: audioID));
+                                      },
                                       onEnemyInfoChanged: (taskID, enemyInfo) {
                                         bloc.add(EditTasksEvents.changeEnemyInfo(id: taskID, info: enemyInfo));
                                       },

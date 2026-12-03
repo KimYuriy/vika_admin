@@ -48,6 +48,9 @@ class EditTaskFormDesktopLayout extends StatelessWidget {
         //! Формальный брифинг
         const FormalBriefingField(),
         const SizedBox(height: 10),
+        //! Скрытый брифинг
+        const HiddenBriefingSection(),
+        const SizedBox(height: 10),
         //! Информация о противнике
         if (!data.task.isEnding)
           const EnemyInfoField(),

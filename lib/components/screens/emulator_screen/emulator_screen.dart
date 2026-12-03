@@ -12,6 +12,7 @@ import 'package:vika_admin/components/screens/emulator_screen/logic/bloc/emulato
 import 'package:vika_admin/components/screens/emulator_screen/logic/bloc/finish_task/finish_task_bloc.dart';
 import 'package:vika_admin/components/screens/emulator_screen/logic/data/emulator_screen_arguments.dart';
 import 'package:vika_admin/components/screens/emulator_screen/widgets/finish_task/finish_task_dialog.dart';
+import 'package:vika_admin/components/screens/emulator_screen/widgets/hidden_briefing_dialog.dart';
 import 'package:vika_admin/components/core/widgets/image_expanded_dialog.dart';
 import 'package:vika_admin/components/screens/emulator_screen/widgets/text_briefing_component.dart';
 import 'package:vika_lib/vika_lib.dart';
@@ -227,6 +228,14 @@ class _EmulatorScreenState extends State<EmulatorScreen> {
           persistentFooterAlignment: AlignmentDirectional.center,
           persistentFooterButtons: state.maybeWhen(
             loaded: (task) => [
+              if (task.hiddenBriefing != null)
+                NeutralButton(
+                  onPressed: () => showDialog(
+                    context: context,
+                    builder: (_) => HiddenBriefingDialog(briefing: task.hiddenBriefing!),
+                  ),
+                  text: 'Открыть скрытое',
+                ),
               PositiveButton(
                 onPressed: () {
                   context.read<FinishTaskBloc>().add(FinishTaskEvents.setCurrentTask(currentTask: task));
