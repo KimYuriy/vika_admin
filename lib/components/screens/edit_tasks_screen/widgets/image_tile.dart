@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:vika_admin/components/core/utils/file_download_manager.dart';
 import 'package:vika_admin/components/core/widgets/image_expanded_dialog.dart';
@@ -20,7 +18,7 @@ class ImageTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bytes = base64Decode(image.stringifiedUint8ListFile);
+    final bytes = CompetitionMediaStore.instance.readSync(image);
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(vertical: 2.5),
       onTap: () => showDialog(

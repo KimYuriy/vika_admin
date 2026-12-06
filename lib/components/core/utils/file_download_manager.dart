@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
@@ -23,7 +22,6 @@ class FileDownloadManager {
       }
       filePath = '$selectedDirectory/${file.name}';
     }
-    final downloadedFile = File(filePath!);
-    downloadedFile.writeAsBytes(base64.decode(file.stringifiedUint8ListFile));
+    await File(CompetitionMediaStore.instance.absolutePath(file)).copy(filePath!);
   }
 }

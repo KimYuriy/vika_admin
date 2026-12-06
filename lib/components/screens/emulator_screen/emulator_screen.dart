@@ -1,6 +1,4 @@
-import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vika_admin/components/core/widgets/custom_button/cancel_button.dart';
@@ -143,7 +141,7 @@ class _EmulatorScreenState extends State<EmulatorScreen> {
                                     itemCount: task.images.length,
                                     scrollDirection: Axis.horizontal,
                                     itemBuilder: (context, index) {
-                                      final source = Uint8List.fromList(base64.decode(task.images[index].stringifiedUint8ListFile).cast<int>());
+                                      final source = CompetitionMediaStore.instance.readSync(task.images[index]);
                                       return TextButton(
                                         onPressed: () => showDialog(
                                           context: context,

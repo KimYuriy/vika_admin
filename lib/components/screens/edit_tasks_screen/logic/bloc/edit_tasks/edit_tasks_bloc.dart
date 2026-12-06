@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 import 'package:path/path.dart' as path;
@@ -17,6 +16,7 @@ part 'edit_tasks_bloc.freezed.dart';
 class EditTasksBloc extends Bloc<EditTasksEvents, EditTasksStates> {
   
   List<TaskModel> tasks = [];
+  int? competitionId;
 
   EditTasksBloc(): super(const EditTasksStates.loading()) {
     on<EditTasksEvents>((event, emit) async {
@@ -86,7 +86,10 @@ class EditTasksBloc extends Bloc<EditTasksEvents, EditTasksStates> {
     emit(EditTasksStates.loaded(tasks: tasks));
   }
   
-  _deleteTask({required int id, required Emitter<EditTasksStates> emit}) {
+  _deleteTask({required int id, required Emitter<EditTasksStates> emit}) async {
+    for (final task in tasks.where((item) => item.id == id)) {
+      await CompetitionMediaStore.instance.deleteTaskFiles(task);
+    }
     final updatedTasks = [...tasks]..removeWhere((item) => item.id == id);
     tasks = [...TaskUtils.sortBySerialNumber(allTasks: updatedTasks)];
     emit(EditTasksStates.loaded(tasks: tasks));
@@ -143,9 +146,15 @@ class EditTasksBloc extends Bloc<EditTasksEvents, EditTasksStates> {
     emit(EditTasksStates.loaded(tasks: tasks));
   }
 
-  _deleteHiddenBriefing({required int id, required Emitter<EditTasksStates> emit}) {
+  _deleteHiddenBriefing({required int id, required Emitter<EditTasksStates> emit}) async {
     final updatedTasks = [...tasks];
     final index = updatedTasks.indexWhere((item) => item.id == id);
+    final hidden = updatedTasks[index].hiddenBriefing;
+    if (hidden != null) {
+      for (final file in [...hidden.images, ...hidden.audios]) {
+        await CompetitionMediaStore.instance.deleteFile(file);
+      }
+    }
     updatedTasks[index] = updatedTasks[index].copyWith(hiddenBriefing: null);
     tasks = [...TaskUtils.sortBySerialNumber(allTasks: updatedTasks)];
     emit(EditTasksStates.loaded(tasks: tasks));
@@ -186,12 +195,7 @@ class EditTasksBloc extends Bloc<EditTasksEvents, EditTasksStates> {
         if (imageFile.lengthSync() > maxImageSize * 1024 * 1024) {
           continue;
         }
-        final encodedImage = imageFile.readAsBytesSync();
-        uploadedImages.add(UploadedFileModel(
-          id: GeneralUtils.generateID(),
-          name: path.basename(imagePath),
-          stringifiedUint8ListFile: base64.encode(encodedImage)
-        ));
+        uploadedImages.add(await _storePickedFile(imageFile, path.basename(imagePath)));
       }
       if (uploadedImages.isNotEmpty) {
         updatedTasks[index] = updatedTasks[index].copyWith(
@@ -205,12 +209,15 @@ class EditTasksBloc extends Bloc<EditTasksEvents, EditTasksStates> {
     }
   }
 
-  _deleteHiddenImage({required int taskID, required int imageID, required Emitter<EditTasksStates> emit}) {
+  _deleteHiddenImage({required int taskID, required int imageID, required Emitter<EditTasksStates> emit}) async {
     final updatedTasks = [...tasks];
     final index = updatedTasks.indexWhere((item) => item.id == taskID);
     final hidden = updatedTasks[index].hiddenBriefing;
     if (hidden == null) {
       return;
+    }
+    for (final file in hidden.images.where((item) => item.id == imageID)) {
+      await CompetitionMediaStore.instance.deleteFile(file);
     }
     final images = [...hidden.images]..removeWhere((item) => item.id == imageID);
     updatedTasks[index] = updatedTasks[index].copyWith(hiddenBriefing: hidden.copyWith(images: images));
@@ -243,12 +250,7 @@ class EditTasksBloc extends Bloc<EditTasksEvents, EditTasksStates> {
         if (audioFile.lengthSync() > maxAudioSize * 1024 * 1024) {
           continue;
         }
-        final encodedAudio = audioFile.readAsBytesSync();
-        audios.add(UploadedFileModel(
-          id: GeneralUtils.generateID(),
-          name: path.basename(audioPath),
-          stringifiedUint8ListFile: base64.encode(encodedAudio)
-        ));
+        audios.add(await _storePickedFile(audioFile, path.basename(audioPath)));
       }
       if (audios.isNotEmpty) {
         updatedTasks[index] = updatedTasks[index].copyWith(
@@ -262,12 +264,15 @@ class EditTasksBloc extends Bloc<EditTasksEvents, EditTasksStates> {
     }
   }
 
-  _deleteHiddenAudio({required int taskID, required int audioID, required Emitter<EditTasksStates> emit}) {
+  _deleteHiddenAudio({required int taskID, required int audioID, required Emitter<EditTasksStates> emit}) async {
     final updatedTasks = [...tasks];
     final index = updatedTasks.indexWhere((item) => item.id == taskID);
     final hidden = updatedTasks[index].hiddenBriefing;
     if (hidden == null) {
       return;
+    }
+    for (final file in hidden.audios.where((item) => item.id == audioID)) {
+      await CompetitionMediaStore.instance.deleteFile(file);
     }
     final updatedAudios = [...hidden.audios]..removeWhere((item) => item.id == audioID);
     updatedTasks[index] = updatedTasks[index].copyWith(hiddenBriefing: hidden.copyWith(audios: updatedAudios));
@@ -339,12 +344,7 @@ class EditTasksBloc extends Bloc<EditTasksEvents, EditTasksStates> {
         if (imageFile.lengthSync() > maxImageSize * 1024 * 1024) {
           continue;
         }
-        final encodedImage = imageFile.readAsBytesSync();
-        uploadedImages.add(UploadedFileModel(
-          id: GeneralUtils.generateID(),
-          name: path.basename(imagePath),
-          stringifiedUint8ListFile: base64.encode(encodedImage)
-        ));
+        uploadedImages.add(await _storePickedFile(imageFile, path.basename(imagePath)));
       }
       if (uploadedImages.isNotEmpty) {
         updatedTasks[index] = updatedTasks[index].copyWith(
@@ -358,9 +358,12 @@ class EditTasksBloc extends Bloc<EditTasksEvents, EditTasksStates> {
     }
   }
   
-  _deleteImage({required int taskID, required int imageID, required Emitter<EditTasksStates> emit}) {
+  _deleteImage({required int taskID, required int imageID, required Emitter<EditTasksStates> emit}) async {
     final updatedTasks = [...tasks];
     final index = updatedTasks.indexWhere((item) => item.id == taskID);
+    for (final file in updatedTasks[index].images.where((item) => item.id == imageID)) {
+      await CompetitionMediaStore.instance.deleteFile(file);
+    }
     final images = [...updatedTasks[index].images]..removeWhere((item) => item.id == imageID);
     updatedTasks[index] = updatedTasks[index].copyWith(images: images);
     tasks = [...TaskUtils.sortBySerialNumber(allTasks: updatedTasks)];
@@ -388,12 +391,7 @@ class EditTasksBloc extends Bloc<EditTasksEvents, EditTasksStates> {
         if (audioFile.lengthSync() > maxAudioSize * 1024 * 1024) {
           continue;
         }
-        final encodedAudio = audioFile.readAsBytesSync();
-        audios.add(UploadedFileModel(
-          id: GeneralUtils.generateID(),
-          name: path.basename(audioPath),
-          stringifiedUint8ListFile: base64.encode(encodedAudio)
-        ));
+        audios.add(await _storePickedFile(audioFile, path.basename(audioPath)));
       }
       if (audios.isNotEmpty) {
         updatedTasks[index] = updatedTasks[index].copyWith(
@@ -407,9 +405,12 @@ class EditTasksBloc extends Bloc<EditTasksEvents, EditTasksStates> {
     }
   }
   
-  _deleteAudio({required int taskID, required int audioID, required Emitter<EditTasksStates> emit}) {
+  _deleteAudio({required int taskID, required int audioID, required Emitter<EditTasksStates> emit}) async {
     final updatedTasks = [...tasks];
     final index = updatedTasks.indexWhere((item) => item.id == taskID);
+    for (final file in updatedTasks[index].audios.where((item) => item.id == audioID)) {
+      await CompetitionMediaStore.instance.deleteFile(file);
+    }
     final updatedAudios = [...updatedTasks[index].audios]..removeWhere((item) => item.id == audioID);
     updatedTasks[index] = updatedTasks[index].copyWith(audios: updatedAudios);
     tasks = [...TaskUtils.sortBySerialNumber(allTasks: updatedTasks)];
@@ -546,5 +547,19 @@ class EditTasksBloc extends Bloc<EditTasksEvents, EditTasksStates> {
   
   _clearData() {
     tasks = [];
+    competitionId = null;
+  }
+
+  Future<UploadedFileModel> _storePickedFile(File file, String name) {
+    final id = competitionId;
+    if (id == null) {
+      throw StateError('Соревнование не выбрано');
+    }
+    return CompetitionMediaStore.instance.save(
+      competitionId: id,
+      fileId: GeneralUtils.generateID(),
+      name: name,
+      bytes: file.readAsBytesSync(),
+    );
   }
 }

@@ -1,6 +1,3 @@
-import 'dart:convert';
-import 'dart:typed_data';
-
 import 'package:flutter/material.dart';
 import 'package:vika_admin/components/core/widgets/image_expanded_dialog.dart';
 import 'package:vika_admin/components/screens/edit_tasks_screen/widgets/audio_tile.dart';
@@ -40,7 +37,7 @@ class HiddenBriefingDialog extends StatelessWidget {
                       itemCount: briefing.images.length,
                       separatorBuilder: (_, __) => const SizedBox(width: 8),
                       itemBuilder: (context, index) {
-                        final source = Uint8List.fromList(base64.decode(briefing.images[index].stringifiedUint8ListFile));
+                        final source = CompetitionMediaStore.instance.readSync(briefing.images[index]);
                         return InkWell(
                           onTap: () => showDialog(
                             context: context,

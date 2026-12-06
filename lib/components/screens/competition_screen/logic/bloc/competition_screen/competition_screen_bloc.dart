@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 import 'package:file_picker/file_picker.dart';
@@ -40,64 +39,35 @@ class OperationScreenBloc extends Bloc<CompetitionScreenEvents, CompetitionScree
     }
     final opsName = removeSymbols(input: competition.name?.split(' ').join('_') ?? "");
     final year = DateTime.now().year;
-    final contentBytes = utf8.encode(jsonEncode(competition.toJson()));
-    final compressedOperation = gzip.encode(contentBytes);
+    final archive = await CompetitionMediaStore.instance.exportCompetition(competition);
     final filePath = await FilePicker.platform.saveFile(
       dialogTitle: 'Выберите место для сохранения файла',
-      fileName: '${opsName}_$year.txt',
+      fileName: '${opsName}_$year.zip',
     );
     if (filePath == null) {
       log("Путь для сохранения соревнования не выбран", name: "OperationScreenBloc:__saveOperationLocally");
-      emit(const CompetitionScreenStates.errorExporting());
+      if (shouldEmit) {
+        emit(const CompetitionScreenStates.errorExporting());
+      }
+      return;
     }
-    final file = File(filePath!);
-    await file.writeAsBytes(compressedOperation);
+    final file = File(filePath);
+    await file.writeAsBytes(archive);
     if (shouldEmit) {
       emit(CompetitionScreenStates.competitionExported(filePath: filePath));
     }
   }
 
   Future<void> _uploadCompetition({ required CompetitionModel competition, required bool saveToStorage, required Emitter<CompetitionScreenStates> emit }) async {
-    List<ServerMediaModel> serverImages = [];
-    List<ServerMediaModel> serverAudios = [];
-    
-    List<TeamClassModel> updateTeamClasses({ required List<TeamClassModel> oldTeamClasses }) {
-      List<TeamClassModel> updatedTeamClasses = oldTeamClasses.map((teamClass) {
-        List<TaskModel> updatedRelatedTasks = teamClass.tasks.map((task) {
-          serverImages.addAll(task.images.map(((image) => ServerMediaModel(taskID: task.id, mediafile: image))));
-          serverAudios.addAll(task.audios.map((audio) => ServerMediaModel(taskID: task.id, mediafile: audio)));
-          return task.copyWith(images: [], audios: []);
-        }).toList();
-        return teamClass.copyWith(tasks: updatedRelatedTasks);
-      }).toList();
-      return updatedTeamClasses;
-    }
-
     emit(const CompetitionScreenStates.uploading());
     try {
       if (saveToStorage) {
         await _exportCompetition(competition: competition, emit: emit, shouldEmit: false);
       }
-      if (await _networkService.isCompetitionSaved(id: competition.id)) {
-        await _networkService.deleteCompetition(id: competition.id);
-      }
-      final updatedCompetition = competition.copyWith(teamClasses: updateTeamClasses(oldTeamClasses: competition.teamClasses));
-      await _networkService.uploadCompetition(competition: updatedCompetition);
-      
-      for (final image in serverImages) {
-        await _networkService.uploadMedia(
-          competitionID: competition.id,
-          serverMedia: image,
-          fileType: FileTypeEnum.images
-        );
-      }
-      for (final audio in serverAudios) {
-        await _networkService.uploadMedia(
-          competitionID: competition.id,
-          serverMedia: audio,
-          fileType: FileTypeEnum.audios
-        );
-      }
+      await _networkService.uploadCompetition(
+        competition: competition,
+        media: CompetitionMediaStore.instance,
+      );
       emit(const CompetitionScreenStates.competitionUploaded());
     } catch (e) {
       log(e.toString(), name: "CompetitionScreenBloc:_uploadCompetition");

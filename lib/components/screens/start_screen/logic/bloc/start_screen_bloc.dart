@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 import 'package:file_picker/file_picker.dart';
@@ -35,37 +34,11 @@ class StartScreenBloc extends Bloc<StartScreenEvents, StartScreenStates> {
   Future<void> _downloadCompetition({required int id, required Emitter<StartScreenStates> emit}) async {
     try {
       emit(const StartScreenStates.downloadingCompetition());
-      final competition = await _networkService.downloadCompetition(id: id);
-
-      final updatedTeamClasses = await Future.wait(competition.teamClasses.map((teamClass) async {
-        final updatedTasks = await Future.wait(teamClass.tasks.map((oldTask) async {
-          final downloadedImages = await _networkService.downloadMedia(
-            competitionID: competition.id,
-            taskID: oldTask.id,
-            fileType: FileTypeEnum.images
-          );
-          final downloadedAudios = await _networkService.downloadMedia(
-            competitionID: competition.id,
-            taskID: oldTask.id,
-            fileType: FileTypeEnum.audios
-          );
-          return oldTask.copyWith(
-            images: downloadedImages.map((image) => UploadedFileModel(
-              id: image.uploadedFileId,
-              name: image.name,
-              stringifiedUint8ListFile: image.content
-            )).toList(),
-            audios: downloadedAudios.map((audio) => UploadedFileModel(
-              id: audio.uploadedFileId,
-              name: audio.name,
-              stringifiedUint8ListFile: audio.content
-            )).toList()
-          );
-        }).toList());
-        return teamClass.copyWith(tasks: updatedTasks);
-      }).toList());
-
-      emit(StartScreenStates.competitionLoaded(competition: competition.copyWith(teamClasses: updatedTeamClasses)));
+      final competition = await _networkService.downloadCompetition(
+        id: id,
+        media: CompetitionMediaStore.instance,
+      );
+      emit(StartScreenStates.competitionLoaded(competition: competition));
     } catch (e) {
       log("Ошибка скачивания соревнований: $e", name: "StartScreenBloc:_downloadCompetition");
       emit(const StartScreenStates.errorLoadingCompetition());
@@ -80,15 +53,8 @@ class StartScreenBloc extends Bloc<StartScreenEvents, StartScreenStates> {
         if (filePath != null) {
           emit(const StartScreenStates.readingFile());
 
-          final fileStream = File(filePath).openRead();
-          final decompressedStream = fileStream.transform(gzip.decoder);
-          final buffer = BytesBuilder();
-          await for (final chunk in decompressedStream) {
-            buffer.add(chunk);
-          }
-          final contentBytes = buffer.takeBytes();
-          final content = utf8.decode(contentBytes);
-          final operation = CompetitionModel.fromJson(jsonDecode(content));
+          final bytes = await File(filePath).readAsBytes();
+          final operation = await CompetitionMediaStore.instance.importCompetition(bytes);
           emit(StartScreenStates.competitionLoaded(competition: operation));
         } else {
           log('Файл не выбран', name: "StartScreenBloc:_loadCompetitionFromStorage");

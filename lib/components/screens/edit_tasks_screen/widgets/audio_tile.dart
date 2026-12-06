@@ -1,9 +1,5 @@
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:media_kit/media_kit.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:vika_admin/components/core/utils/file_download_manager.dart';
 import 'package:vika_admin/components/screens/edit_tasks_screen/widgets/inherited/edit_task_inherited.dart';
 import 'package:vika_lib/vika_lib.dart';
@@ -27,20 +23,14 @@ class AudioTile extends StatefulWidget {
 }
 
 class _AudioTileState extends State<AudioTile> {
-  Future<void> _decodeAudio() async {
-    final bytes = base64.decode(widget.audio.stringifiedUint8ListFile);
-    _tempDir = "${(await getTemporaryDirectory()).path}/${widget.audio.name}";
-    final tempAudioFile = File(_tempDir);
-    await tempAudioFile.writeAsBytes(bytes);
-  }
-
   Future<void> toggleAudioPlayback() async {
+    final path = CompetitionMediaStore.instance.absolutePath(widget.audio);
     if (_isPlaying) {
       await _player.pause();
     } else if (_player.state.position > Duration.zero) {
       await _player.play();
     } else {
-      await _player.open(Media(_tempDir));
+      await _player.open(Media(path));
     }
     setState(() {
       _isPlaying = !_isPlaying;
@@ -49,13 +39,11 @@ class _AudioTileState extends State<AudioTile> {
 
   bool _isPlaying = false, _editingName = false;
   final _player = Player();
-  late String _tempDir;
   final _controller = TextEditingController();
 
   @override
   void initState() {
     super.initState();
-    _decodeAudio();
     _player.stream.completed.listen((completed) {
       if (completed) {
         setState(() {

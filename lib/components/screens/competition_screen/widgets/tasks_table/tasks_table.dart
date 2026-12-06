@@ -73,6 +73,7 @@ class _TasksTableState extends State<TasksTable> {
     int? taskID,
   }) {
     final bloc = context.read<EditTasksBloc>();
+    bloc.competitionId = widget.competition.id;
     bloc.add(EditTasksEvents.setData(tasks: teamClasses[currentIndex].tasks));
     Navigator.pushNamed(context, EditTasksScreen.route, arguments: EditTaskScreenArguments(
       className: teamClasses[currentIndex].name,

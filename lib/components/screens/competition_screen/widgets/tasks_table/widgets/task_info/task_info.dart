@@ -177,7 +177,10 @@ class _TaskInfoState extends State<TaskInfo> {
                         TextButton.icon(
                           onPressed: () => showDialog(
                             context: context,
-                            builder: (_) => HiddenBriefingQrDialog(taskId: task.id),
+                            builder: (_) => HiddenBriefingQrDialog(
+                              taskId: task.id,
+                              taskName: task.name ?? 'Задание',
+                            ),
                           ),
                           icon: const Icon(Icons.qr_code),
                           label: const Text('QR скрытого брифинга'),
