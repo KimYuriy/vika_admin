@@ -984,9 +984,11 @@ packages:
   vika_lib:
     dependency: "direct main"
     description:
-      path: "../vika_lib"
-      relative: true
-    source: path
+      path: "."
+      ref: HEAD
+      resolved-ref: "3a30d67c540cb762be3966cf25594806592fee21"
+      url: "https://github.com/KimYuriy/vika_lib.git"
+    source: git
     version: "1.0.2"
   vm_service:
     dependency: transitive

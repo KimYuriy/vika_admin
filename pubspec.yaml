@@ -29,7 +29,7 @@ dependencies:
   internet_connection_checker: ^3.0.1
   qr_flutter: ^4.1.0
   vika_lib:
-    path: ../vika_lib
+    git: https://github.com/KimYuriy/vika_lib.git
 
 
 dev_dependencies:
